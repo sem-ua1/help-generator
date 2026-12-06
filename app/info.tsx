@@ -1,0 +1,2 @@
+export function FAQ({items}:{items:string[][]}){return <section className="ref-extra"><h2>Поширені запитання</h2>{items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>}
+export function Points({title,items}:{title:string;items:string[]}){return <section className="ref-extra point-layout"><h2>{title}</h2><ul>{items.map(item=><li key={item}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sem-green)" strokeWidth="2"><path d="m3 12 5 5L21 5"/></svg>{item}</li>)}</ul></section>}

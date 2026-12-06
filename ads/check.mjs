@@ -1,0 +1,3 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const rows=fs.readFileSync(new URL('./ads.csv',import.meta.url),'utf8').trim().split(/\r?\n/).map(line=>[...line.matchAll(/"((?:[^"]|"")*)"/g)].map(m=>m[1]));
+const [keys,...ads]=rows;assert.equal(ads.length,4);for(const ad of ads){for(const [field,max,count] of [['Headline',30,15],['Description',90,4],['Path',15,2]])for(let i=1;i<=count;i++){const value=ad[keys.indexOf(field+' '+i)];assert.ok(value&&[...value].length<=max,field+' '+i+': '+value)}}console.log('4 RSA: 60 headlines, 16 descriptions and 8 paths validated');

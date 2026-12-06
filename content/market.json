@@ -1,0 +1,74 @@
+[
+  {
+    "brand": "HIMOINSA",
+    "name": "HSY-20 T5",
+    "kw": 14,
+    "price": 443576,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_20_t5_15_9_14_kvt_n7htc/",
+    "details": "Резервна потужність 15.9 кВт.",
+    "image": "/images/ranges/HIMOINSA-14.webp"
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSY-50 T5",
+    "kw": 33,
+    "price": 642936,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_50_t5_46_kva_ec1z5/",
+    "details": "Резервна потужність 40 кВт.",
+    "image": "/images/ranges/HIMOINSA-33.webp"
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSF-110 T5",
+    "kw": 80,
+    "price": 991817,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsf_110_t5_107_97_kvt_gamqc/",
+    "details": "Резервна потужність 86 кВт.",
+    "image": "/images/ranges/HIMOINSA-80.webp"
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-200 T5",
+    "kw": 160,
+    "price": 1744400,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_200_t5_176_160_kvt_ch040/",
+    "details": "Резервна потужність 176 кВт.",
+    "image": "/images/ranges/HIMOINSA-160.webp"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C17 D5",
+    "kw": 12,
+    "price": 725949,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c17-d5-0b4678",
+    "details": "Паливний бак 150 л.",
+    "image": "/images/ranges/Cummins-12.webp"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C44 D5e",
+    "kw": 32,
+    "price": 1048593,
+    "source": "https://energopoint.com.ua/product/dizelnii-generator-cummins-c44-d5e-1e18d0",
+    "details": "Паливний бак 150 л.",
+    "image": "/images/ranges/Cummins-32.webp"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C90 D5",
+    "kw": 65,
+    "price": 1463421,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c90-d5-c855fc",
+    "details": "Паливний бак 350 л.",
+    "image": "/images/ranges/Cummins-65.webp"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C220 D5e",
+    "kw": 160,
+    "price": 2465922,
+    "source": "https://energopoint.com.ua/product/dizelnii-generator-cummins-c220-d5e-4879ee",
+    "details": "Паливний бак 464 л.",
+    "image": "/images/ranges/Cummins-160.webp"
+  }
+]

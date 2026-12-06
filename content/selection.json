@@ -1,0 +1,442 @@
+[
+  {
+    "brand": "FG Wilson",
+    "name": "P22-1",
+    "kw": 16,
+    "source": "https://www.fgwilson.com/en_GB/products/new/fg-wilson/diesel-generators/small-range-220-kva/1000021793.index.html",
+    "image": "/images/ranges/FG-Wilson-P22-1-yard.webp",
+    "photoSource": "https://www.bossmachinery.nl/en/vehicles/generator/3389/fg-wilsonp22-1-20-kva",
+    "use": ""
+  },
+  {
+    "brand": "FG Wilson",
+    "name": "P22-6",
+    "kw": 16,
+    "source": "https://www.fgwilson.com/en_GB/products/new/fg-wilson/diesel-generators/small-range-220-kva/1000004383.index.html",
+    "image": "/images/ranges/FG-Wilson-P22-6-yard.webp",
+    "photoSource": "https://www.werktuigen.com/fg%2Bwilson-p22-6%2B-%2B22%2Bkva%2Bgenset%2B-%2Bdpx-16002/wt-217-25438",
+    "use": ""
+  },
+  {
+    "brand": "FG Wilson",
+    "name": "F35-1",
+    "kw": 25.6,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/29-f35-1-open",
+    "image": "/images/ranges/F35-1-scene.webp",
+    "use": "Для невеликої майстерні: освітлення, витяжка та один основний верстат. Враховуємо пуск двигуна.",
+    "photoSource": "https://www.hellopro.fr/images/v2/produit-2/1/6/7/groupe-electrogene-doccasion-avec-capote-neuf-de-destockage-fg-wilson-35-kva-f35-1-15478761.jpeg",
+    "examples": "столярна майстерня, кухня закладу або павільйон із холодильними вітринами"
+  },
+  {
+    "brand": "FG Wilson",
+    "name": "F50-1",
+    "kw": 35.7,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/32-f50-1-canopy",
+    "image": "/images/ranges/F50-1.webp",
+    "use": "Для кафе з електрокухнею: пріоритетні прилади, витяжка й холодильне обладнання. Узгоджуємо, що працює одночасно.",
+    "studioPhoto": true,
+    "examples": "харчовий цех, кафе або торговий зал із холодильною зоною"
+  },
+  {
+    "brand": "FG Wilson",
+    "name": "P110-3",
+    "kw": 80,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/52-p110-3-canopy",
+    "image": "/images/ranges/P110-3-scene.webp",
+    "use": "Для невеликого готелю: рецепція, водопостачання, освітлення спільних зон і вибрані кліматичні системи.",
+    "photoSource": "https://st.mascus.com/image/product/large/24b10873/fg-wilson-p110-3-perkins-110-k%2Cbab65330.jpg",
+    "examples": "готель, бізнес-центр або виробничий корпус"
+  },
+  {
+    "brand": "FG Wilson",
+    "name": "P1000E1",
+    "kw": 728,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/p1000e1",
+    "image": "/images/ranges/P1000E1.webp",
+    "use": "Для промислового майданчика: кілька пріоритетних виробничих ліній і насосна станція після розрахунку навантаження.",
+    "studioPhoto": true,
+    "examples": "підприємство з кількома виробничими лініями, насосна станція або великий промисловий комплекс"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C17 D5",
+    "kw": 12,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c17-d5-0b4678",
+    "image": "/images/ranges/C17-D5-scene.webp",
+    "use": "Резерв для невеликого офісу: мережа, робочі місця та світло. Електроопалення рахуємо окремо.",
+    "photoSource": "https://images.finncdn.no/dynamic/1280w/2019/7/vertical-5/18/6/109/672/366_314714962.jpg",
+    "examples": "офісна зона, пункт видачі або невелика майстерня"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C22 D5",
+    "kw": 16,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c22-d5-673719",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C28 D5",
+    "kw": 20,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c28-d5-4448d2",
+    "image": "/images/ranges/C28-D5.webp",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C33 D5",
+    "kw": 24,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c33-d5-7e9664",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C38 D5",
+    "kw": 28,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c38-d5-0dcb6d",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C44 D5e",
+    "kw": 32,
+    "source": "https://energopoint.com.ua/product/dizelnii-generator-cummins-c44-d5e-1e18d0",
+    "image": "/images/ranges/Cummins-32.webp",
+    "use": "Для СТО з однією робочою зоною: підйомник, компресор, діагностика та світло. Узгоджуємо черговість пуску.",
+    "studioPhoto": true,
+    "examples": "СТО, комерційна кухня або виробнича дільниця"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C55 D5e",
+    "kw": 40,
+    "source": "https://energopoint.com.ua/product/dizelnii-generator-cummins-c55-d5e-5fe1e2",
+    "image": "/images/ranges/C55-D5e.webp",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C66 D5e",
+    "kw": 48,
+    "source": "https://energopoint.com.ua/product/dizelnii-generator-cummins-c66-d5e-22e63d",
+    "image": "/images/ranges/C66-D5e.webp",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C90 D5",
+    "kw": 65.6,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c90-d5-c855fc",
+    "image": "/images/ranges/C90-D5-scene.webp",
+    "use": "Для холодильного складу: одна група компресорів, вентилятори й автоматика. Передбачаємо поетапний пуск.",
+    "photoSource": "https://di9rnz7q5uhca.cloudfront.net/1280w/0abcfd39-1c97-444e-be18-dfd6453025bf.jpg",
+    "examples": "склад із холодильними камерами, харчовий цех або магазин із групою компресорів"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C110 D5",
+    "kw": 80,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c110-d5-199ce3",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C150 D5",
+    "kw": 109,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c150-d5-28bec0",
+    "image": "/images/ranges/C150-D5.webp",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C170D5",
+    "kw": 126,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c170d5-e800b4",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C200 D5e",
+    "kw": 146,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c200-d5e-ae147f",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C220 D5e",
+    "kw": 160,
+    "source": "https://energopoint.com.ua/product/dizelnii-generator-cummins-c220-d5e-4879ee",
+    "image": "/images/ranges/C220-D5e-scene.webp",
+    "use": "Для бізнес-центру: насоси, серверна, аварійне освітлення та визначені ліфти. Пуск ліфтів перевіряємо окремо.",
+    "photoSource": "https://i.machineryhost.com/d79aac075930c83c2f1e369a511148fe/ff621cdd849ab7bcd3f748c1e5dbd288/large-used-cummins-c220-d5-e.jpg",
+    "examples": "бізнес-центр, логістичний комплекс або окремий виробничий корпус"
+  },
+  {
+    "brand": "Cummins",
+    "name": "C275 D5",
+    "kw": 200,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c275-d5-4cd069",
+    "image": "/images/ranges/C275-D5.webp",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C330 D5",
+    "kw": 240,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c330-d5-b5d255",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C400 D5",
+    "kw": 288,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c400-d5-c10e50",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Cummins",
+    "name": "C450 D5",
+    "kw": 320,
+    "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c450-d5-cb4add",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "Caterpillar",
+    "name": "DE33E0",
+    "kw": 24,
+    "source": "https://caterpillar.intersv.com/dcv.php?page=2",
+    "image": "/images/ranges/DE33E0-scene.webp",
+    "use": "Для кав’ярні з однією кавомашиною, холодильною вітриною й касою. Повноцінну електрокухню рахуємо окремо.",
+    "photoSource": "https://i.machinio.com/medium/al/2i9mnh/3370634897_3/ddf6/caterpillar-de33e0-generator-set.jpg",
+    "examples": "кава-бар із холодильним обладнанням, мала майстерня або магазин із вентиляцією"
+  },
+  {
+    "brand": "Caterpillar",
+    "name": "DE50E0",
+    "kw": 36,
+    "source": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/108247.html",
+    "image": "/images/ranges/DE50E0-scene.webp",
+    "use": "Для продуктового магазину з кількома холодильними вітринами, морозильниками й касами. Перевіряємо одночасний пуск компресорів.",
+    "photoSource": "https://st.mascus.com/image/product/large/ec1007a1/cat-de50e0-50-kva-generator-dp%2Cdf3913f2.jpg",
+    "examples": "продуктовий магазин, невелика пекарня або майстерня з кількома постами"
+  },
+  {
+    "brand": "Caterpillar",
+    "name": "DE88E0",
+    "kw": 64,
+    "source": "https://caterpillar.intersv.com/dcv.php?page=4",
+    "image": "/images/ranges/DE88E0-scene.webp",
+    "use": "Для деревообробного цеху: робочий верстат, аспірація та освітлення. Пуск потужних двигунів рахуємо окремо.",
+    "photoSource": "https://st.mascus.com/image/product/large/7812748c/cat-de88e0-88-kva-generator-dp%2Cb08cf0c9.jpg",
+    "examples": "деревообробний цех, склад або сервісний комплекс"
+  },
+  {
+    "brand": "Caterpillar",
+    "name": "DE220E0",
+    "kw": 160,
+    "source": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/108285.html",
+    "image": "/images/ranges/DE220E0-scene.webp",
+    "use": "Для холодильного термінала з кількома камерами: компресори, вентилятори й автоматика з поетапним пуском.",
+    "photoSource": "https://img.linemedia.com/img/s/industrial-equipment-diesel-generator-Caterpillar-DE220E0-220-kVA-Surplus-Genset-DPX-18018-30---1750911521714695499_big--25062607184096218400.jpg",
+    "examples": "холодильний термінал, промисловий цех або торговий комплекс"
+  },
+  {
+    "brand": "JCB",
+    "name": "G45QS",
+    "kw": 32.5,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/g45qs",
+    "image": "/images/ranges/G45QS-scene.webp",
+    "use": "Для будмайданчика: мобільні побутові приміщення, освітлення та ручний інструмент. Великі механізми рахуємо окремо.",
+    "photoSource": "https://cdn.ironpla.net/i/22640/257/b927f901-f9f9-4972-b33e-11cdb5303a7c.jpg",
+    "examples": "ремонтний майданчик, склад або група технічних приміщень"
+  },
+  {
+    "brand": "JCB",
+    "name": "G115QS",
+    "kw": 84,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/1045-jcb-g115qs",
+    "image": "/images/ranges/G115QS-scene.webp",
+    "use": "Для складу з кількома воротами, конвеєром та освітленням зон відвантаження. Зарядні станції техніки рахуємо окремо.",
+    "photoSource": "https://img.linemedia.com/img/s/industrial-equipment-diesel-generator-JCB-G115QS---1787940421436418642_big--26082821010923651100.jpg",
+    "examples": "склад відвантаження, сортувальний термінал або цех із конвеєром"
+  },
+  {
+    "brand": "JCB",
+    "name": "G275QS",
+    "kw": 200,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/g275qs",
+    "image": "/images/ranges/G275QS.webp",
+    "use": "Для елеватора: визначена група норій, транспортерів і вентиляторів з узгодженою черговістю запуску.",
+    "studioPhoto": true,
+    "examples": "елеватор, логістичний центр або виробництво з групою електродвигунів"
+  },
+  {
+    "brand": "Generac",
+    "name": "SG048",
+    "kw": 43,
+    "source": "https://vinur.com.ua/ua/products/gas-generators/sg048",
+    "image": "/images/ranges/SG048.webp",
+    "use": "Газовий резерв для будівлі з котельнею: автоматика, циркуляційні насоси, вентиляція та світло. Перевіряємо параметри газопостачання.",
+    "fuel": "газ",
+    "studioPhoto": true,
+    "examples": "котельня, офісна будівля або майстерня з підведеним газом"
+  },
+  {
+    "brand": "Malcomson",
+    "name": "ML22-FA3",
+    "kw": 16,
+    "source": "https://vinur.com.ua/ua/products/diesel-generators/ml22-fa3",
+    "image": "/images/ranges/ML22-FA3.webp",
+    "use": "Для аптеки: холодильники для препаратів, каса, зв’язок і робоче освітлення.",
+    "studioPhoto": true,
+    "examples": "аптека з холодильним обладнанням, невеликий цех або офіс із серверною"
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSY-20 T5",
+    "kw": 14,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_20_t5_15_9_14_kvt_n7htc/",
+    "image": "/images/ranges/HIMOINSA-14.webp",
+    "use": "Для невеликого магазину з касою, світлом і однією холодильною вітриною. Враховуємо пуск компресора.",
+    "examples": "кілька холодильних ліній у продуктовому магазині, барна зона кафе або основне обладнання сервісної майстерні"
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSY-25 T5",
+    "kw": 16,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_25_t5_16_17_6_kvt_qgckg/",
+    "image": "/images/ranges/HSY-25-T5.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSY-30 T5",
+    "kw": 24,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_30_t5_20_kva_8-bwo/",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HYW-35 T5",
+    "kw": 27,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hyw_35_t5_30_27_kvt_kxiqb/",
+    "image": "/images/ranges/HYW-35-T5.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSY-50 T5",
+    "kw": 33,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_50_t5_46_kva_ec1z5/",
+    "image": "/images/ranges/HIMOINSA-33.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HYW-45 T5",
+    "kw": 33,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hyw_45_t5_37_33_kvt_2nd8k/",
+    "image": "/images/ranges/HYW-45-T5.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSF-60 T5",
+    "kw": 48,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_25_t5_63_60_kvt_yg8j-/",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-60 T5",
+    "kw": 48,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_60_t5_50_48_kvt_rqmhl/",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HSF-110 T5",
+    "kw": 80,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsf_110_t5_107_97_kvt_gamqc/",
+    "image": "/images/ranges/HIMOINSA-80.webp",
+    "use": "Для пекарні: тістоміси, вентиляція, холодильні камери та вибрані печі після перевірки їхньої сумарної потужності.",
+    "examples": "пекарня, ресторан із холодильною зоною або невеликий виробничий цех"
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-100 T5",
+    "kw": 80,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_85_t5_73_68_kvt_l-ptr/",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-125 T5",
+    "kw": 96,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_125_t5_104_96_kvt_85lqp/",
+    "image": "/images/ranges/HFW-125-T5.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-160 T5",
+    "kw": 127,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_160_t5_140_127_kvt_bhtzc/",
+    "image": "/images/ranges/HFW-160-T5.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-200 T5",
+    "kw": 160,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_200_t5_176_160_kvt_ch040/",
+    "image": "/images/ranges/HIMOINSA-160.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-245 T5",
+    "kw": 200,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_245_t5_220_200_kvt_l1pop/",
+    "image": "",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-310 T5",
+    "kw": 241,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_310_t5_264_241_kvt_4jxhf/",
+    "image": "/images/ranges/HFW-310-T5.webp",
+    "use": ""
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-500 T5",
+    "kw": 400,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_500_t5_430_400_kvt_dnqrk/",
+    "image": "/images/ranges/HFW-500-T5.webp",
+    "use": "Для харчового виробництва: холодильні установки, вентиляція та пріоритетна лінія переробки.",
+    "examples": "харчове виробництво, холодильний термінал або великий логістичний центр"
+  },
+  {
+    "brand": "HIMOINSA",
+    "name": "HFW-600 T5",
+    "kw": 478,
+    "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_600_t5_525_478_kvt_bwjxx/",
+    "image": "",
+    "use": ""
+  }
+]

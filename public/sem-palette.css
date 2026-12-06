@@ -1,0 +1,16 @@
+/* SEM Energy color tokens, shared by normal pages and the static home template. */
+:root {
+ --sem-navy: #011a33;
+ --sem-blue: #053568;
+ --sem-green: #086e28;
+ --sem-green-bright: #35a72f;
+ --sem-green-hover: #075b22;
+ --sem-green-bright-hover: #49ba43;
+ --sem-white: #ffffff;
+ --sem-surface: #f7f9fb;
+ --sem-green-surface: #edf6ef;
+ --sem-text: #071827;
+ --sem-muted: #526477;
+ --sem-border: #cbd5df;
+ --sem-border-strong: #718196;
+}
