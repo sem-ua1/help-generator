@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {Frame} from '../ref';
-import {phone,privacyPolicyPath} from '../../content/site';
+import {contacts,phone,privacyPolicyPath} from '../../content/site';
 
 export const metadata: Metadata = {
   title:'Політика конфіденційності | Help Generator',
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates:{canonical:'https://help-generator.com.ua'+privacyPolicyPath},
 };
 
-const email = '[EMAIL]';
+const email = contacts.email;
 
 export default function PrivacyPolicy() {
   return (
@@ -20,7 +20,9 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2>Хто обробляє дані</h2>
-            <p>Ваші дані обробляє [НАЗВА ЮРОСОБИ / ФОП], ЄДРПОУ/ІПН [КОД]. З нами можна зв’язатися за адресою {email} або за телефоном <a href={'tel:'+phone}>{phone}</a>.</p>
+            <p>Help Generator — проєкт SEM (Спец Електро Монтаж).</p>
+            <p>Адреса: вул. Вілмоша Ковача, 15, Ужгород, Закарпатська область, 88000.</p>
+            <p>З нами можна зв’язатися за адресою <a href={'mailto:'+email}>{email}</a> або за телефоном <a href={'tel:'+phone}>{phone}</a>.</p>
           </section>
 
           <section>
@@ -59,7 +61,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2>Ваші права</h2>
-            <p>За <a href="https://zakon.rada.gov.ua/laws/show/2297-17#Text">Законом України «Про захист персональних даних»</a> ви маєте право отримати доступ до своїх даних, попросити виправити чи видалити їх і відкликати згоду на обробку. Для цього напишіть нам на {email} або зателефонуйте за номером <a href={'tel:'+phone}>{phone}</a>.</p>
+            <p>За <a href="https://zakon.rada.gov.ua/laws/show/2297-17#Text">Законом України «Про захист персональних даних»</a> ви маєте право отримати доступ до своїх даних, попросити виправити чи видалити їх і відкликати згоду на обробку. Для цього напишіть нам на <a href={'mailto:'+email}>{email}</a> або зателефонуйте за номером <a href={'tel:'+phone}>{phone}</a>.</p>
           </section>
         </article>
       </div>
