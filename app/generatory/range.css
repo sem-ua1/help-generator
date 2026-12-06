@@ -122,7 +122,22 @@
 .power-dialog::backdrop{background:color-mix(in srgb,var(--sem-navy) 72.16%,transparent)}
 .range-modal-body progress{display:block;width:100%;height:7px;accent-color:var(--sem-green-bright);margin:8px 0 14px}
 .range-modal-body h2{margin:8px 0 13px;font-size:clamp(22px,3vw,29px)}
-.quiz-phone-note{display:block;margin-top:6px;color:var(--sem-muted);font-size:16px;font-weight:500;line-height:1.45}
+.quiz-modal h2.quiz-phone-heading{
+ margin:16px 0 10px;
+ /* The home template sets a larger mobile size on all h2 elements. */
+ font-size:clamp(23px,3vw,27px)!important;
+ font-weight:750;
+ line-height:1.32;
+ letter-spacing:normal;
+}
+.quiz-modal p.quiz-phone-note{
+ margin:0 0 16px;
+ color:var(--sem-muted);
+ font-size:16px;
+ font-weight:500;
+ line-height:1.55;
+ letter-spacing:normal;
+}
 .range-modal-body .quiz-prev{margin-top:12px;padding:7px 12px;border:1px solid var(--sem-border);border-radius:8px;cursor:pointer;background:white}
 .range-modal-body form{display:grid;gap:10px}
 .range-modal-body .primary{padding:12px;border:0;border-radius:10px;background:var(--sem-green-bright);color:var(--sem-navy);font:inherit;font-weight:800;cursor:pointer}

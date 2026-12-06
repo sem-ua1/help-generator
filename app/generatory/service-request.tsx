@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {validPhone} from '../../content/site';
 import {PhoneField} from './phone-field';
-import {track} from './quiz';
+import {track,trackThenGo} from './quiz';
 
 const fields=[
  {label:'Що потрібно перевірити або обслужити?',placeholder:'Наприклад, генератор не запускається або потрібне планове ТО'},
@@ -48,8 +48,7 @@ export function ServiceRequest({close,mounting=false}:{close:()=>void;mounting?:
    try{attribution=JSON.parse(localStorage.getItem('hg-first-visit')||'{}')}catch{}
    const response=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(mounting?{flow,phone,attribution}:{flow,issue:values[0].trim(),address:values[1].trim(),phone,attribution})});
    if(!response.ok||!(await response.json()).ok) throw Error();
-   track('generate_lead',{source:flow});
-   location.assign('/dyakuyemo');
+   trackThenGo('generate_lead',{source:flow},'/dyakuyemo');
   }catch{
    setError('Не вдалося надіслати заявку. Спробуйте ще раз.');
    locked.current=false;
