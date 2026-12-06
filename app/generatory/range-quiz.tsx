@@ -1,8 +1,8 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import {rangeQuestions} from '../../content/range-questions';
 import {validPhone,callbackPhoneHeading,callbackPhonePrompt} from '../../content/site';
-import {track} from './quiz';
+import {track,trackThenGo} from './quiz';
 import {PhoneField} from './phone-field';
 
 export function RangeQuiz({power,model,initialObject}:{power:string;model?:string;initialObject?:string}){
@@ -12,6 +12,7 @@ export function RangeQuiz({power,model,initialObject}:{power:string;model?:strin
  const [error,setError]=useState('');
  const [pending,setPending]=useState(false);
  const heading=useRef<HTMLHeadingElement>(null);
+ const phoneNoteId=useId();
  const busy=useRef(false);
  const question=rangeQuestions[step];
  const analytics={source:'power-page',power,model};
@@ -44,8 +45,7 @@ export function RangeQuiz({power,model,initialObject}:{power:string;model?:strin
    try{attribution=JSON.parse(localStorage.getItem('hg-first-visit')||'{}')}catch{}
    const res=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({flow:'power-page',power,model,...answers,phone,attribution})});
    if(!res.ok||!(await res.json()).ok) throw Error();
-   track('generate_lead',analytics);
-   location.assign('/dyakuyemo');
+   trackThenGo('generate_lead',analytics,'/dyakuyemo');
   }catch{
    setError('Не вдалося надіслати заявку. Спробуйте ще раз.');
    busy.current=false;
@@ -56,7 +56,10 @@ export function RangeQuiz({power,model,initialObject}:{power:string;model?:strin
  return <div className="range-modal-body">
   <small>Крок {step+1} з {rangeQuestions.length+1}</small>
   <progress value={step+1} max={rangeQuestions.length+1} aria-label="Перебіг підбору"/>
-  <h2 ref={heading} tabIndex={-1}>{question?question.label:<>{callbackPhoneHeading}<span className="quiz-phone-note">{callbackPhonePrompt}</span></>}</h2>
+  <h2 ref={heading} tabIndex={-1} className={question?undefined:'quiz-phone-heading'} aria-describedby={question?undefined:phoneNoteId}>
+   {question?.label??callbackPhoneHeading}
+  </h2>
+  {!question&&<p id={phoneNoteId} className="quiz-phone-note">{callbackPhonePrompt}</p>}
   {question?<div className="range-options">{question.options.map(option=><button type="button" key={option} aria-pressed={answers[question.key]===option} onClick={()=>answer(option)}>{option}</button>)}</div>:
   <form onSubmit={send}>
    <PhoneField hideLabel value={phone} onChange={value=>{setPhone(value);setError('');}}/>
