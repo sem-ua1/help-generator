@@ -2,8 +2,8 @@
  let previous = Math.max(0,window.scrollY);
  function update(){
    const current = Math.max(0,window.scrollY);
-   if(current<8 || Math.abs(current-previous)>=5){
-     document.documentElement.classList.toggle('hg-scroll-down',current>60 && current>previous);
+   if(current<=4 || Math.abs(current-previous)>=5){
+     document.documentElement.classList.toggle('hg-scroll-down',current>4 && current>previous);
      previous=current;
    }
  }

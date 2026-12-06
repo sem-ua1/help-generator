@@ -13,7 +13,7 @@ export default function Service(){
  return <Frame showCta={false} service><div className="work-page service-page">
   <section className="work-hero inspection-hero"><div>
    <h1>Сервіс і ТО генераторів</h1>
-   <p>Проводимо планове обслуговування та діагностику. Після огляду пояснюємо стан генератора й погоджуємо потрібні роботи.</p>
+   <p className="work-hero-summary">Проводимо планове обслуговування та діагностику. Після огляду пояснюємо стан генератора й погоджуємо потрібні роботи.</p>
    <div className="work-actions"><button data-quiz>Замовити сервіс</button></div>
   </div></section>
   <section className="work-section maintenance-section">
@@ -24,7 +24,7 @@ export default function Service(){
    <Image src="/images/service-meter.webp" alt="Перевірка параметрів електрообладнання" width={650} height={975} unoptimized/>
   </section>
   <section className="work-section service-diagnosis">
-   <Image src="/images/service-panel.webp" alt="Апаратура всередині електричної шафи" width={680} height={453} unoptimized/>
+   <Image src="/images/service-generator-diagnostics.webp" alt="Відкритий дизельний генератор у технічному приміщенні" width={1600} height={1200} unoptimized/>
    <div><h2>Генератор працює з перебоями?</h2><p>Опишіть симптоми й вкажіть адресу. Інженер зв’яжеться з вами, щоб уточнити деталі та погодити діагностику.</p><button data-quiz>Замовити діагностику</button></div>
   </section>
   <FAQ items={[

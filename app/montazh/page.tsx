@@ -10,7 +10,7 @@ const places=[
 ];
 export default function Installation(){
  return <Frame showCta={false} mounting><div className="work-page">
- <section className="work-hero installation-hero"><div><h1>Монтаж генераторів для бізнесу під ключ</h1><p>Підключимо резервне живлення до вашого щита й перевіримо систему під навантаженням. АВР встановимо за потреби.</p><div className="work-actions"><button data-quiz data-intent="Монтаж наявного генератора">Замовити монтаж</button><button className="work-action-secondary" data-quiz>Підібрати генератор</button></div><small>Розрахунок за 1 день · Гарантія 1 рік</small></div></section>
+ <section className="work-hero installation-hero"><div><h1>Монтаж генераторів для бізнесу під ключ</h1><p className="work-hero-summary">Підключимо резервне живлення до вашого щита й перевіримо систему під навантаженням. АВР встановимо за потреби.</p><div className="work-actions"><button data-quiz data-intent="Монтаж наявного генератора">Замовити монтаж</button><button className="work-action-secondary" data-quiz>Підібрати генератор</button></div><small>Розрахунок за 1 день · Гарантія 1 рік</small></div></section>
  <div className="installation-mobile-scope"><Points title="Що входить у монтаж" items={['Виїзд інженера та огляд щита','Підготовка місця й майданчика','Силовий кабель і підключення','За потреби — шафа АВР для автоматичного перемикання','Вихлоп і вентиляція','Пусконалагодження під навантаженням']}/></div>
  <section className="work-section installation-desktop-scope">
   <div className="scope-copy"><h2>Що входить у монтаж</h2><ol>
