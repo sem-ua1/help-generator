@@ -21,10 +21,10 @@ export default function Service(){
     <p>Графік складаємо за мотогодинами та вимогами виробника.</p>
     <div className="maintenance-items">{maintenance.map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
    </div>
-   <Image src="/images/service-meter.webp" alt="Перевірка параметрів електрообладнання" width={650} height={975} unoptimized/>
+   <Image src="/images/service-generator-diagnostics.webp" alt="Відкритий дизельний генератор у технічному приміщенні" width={1600} height={1200} unoptimized/>
   </section>
   <section className="work-section service-diagnosis">
-   <Image src="/images/service-generator-diagnostics.webp" alt="Відкритий дизельний генератор у технічному приміщенні" width={1600} height={1200} unoptimized/>
+   <Image src="/images/service-panel.webp" alt="Апаратура всередині електричної шафи" width={680} height={453} unoptimized/>
    <div><h2>Генератор працює з перебоями?</h2><p>Опишіть симптоми й вкажіть адресу. Інженер зв’яжеться з вами, щоб уточнити деталі та погодити діагностику.</p><button data-quiz>Замовити діагностику</button></div>
   </section>
   <FAQ items={[

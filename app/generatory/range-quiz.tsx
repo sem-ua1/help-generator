@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {rangeQuestions} from '../../content/range-questions';
-import {validPhone,callbackPhonePrompt} from '../../content/site';
+import {validPhone,callbackPhoneHeading,callbackPhonePrompt} from '../../content/site';
 import {track} from './quiz';
 import {PhoneField} from './phone-field';
 
@@ -56,7 +56,7 @@ export function RangeQuiz({power,model,initialObject}:{power:string;model?:strin
  return <div className="range-modal-body">
   <small>Крок {step+1} з {rangeQuestions.length+1}</small>
   <progress value={step+1} max={rangeQuestions.length+1} aria-label="Перебіг підбору"/>
-  <h2 ref={heading} tabIndex={-1}>{question?.label||callbackPhonePrompt}</h2>
+  <h2 ref={heading} tabIndex={-1}>{question?question.label:<>{callbackPhoneHeading}<span className="quiz-phone-note">{callbackPhonePrompt}</span></>}</h2>
   {question?<div className="range-options">{question.options.map(option=><button type="button" key={option} aria-pressed={answers[question.key]===option} onClick={()=>answer(option)}>{option}</button>)}</div>:
   <form onSubmit={send}>
    <PhoneField hideLabel value={phone} onChange={value=>{setPhone(value);setError('');}}/>

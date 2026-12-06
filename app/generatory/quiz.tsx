@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
-import {channels,questions,validPhone,callbackPhonePrompt} from '../../content/site';
+import {channels,questions,validPhone,callbackPhoneHeading,callbackPhonePrompt} from '../../content/site';
 import {PhoneField} from './phone-field';
 export function track(event:string, fields:Record<string,unknown>={}) {
   const w=window as Window & {dataLayer?:unknown[]};
@@ -36,7 +36,7 @@ export default function Quiz({preset,close,intent}:{preset:string;intent?:string
   return <dialog className="quiz-modal" ref={dialog} aria-labelledby="quiz-title" onCancel={e=>{e.preventDefault();if(!pending)close()}}>
     <div className="quiz-top"><span>Крок {step+1} з 5</span><button type="button" disabled={pending} onClick={close} aria-label="Закрити">×</button></div>
     <progress value={step+1} max={5} aria-label="Перебіг підбору"/>
-    <h2 tabIndex={-1} id="quiz-title" ref={heading}>{step<4?questions[step].label:callbackPhonePrompt}</h2>
+    <h2 tabIndex={-1} id="quiz-title" ref={heading}>{step<4?questions[step].label:<>{callbackPhoneHeading}<span className="quiz-phone-note">{callbackPhonePrompt}</span></>}</h2>
     {step<4 ? <div className="answers">{questions[step].options.map(o=><button key={o} type="button" aria-pressed={answers[questions[step].key]===o} onClick={()=>answer(o)}>{o}</button>)}</div> :
     <form onSubmit={submit}>
       <PhoneField hideLabel value={contacts.phone} onChange={phone=>{setContacts({...contacts,phone});setError('');}}/>
