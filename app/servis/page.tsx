@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {Frame} from '../ref';
 import {FAQ} from '../info';
 
@@ -20,10 +21,10 @@ export default function Service(){
     <p>Графік складаємо за мотогодинами та вимогами виробника.</p>
     <div className="maintenance-items">{maintenance.map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
    </div>
-   <img src="/images/service-meter.webp" alt="Перевірка параметрів електрообладнання" loading="lazy"/>
+   <Image src="/images/service-meter.webp" alt="Перевірка параметрів електрообладнання" width={650} height={975} unoptimized/>
   </section>
   <section className="work-section service-diagnosis">
-   <img src="/images/service-panel.webp" alt="Апаратура всередині електричної шафи" loading="lazy"/>
+   <Image src="/images/service-panel.webp" alt="Апаратура всередині електричної шафи" width={680} height={453} unoptimized/>
    <div><h2>Генератор працює з перебоями?</h2><p>Опишіть симптоми й вкажіть адресу. Інженер зв’яжеться з вами, щоб уточнити деталі та погодити діагностику.</p><button data-quiz>Замовити діагностику</button></div>
   </section>
   <FAQ items={[
