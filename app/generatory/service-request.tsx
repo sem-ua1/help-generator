@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {validPhone} from '../../content/site';
 import {PhoneField} from './phone-field';
+import {PrivacyNotice} from './privacy-notice';
 import {track,trackThenGo} from './quiz';
 
 const fields=[
@@ -70,6 +71,7 @@ export function ServiceRequest({close,mounting=false}:{close:()=>void;mounting?:
    </label>}
    {error&&<p role="alert">{error}</p>}
    <button className="primary" disabled={pending}>{pending?'Надсилаємо…':step===2?'Надіслати заявку':'Далі'}</button>
+   {step===2&&<PrivacyNotice/>}
    {!mounting&&step>0&&<button type="button" className="back" disabled={pending} onClick={()=>{setError('');setStep(step-1)}}>Назад</button>}
   </form>
  </dialog>;
