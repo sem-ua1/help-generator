@@ -16,6 +16,7 @@ export const ranges = [
     "uses": "Завод, ТЦ, медзаклад"
   }
 ];
+export const privacyPolicyPath = '/polityka-konfidentsiinosti';
 export const phone = '+380950218607';
 export const phoneLabel = '+38 095 021 86 07';
 export const primaryObjectOptions=['Склад або виробництво','Магазин або кафе','Медзаклад або офіс'];

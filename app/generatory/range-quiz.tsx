@@ -4,6 +4,7 @@ import {rangeQuestions} from '../../content/range-questions';
 import {validPhone,callbackPhoneHeading,callbackPhonePrompt} from '../../content/site';
 import {track,trackThenGo} from './quiz';
 import {PhoneField} from './phone-field';
+import {PrivacyNotice} from './privacy-notice';
 
 export function RangeQuiz({power,model,initialObject}:{power:string;model?:string;initialObject?:string}){
  const [step,move]=useState(initialObject?1:0);
@@ -65,6 +66,7 @@ export function RangeQuiz({power,model,initialObject}:{power:string;model?:strin
    <PhoneField hideLabel value={phone} onChange={value=>{setPhone(value);setError('');}}/>
    {error&&<p role="alert">{error}</p>}
    <button className="primary" disabled={pending}>{pending?'Надсилаємо…':'Отримати підбір'}</button>
+   <PrivacyNotice/>
   </form>}
   {step>0&&<button type="button" className="quiz-prev" disabled={pending} onClick={()=>{setError('');move(step-1);}}>‹ Назад</button>}
  </div>;

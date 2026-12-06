@@ -3,6 +3,7 @@ import {useEffect,useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import {channels,questions,validPhone,callbackPhoneHeading,callbackPhonePrompt} from '../../content/site';
 import {PhoneField} from './phone-field';
+import {PrivacyNotice} from './privacy-notice';
 export function track(event:string, fields:Record<string,unknown>={}) {
   const w=window as Window & {dataLayer?:unknown[]};
   (w.dataLayer ||= []).push({event,...fields});
@@ -58,6 +59,7 @@ export default function Quiz({preset,close,intent}:{preset:string;intent?:string
       <PhoneField hideLabel value={contacts.phone} onChange={phone=>{setContacts({...contacts,phone});setError('');}}/>
       <input className="trap" type="text" autoComplete="off" aria-hidden="true" tabIndex={-1} value={contacts.website} onChange={e=>setContacts({...contacts,website:e.target.value})}/>
       {error&&<p role="alert">{error}</p>}<button className="primary" disabled={pending}>{pending?'Надсилаємо…':'Отримати розрахунок'}</button>
+      <PrivacyNotice/>
     </form>}
     {step>0&&<button className="back" disabled={pending} onClick={()=>{setError('');setStep(step===2&&preset?0:step-1)}}>Назад</button>}
   </dialog>
