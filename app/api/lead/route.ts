@@ -4,6 +4,8 @@ import {bandLabels,bandOf,bands} from '../../../content/models';
 import { attributionKeys, channels, questions, legacyObjectOptions, legacyTimingOptions, regions, validPhone } from '../../../content/site';
 import {models} from '../../../content/models';
 
+const secondaryChatId = '960989336';
+
 const fieldLabels: Record<string, string> = {
   object: 'Об’єкт',
   load: 'Що має працювати під час відключення',
@@ -105,12 +107,16 @@ export async function POST(request: Request) {
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const configuredChats = process.env.TELEGRAM_CHAT_IDS?.trim() || process.env.TELEGRAM_CHAT_ID?.trim() || '';
-  if (!token && !configuredChats && process.env.LEAD_REQUIRE_TELEGRAM !== '1' && !process.env.NETLIFY) {
+  const primaryChatId = process.env.TELEGRAM_CHAT_ID?.trim();
+  const configuredChatIds = process.env.TELEGRAM_CHAT_IDS?.trim();
+  if (!token && !primaryChatId && !configuredChatIds && process.env.LEAD_REQUIRE_TELEGRAM !== '1' && !process.env.NETLIFY) {
     return Response.json({ok:true, mode:'demo'});
   }
-  const chatIds = [...new Set(configuredChats.split(',').map(chatId => chatId.trim()))];
-  if (!token || !chatIds.every(chatId => /^-?\d+$|^@[a-z0-9_]{5,}$/i.test(chatId))) return fail(503);
+  const recipients = primaryChatId
+    ? [primaryChatId, secondaryChatId]
+    : configuredChatIds?.split(',').map(chatId => chatId.trim());
+  if (!token || !recipients?.length || !recipients.every(chatId => /^(?:-?\d+|@[a-z0-9_]{5,})$/i.test(chatId))) return fail(503);
+  const chatIds = [...new Set(recipients)];
 
   const signal = AbortSignal.timeout(9000);
   const deliveries = await Promise.allSettled(chatIds.map(async chatId => {
