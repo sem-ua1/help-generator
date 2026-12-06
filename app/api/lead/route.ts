@@ -105,20 +105,28 @@ export async function POST(request: Request) {
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const chat = process.env.TELEGRAM_CHAT_ID?.trim();
-  if (!token && !chat && process.env.LEAD_REQUIRE_TELEGRAM !== '1' && !process.env.NETLIFY) {
+  const configuredChats = process.env.TELEGRAM_CHAT_IDS?.trim() || process.env.TELEGRAM_CHAT_ID?.trim() || '';
+  if (!token && !configuredChats && process.env.LEAD_REQUIRE_TELEGRAM !== '1' && !process.env.NETLIFY) {
     return Response.json({ok:true, mode:'demo'});
   }
-  if (!token || !chat) return fail(503);
+  const chatIds = [...new Set(configuredChats.split(',').map(chatId => chatId.trim()))];
+  if (!token || !chatIds.every(chatId => /^-?\d+$|^@[a-z0-9_]{5,}$/i.test(chatId))) return fail(503);
 
-  try {
-    const telegram=await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{
+  const signal = AbortSignal.timeout(9000);
+  const deliveries = await Promise.allSettled(chatIds.map(async chatId => {
+    const telegram = await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:chat,text:message,parse_mode:'HTML',link_preview_options:{is_disabled:true}}),
-      signal:AbortSignal.timeout(9000)
+      body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',link_preview_options:{is_disabled:true}}),
+      signal,
     });
-    if(!telegram.ok || !(await telegram.json()).ok) return fail(502);
-  } catch { return fail(502); }
+    return telegram.ok && (await telegram.json()).ok === true;
+  }));
+  const delivered = deliveries.filter(result => result.status === 'fulfilled' && result.value).length;
+  if (delivered === 0) return fail(502);
+  if (delivered < chatIds.length) {
+    console.warn('Telegram lead partially delivered', { delivered, total: chatIds.length });
+    return Response.json({ok:true, mode:'partial'});
+  }
   return Response.json({ok:true});
 }
 

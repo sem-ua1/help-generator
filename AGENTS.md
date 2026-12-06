@@ -83,7 +83,7 @@
 - Після успіху — редірект на `/dyakuyemo` («Дякуємо! Інженер зв'яжеться з вами найближчим часом» + месенджери + кнопка на головну).
 
 ## 8. Заявки
-- `app/api/lead/route.ts`: приймає відповіді квізу + UTM (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid` — зберігати з першого візиту в `localStorage`) і шле в Telegram: env `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Без env — повертає 200 і пише в лог (щоб preview працював).
+- `app/api/lead/route.ts`: приймає відповіді квізу й UTM з першого візиту та надсилає повідомлення в Telegram. У Netlify змінні `TELEGRAM_BOT_TOKEN` і `TELEGRAM_CHAT_IDS` (ID через кому) мають бути доступні Functions. `TELEGRAM_CHAT_ID` підтримується для конфігурацій з одним одержувачем. Режим `LEAD_DELIVERY_MODE=dry-run` перевіряє заявку без виклику Telegram API.
 - Валідація телефону на клієнті і на сервері. Honeypot-поле від спаму.
 
 ## 9. Аналітика
