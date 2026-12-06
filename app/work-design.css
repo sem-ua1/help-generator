@@ -108,15 +108,15 @@
 .home-root .power-card .power-card-cta{display:block;color:var(--sem-green)}
 .home-root .power-card:hover .power-card-cta,.home-root .power-card:focus-visible .power-card-cta{background:var(--sem-green);color:var(--sem-white)}
 .home-root .home-selection{padding:26px max(20px,5.55vw) 44px}
-.home-selection-panel{display:grid;justify-items:center;gap:22px;padding:clamp(24px,3.8vw,48px) clamp(16px,4vw,48px);text-align:center;color:var(--sem-white)}
+.home-selection-panel{display:grid;justify-items:start;gap:16px;padding:clamp(24px,3.8vw,48px) clamp(16px,4vw,48px);text-align:left;color:var(--sem-white)}
 .home-root .home-selection > .home-selection-panel{border-left:8px solid var(--sem-green-bright)}
-.home-selection-panel h2{margin:0;font-size:clamp(25px,3.2vw,46px);line-height:1.12;letter-spacing:-.025em}
+.home-selection-panel h2{margin:0;font-size:clamp(25px,3vw,42px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.home-selection-copy p{margin:10px 0 0;max-width:57ch;color:var(--sem-border);font-size:clamp(14px,1.15vw,17px);line-height:1.5}
 .home-selection-action{display:flex;width:min(100%,290px);box-sizing:border-box;align-items:center;justify-content:space-between;gap:20px;padding:13px 15px 13px 20px;border-radius:12px;background:var(--sem-green-bright);color:var(--sem-navy);font-weight:850;white-space:nowrap;transition:background .18s ease}
 .home-selection-action span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sem-navy);color:var(--sem-white)}
 .home-selection-action:hover,.home-selection-action:focus-visible{opacity:1;background:var(--sem-green-bright-hover)}
 @media(max-width:768px){
  .home-root .home-selection{padding:34px 20px!important}
- .home-selection-panel{gap:18px}
 }
 .home-root .power-card{overflow:hidden}
 @media(max-width:768px){
@@ -125,13 +125,11 @@
 
 @media(min-width:769px){
  .home-selection-panel{
-  grid-template-columns:minmax(0,max-content) minmax(0,346px);
+  grid-template-columns:minmax(0,620px) minmax(190px,290px);
   align-items:center;
   justify-content:center;
-  gap:clamp(20px,4vw,56px);
-  text-align:left;
+  gap:clamp(20px,3vw,36px);
  }
- .home-selection-panel h2 span{display:block}
  .home-selection-action{width:100%;padding-block:15px;font-size:17px}
  .home-root > [data-section=steps]{padding-block:48px 45px!important}
  .home-root > [data-section=steps] > h2{margin-bottom:26px!important}
