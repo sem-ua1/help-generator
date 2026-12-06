@@ -11,7 +11,7 @@
 ## 1. Стек і деплой
 - Next.js (App Router) + TypeScript. Стилі — CSS Modules або звичайний CSS. Без UI-кітів, без Tailwind-тем, без бібліотек анімацій.
 - Шрифт Manrope через `next/font/google` (ваги 400, 500, 600, 700, 800; subsets `latin`, `cyrillic`).
-- Деплой — **тільки Vercel Preview**. Ніколи не `vercel --prod` і не прив'язка домену. Якщо репозиторій підключений до Vercel — пуш у гілку `preview/home` дає preview-URL. Якщо ні — `vercel deploy` (без `--prod`). У кінці задачі віддай preview-URL.
+- Деплой — **Netlify** з конфігурацією `netlify.toml`. Для перевірки використовуй Deploy Preview або draft deploy. Прив’язку домену та публікацію в production погоджуй окремо.
 - Поточний сайт на WordPress не чіпаєш.
 
 ## 2. Еталон
