@@ -47,7 +47,7 @@ JSON-звіти лежать в `.compare/final-lighthouse-*.json`. Lighthouse �
 |---|---|
 | [Бренд · модель] | content/models.ts, content/templates.json, design/catalog.html, design/product.html |
 | [X], [Д×Ш×В] | content/models.ts, content/templates.json, app/generatory/product.tsx, design/product.html. Невідомі максимальна потужність, витрата, бак, шум, габарити та вага |
-| [ТЕЛЕФОН СЕРВІСУ], [ТЕЛЕФОН БУХГАЛТЕРІЇ], [EMAIL], [ГРАФІК] | content/site.ts, public/home.html, content/templates.json, design/catalog.html, design/product.html |
+| [ТЕЛЕФОН СЕРВІСУ], [ТЕЛЕФОН БУХГАЛТЕРІЇ], [EMAIL], [ГРАФІК] | content/site.ts, content/home-template.html, content/templates.json, design/catalog.html, design/product.html |
 | [Об’єкт], [місто], [кВт], [днів] | app/obiekty/page.tsx |
 | [N] | Лише design/catalog.html. На сайті виводиться обчислений лічильник |
 

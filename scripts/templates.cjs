@@ -1,7 +1,7 @@
 // Extract the supplied static designs once; only trusted project markup becomes a template.
 const fs=require('node:fs'), {load}=require('cheerio');
 const read=name=>load(fs.readFileSync(name,'utf8'));
-const c=read('design/catalog.html'), p=read('design/product.html'), h=read('public/home.html');
+const c=read('design/catalog.html'), p=read('design/product.html'), h=read('content/home-template.html');
 const cs=c('body>div').children(), ps=p('body>div').children();
 const urls={'Головна':'/','Генератори':'/generatory','Монтаж і АВР':'/montazh','Сервіс':'/servis','Сервіс і ТО':'/servis',"Об'єкти":'/obiekty','Про нас':'/#about','Контакти':'/kontakty','10–30 кВт':'/generatory/10-30-kvt','30–50 кВт':'/generatory/30-50-kvt','50–150 кВт':'/generatory/50-150-kvt','150+ кВт':'/generatory/150-plus-kvt','Подзвонити інженеру':'tel:+380977087558','Весь каталог →':'/generatory','Замовити монтаж →':'/montazh','Viber':'viber://chat?number=%2B380977087558','Telegram':'https://t.me/+380977087558','WhatsApp':'https://wa.me/380977087558'};
 function prepare(dom){dom('a[href="#"]').each((_,e)=>{const a=dom(e),t=a.text().trim()||a.attr('aria-label');if(urls[t])a.attr('href',urls[t]);else if(/Розрахувати|Підібрати|Залишити заявку/.test(t))a.attr({'href':'?quiz=1','data-quiz':''});else if(t?.includes('097'))a.attr('href','tel:+380977087558');else a.removeAttr('href')});dom('img[src="./generator.svg"]').attr('src','/images/generator.svg')}
