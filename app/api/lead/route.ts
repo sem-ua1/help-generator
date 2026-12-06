@@ -4,7 +4,15 @@ import {bandLabels,bandOf,bands} from '../../../content/models';
 import { attributionKeys, channels, questions, legacyObjectOptions, legacyTimingOptions, regions, validPhone } from '../../../content/site';
 import {models} from '../../../content/models';
 
-const secondaryChatId = '960989336';
+const telegramRecipients = [
+  {name:'primary', chatId:'7106136821'},
+  {name:'secondary', chatId:'960989336'},
+] as const;
+
+const leadBackupKeys = [
+  'flow', 'phone', 'name', 'channel', 'region', 'object', 'load', 'power',
+  'avr', 'fuel', 'when', 'model', 'request', 'issue', 'address', 'intent',
+];
 
 const fieldLabels: Record<string, string> = {
   object: 'Об’єкт',
@@ -40,8 +48,31 @@ function sourcePage(request: Request, fallback: string) {
   return fallback;
 }
 
+async function sendTelegramLead(chatId: string, token: string | undefined, message: string, signal: AbortSignal) {
+  if (!token) return {ok:false, httpStatus:null, telegramCode:null, reason:'missing_token'};
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',link_preview_options:{is_disabled:true}}),
+      signal,
+    });
+    const result = await response.json().catch(() => null);
+    const ok = response.ok && result?.ok === true;
+    return {
+      ok,
+      httpStatus:response.status,
+      telegramCode:Number.isInteger(result?.error_code) ? result.error_code : null,
+      reason:ok ? null : 'telegram_rejected',
+    };
+  } catch {
+    return {ok:false, httpStatus:null, telegramCode:null, reason:signal.aborted ? 'timeout' : 'network_error'};
+  }
+}
+
 export async function POST(request: Request) {
-  const fail = (status:number) => Response.json({ok:false},{status});
+  const fail = (status:number) => Response.json({ok:false,error:'invalid_request'},{status});
   if (!request.headers.get('content-type')?.includes('application/json')) return fail(415);
   const body = await request.text();
   if (body.length > 8000) return fail(413);
@@ -85,14 +116,22 @@ export async function POST(request: Request) {
       ? leadField('Коли потрібно', data.when)
       : leadField(fieldLabels[q.key], data[q.key])));
     if (data.region) fields.push(leadField('Область', data.region));
-    if (data.channel !== 'Дзвінок') fields.push(leadField('Бажаний зв’язок', data.channel));
+    fields.push(leadField('Бажаний зв’язок', data.channel));
   }
 
-  const source = [leadField('Сторінка', sourcePage(request, fallbackPage))];
-  const campaign = attributionKeys.flatMap(key => {
+  const context = process.env.LEAD_DEPLOY_CONTEXT;
+  if (context === 'deploy-preview' || context === 'branch-deploy') {
+    return Response.json({ok:true, mode:'dry-run'});
+  }
+  if (context !== 'production') return Response.json({ok:true, mode:'demo'});
+
+  const page = sourcePage(request, fallbackPage);
+  const attribution = Object.fromEntries(attributionKeys.flatMap(key => {
     const value = data.attribution?.[key];
-    return typeof value === 'string' && value.trim() ? [`${key}: ${value.trim().slice(0, 120)}`] : [];
-  });
+    return typeof value === 'string' && value.trim() ? [[key, value]] : [];
+  }));
+  const source = [leadField('Сторінка', page)];
+  const campaign = Object.entries(attribution).map(([key, value]) => `${key}: ${value.trim().slice(0, 120)}`);
   if (campaign.length) source.push(leadField('Реклама', campaign.join(' · ')));
   const message = [
     `<b>HELP GENERATOR | ${title}</b>`,
@@ -102,38 +141,33 @@ export async function POST(request: Request) {
     ...source,
   ].join('\n');
 
-  if (process.env.LEAD_DELIVERY_MODE === 'dry-run') {
-    return Response.json({ok:true, mode:'dry-run'});
-  }
-
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const primaryChatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  const configuredChatIds = process.env.TELEGRAM_CHAT_IDS?.trim();
-  if (!token && !primaryChatId && !configuredChatIds && process.env.LEAD_REQUIRE_TELEGRAM !== '1' && !process.env.NETLIFY) {
-    return Response.json({ok:true, mode:'demo'});
-  }
-  const recipients = primaryChatId
-    ? [primaryChatId, secondaryChatId]
-    : configuredChatIds?.split(',').map(chatId => chatId.trim());
-  if (!token || !recipients?.length || !recipients.every(chatId => /^(?:-?\d+|@[a-z0-9_]{5,})$/i.test(chatId))) return fail(503);
-  const chatIds = [...new Set(recipients)];
-
+  const leadId = crypto.randomUUID();
   const signal = AbortSignal.timeout(9000);
-  const deliveries = await Promise.allSettled(chatIds.map(async chatId => {
-    const telegram = await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',link_preview_options:{is_disabled:true}}),
-      signal,
-    });
-    return telegram.ok && (await telegram.json()).ok === true;
-  }));
-  const delivered = deliveries.filter(result => result.status === 'fulfilled' && result.value).length;
-  if (delivered === 0) return fail(502);
-  if (delivered < chatIds.length) {
-    console.warn('Telegram lead partially delivered', { delivered, total: chatIds.length });
-    return Response.json({ok:true, mode:'partial'});
+  const deliveries = await Promise.all(telegramRecipients.map(async ({name, chatId}) => ({
+    name,
+    chat_id:chatId,
+    ...await sendTelegramLead(chatId, token, message, signal),
+  })));
+
+  const delivered = deliveries.filter(result => result.ok).length;
+  if (delivered < deliveries.length) {
+    const submission = Object.fromEntries(leadBackupKeys.flatMap(key => {
+      const value = data[key];
+      return typeof value === 'string' ? [[key, value]] : [];
+    }));
+    console.error(JSON.stringify({event:'lead_delivery_fallback', leadId, title, page, submission, attribution, deliveries}));
+  } else {
+    console.info(JSON.stringify({event:'lead_telegram_delivered', leadId, deliveries}));
   }
-  return Response.json({ok:true});
+
+  const mode = delivered === deliveries.length ? 'telegram' : delivered === 0 ? 'fallback' : 'partial';
+  return Response.json({
+    ok:true,
+    mode,
+    leadId,
+    delivery:deliveries.map(({name, ok, httpStatus, telegramCode, reason}) => ({name, ok, httpStatus, telegramCode, reason})),
+  });
 }
 
 

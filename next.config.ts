@@ -1,8 +1,7 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
   env: {
-    LEAD_REQUIRE_TELEGRAM: process.env.LEAD_REQUIRE_TELEGRAM ?? '0',
-    LEAD_DELIVERY_MODE: process.env.LEAD_DELIVERY_MODE ?? '',
+    LEAD_DEPLOY_CONTEXT: process.env.CONTEXT ?? '',
   },
   async redirects(){
     return [

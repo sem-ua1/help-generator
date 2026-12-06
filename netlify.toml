@@ -4,8 +4,6 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  LEAD_REQUIRE_TELEGRAM = "1"
-  LEAD_DELIVERY_MODE = "dry-run"
 
 [[headers]]
   for = "/*"
