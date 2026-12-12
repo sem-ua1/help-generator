@@ -4,29 +4,31 @@ import {useEffect,useRef} from 'react';
 import type {LeadFieldSet,LeadPower} from '../content/lead-form';
 import {LeadForm} from './lead-form';
 
-export function LeadPopup({fields,title,defaultPower}:{
+export function LeadPopup({fields,title,defaultPower,id='zayavka'}:{
   fields:LeadFieldSet;
   title?:string;
   defaultPower?:LeadPower;
+  id?:string;
 }){
   const dialog=useRef<HTMLDialogElement>(null);
 
   useEffect(()=>{
     const modal=dialog.current;
     if(!modal) return;
+    const target='#'+id;
     function open(event:MouseEvent){
       if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-      const link=(event.target as Element).closest('a[href="#zayavka"]');
-      if(!link||!modal) return;
+      const link=event.target instanceof Element?event.target.closest('a[href]'):null;
+      if(link?.getAttribute('href')!==target||!modal) return;
       event.preventDefault();
       if(!modal.open) modal.showModal();
     }
     document.addEventListener('click',open);
-    if(location.hash==='#zayavka'&&!modal.open) modal.showModal();
+    if(location.hash===target&&!modal.open) modal.showModal();
     return ()=>document.removeEventListener('click',open);
-  },[]);
+  },[id]);
 
-  return <dialog id="zayavka" ref={dialog} className="lead-popup" aria-label={title??'Отримати розрахунок'}
+  return <dialog id={id} ref={dialog} className="lead-popup" aria-label={title??'Отримати розрахунок'}
     onClick={event=>{if(event.target===event.currentTarget) event.currentTarget.close()}}>
     <div className="lead-popup-panel">
       <button type="button" className="lead-popup-close" aria-label="Закрити форму" onClick={()=>dialog.current?.close()}>

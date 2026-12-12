@@ -102,6 +102,10 @@ export function LeadForm({id='zayavka',defaultPower,fields='standard',title='О�
       {error&&<p role="alert">{error}</p>}
       <button type="submit" className="lead-button" disabled={pending}>{pending?'Надсилаємо…':submitLabel}</button>
       <p className="lead-form-promise">{leadPromise}</p>
+      {compact&&<div className="lead-form-desktop-note">
+        <p>Зв’яжемось з вами та за 1 день дамо 2–3 варіанти з цінами</p>
+        <strong>+ 1 рік ТО безкоштовно</strong>
+      </div>}
       <PrivacyNotice/>
     </form>
   </section>;

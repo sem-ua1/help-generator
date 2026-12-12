@@ -4,6 +4,7 @@ import Script from 'next/script';
 import {AlreadyHaveGenerator} from './existing-generator';
 import {AboutHelpGenerator,WhyHelpGenerator} from './company-blocks';
 import {LeadForm} from './lead-form';
+import {LeadPopup} from './lead-popup';
 import {contacts,phone} from '../content/site';
 
 export default function Home(){
@@ -22,6 +23,7 @@ export default function Home(){
     <main className="home-root" style={{width:'100%',background:'var(--sem-surface)',color:'var(--sem-text)'}}>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:services}}/>
       <AlreadyHaveGenerator/>
+      <LeadPopup id="zayavka-existing" fields="project"/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:progress}}/>
       <div data-section="cta"><LeadForm title="Розрахуємо монтаж під ваш об’єкт" fields="project" compact/></div>
       <WhyHelpGenerator/>

@@ -7,6 +7,7 @@ import {bands,bandLabels,bandOf} from '../../content/models';
 import selection from '../../content/selection.json';
 import {generatorDetails,manufacturerCountries} from '../../content/generator-profiles';
 import {ranges} from '../../content/site';
+import {catalogModelCount} from '../../content/catalog';
 import {CatalogOffer} from './catalog-offer';
 import {ModelCard} from './model-card';
 import './range.css';
@@ -14,6 +15,7 @@ import './range.css';
 const coverNames=['C17 D5','G45QS','HSF-110 T5','DE220E0'];
 const sortedSelection=[...selection].sort((a,b)=>a.kw-b.kw);
 const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
+const firstCatalogCover=selection.find(model=>model.brand==='HIMOINSA'&&model.name==='HSY-20 T5')!;
 
 function GeneratorPhoto({model,cover=false}:{model:(typeof selection)[number];cover?:boolean}){
   return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
@@ -44,7 +46,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     </>}
     {index<0?<section className="range-body"><h2>Оберіть потужність</h2>
       <div className="range-grid">{bands.map((slug,i)=>{
-        const cover=covers[i];
+        const cover=i===0?firstCatalogCover:covers[i];
         return <a className="range-card" key={slug} href={'/generatory/'+slug}>
           <GeneratorPhoto model={cover} cover/>
           <div className="range-card-details"><h3>{bandLabels[i]}</h3><p>{ranges[i].uses}</p>
@@ -53,9 +55,10 @@ export default function Catalog({band='',title='Підберемо ідеаль�
           </div>
         </a>;
       })}</div>
-      <details className="selection-index"><summary>Каталог підбору · {selection.length} моделей</summary>
+      <details className="selection-index"><summary>Каталог підбору · {catalogModelCount} моделей</summary>
         <ul>{sortedSelection.map(m=><li key={m.brand+m.name}>{m.brand} {m.name} · {manufacturerCountries[m.brand]} · {m.kw.toLocaleString('uk-UA')} кВт</li>)}</ul>
       </details>
+      <p className="selection-summary">У каталозі підбору {catalogModelCount} моделей провідних брендів. Проконсультуємо, підберемо генератор під ваш об’єкт і додатково прорахуємо монтаж.</p>
     </section>:<>
       <section className="range-body">
         {large&&<h2>Приклади моделей</h2>}
