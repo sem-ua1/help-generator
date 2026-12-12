@@ -6,14 +6,14 @@ const base=process.argv[2]||'http://localhost:3000';
 const screenshotDir=process.env.LEAD_SCREENSHOTS;
 const screenshotPaths=process.env.LEAD_SCREENSHOT_PATHS?.split(',');
 const formScreens=process.env.FORM_REVIEW_SCREENSHOTS;
+const skipSubmissions=process.env.LEAD_NO_SUBMIT==='1';
 const modelPaths=[12,16,22,33,44,60,80,100,150,200,300,400].map(kw=>'/generatory/dyzelnyi-'+kw+'-kvt');
 const paths=['/','/generatory','/generatory/10-30-kvt','/generatory/30-50-kvt','/generatory/50-150-kvt','/generatory/150-plus-kvt','/montazh','/servis',...modelPaths];
 const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'];
 const ranges=paths.slice(2,6);
 const project=['name','phone','object','need_selection','page','website'];
-const catalog=['name','phone','power','object','need_selection','page','website'];
-const service=['name','phone','power','comment','page','website'];
-const expectedFields=path=>path==='/servis'?service:path==='/generatory'||ranges.includes(path)?catalog:project;
+const service=['name','phone','comment','page','website'];
+const expectedFields=path=>path==='/servis'?service:project;
 const popupTrigger=path=>path==='/montazh'?'.installation-hero [href="#zayavka"]':
   path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
@@ -27,6 +27,11 @@ try{
     const context=await browser.newContext(width===390?{...devices['iPhone SE'],viewport:{width,height}}:{viewport:{width,height}});
     const page=await context.newPage();
     await context.route('https://www.googletagmanager.com/**',route=>route.abort());
+    let blockedSubmissions=0;
+    if(skipSubmissions)await context.route('**/api/lead',route=>{
+      blockedSubmissions++;
+      return route.abort();
+    });
 
     if(width===390){
       const redirect=await context.request.get(base+'/generatory?quiz=1',{maxRedirects:0});
@@ -70,6 +75,7 @@ try{
       const assertForm=async activeForm=>{
         assert.deepEqual(await activeForm.locator('[name]').evaluateAll(nodes=>nodes.map(node=>node.name)),expectedFields(path),path);
         const section=activeForm.locator('..');
+        const homeInline=path==='/'&&await section.getAttribute('id')==='zayavka';
         await section.getByRole('heading',{name:'Залиште заявку',exact:true}).waitFor();
         await section.getByText('або зв’яжіться з нашим спеціалістом напряму',{exact:true}).waitFor();
         if(path!=='/servis'){
@@ -78,7 +84,11 @@ try{
           );
           assert(selection.y>object.y,path);
           if(width===1440){
-            assert(Math.abs(name.x-phone.x)<1&&Math.abs(name.x-submit.x)<1&&phone.y>name.y&&submit.y>phone.y,path);
+            assert(Math.abs(name.x-phone.x)<1&&phone.y>name.y&&submit.y>phone.y,path);
+            if(homeInline){
+              const center=(await activeForm.boundingBox());
+              assert(Math.abs(submit.x+submit.width/2-center.x-center.width/2)<1,path);
+            }else assert(Math.abs(name.x-submit.x)<1,path);
             assert(object.x>name.x&&Math.abs(object.y-name.y)<1&&Math.abs(object.x-selection.x)<1,path);
           }
         }
@@ -87,6 +97,10 @@ try{
         assert.equal(await privacy.locator('a').getAttribute('href'),'/polityka-konfidentsiinosti',path);
         assert.doesNotMatch(await activeForm.textContent(),/Інженер зв’яжеться та дасть|\*/,path);
         const card=section.locator('.lead-contact-card');
+        if(homeInline&&width===1440){
+          const [identity,actions]=await Promise.all([card.locator('p').boundingBox(),card.locator('.lead-contact-actions').boundingBox()]);
+          assert(Math.abs(actions.x-identity.x-identity.width-20)<1,path);
+        }
         const links=card.getByRole('link');
         assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href'))),[
           'tel:+380950218607','viber://chat?number=%2B380950218607','https://t.me/Vitala8620',
@@ -172,9 +186,9 @@ try{
           const current=page.locator('.installation-existing:visible .lead-button');
           const needed=page.locator('.generator-selection-action');
           assert.equal(await current.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(8, 110, 40)');
-          assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(189, 32, 44)');
+          assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(5, 53, 104)');
           await needed.hover();
-          assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(158, 24, 34)');
+          assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(1, 26, 51)');
         }
         const trigger=page.locator(popupTrigger(path)).first();
         await trigger.click();
@@ -208,7 +222,7 @@ try{
           await page.mouse.click(3,3);
           await dialog.waitFor({state:'hidden'});
         }
-        if(width===1440)continue;
+        if(width===1440||skipSubmissions)continue;
         await trigger.click();
       }
 
@@ -223,12 +237,11 @@ try{
           if(formScreens)await why.screenshot({path:formScreens+'/'+slug+'-why-390.png',animations:'disabled',scale:'css'});
         }
       }
-      if(width===1440||(modelPaths.includes(path)&&!path.endsWith('dyzelnyi-33-kvt')))continue;
+      if(skipSubmissions||width===1440||(modelPaths.includes(path)&&!path.endsWith('dyzelnyi-33-kvt')))continue;
       async function submit(trap,activeForm=form,checked=trap){
         await activeForm.waitFor();
         await activeForm.locator('[name=name]').fill('Тестова заявка');
         await activeForm.locator('[name=phone]').fill('0950000000');
-        if(expectedFields(path).includes('power'))await activeForm.locator('[name=power]').selectOption('150+ кВт');
         if(expectedFields(path).includes('object'))await activeForm.locator('[name=object]').selectOption('Виробництво або склад');
         if(expectedFields(path).includes('need_selection')&&checked)await activeForm.getByRole('checkbox').check();
         if(expectedFields(path).includes('comment'))await activeForm.locator('[name=comment]').fill('Перевірка сервісу');
@@ -286,10 +299,11 @@ try{
         assert.deepEqual(clickEvents,['click_phone','click_viber','click_telegram','click_whatsapp']);
       }
     }
+    assert.equal(blockedSubmissions,0);
     await context.close();
     console.log(width,'routes, layouts, lead fields and dialog controls passed');
   }
-  console.log('301, all form variants, dry-run, honeypot, analytics and redirect passed.');
+  console.log(skipSubmissions?'301, field layout and contact tracking passed. Zero submission requests.':'301, all form variants, dry-run, honeypot, analytics and redirect passed.');
 }finally{
   await browser.close();
 }

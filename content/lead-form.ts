@@ -4,7 +4,6 @@ export const leadObjects=['Виробництво або склад','ТЦ аб�
 export const leadFormTitle='Залиште заявку';
 export const leadFieldSets={
  project:['object'],
- catalog:['power','object'],
- service:['power','comment'],
+ service:['comment'],
 } as const;
 export type LeadFieldSet=keyof typeof leadFieldSets;

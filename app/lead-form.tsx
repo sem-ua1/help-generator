@@ -2,7 +2,7 @@
 
 import {useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
-import {leadFieldSets,leadFormTitle,leadObjects,leadPowers,type LeadFieldSet,type LeadPower} from '../content/lead-form';
+import {leadFieldSets,leadFormTitle,leadObjects,type LeadFieldSet,type LeadPower} from '../content/lead-form';
 import {phone as engineerPhone,phoneLabel,telegramUrl,validPhone} from '../content/site';
 import {PhoneField} from './generatory/phone-field';
 import {PrivacyNotice} from './generatory/privacy-notice';
@@ -73,7 +73,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
       const source=location.pathname==='/servis'?'service':location.pathname==='/montazh'?'mounting':
         /^\/generatory\/(?:10-30|30-50|50-150|150-plus)-kvt$/.test(location.pathname)?'power-page':undefined;
       trackThenGo('generate_lead',{
-        power:values.power??defaultPower??'Не знаю',
+        power:defaultPower??'Не знаю',
         ...(asksForSelection&&{need_selection:values.need_selection}),
         ...(source&&{source}),
       },'/dyakuyemo');
@@ -102,11 +102,6 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
     <form className={'lead-form'+(asksForSelection?' lead-form-project':'')} onSubmit={submit} aria-busy={pending}>
         <label className="lead-name">Ім’я<input name="name" type="text" autoComplete="given-name" maxLength={100} required/></label>
         <PhoneField value={phone} onChange={setPhone}/>
-        {visibleFields.includes('power')&&<label className="lead-power">Потужність
-          <select name="power" required defaultValue={defaultPower??''}><option value="" disabled>Оберіть потужність</option>
-            {leadPowers.map(power=><option key={power}>{power}</option>)}
-          </select>
-        </label>}
         {visibleFields.includes('object')&&<>
           <label className="lead-object">Тип об’єкта
             <select name="object" required defaultValue=""><option value="" disabled>Оберіть об’єкт</option>

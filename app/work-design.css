@@ -186,8 +186,8 @@
 .large-range-objects .objects-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:0}
 .large-range-objects .objects-grid figure{min-height:0;aspect-ratio:16/9}
 .large-range-objects .objects-grid figcaption{padding:18px 10px 8px;font-size:13px;line-height:1.3}
-.work-page .generator-selection-action{background:#bd202c;color:white}
-.work-page .generator-selection-action:hover{background:#9e1822;color:white}
+.work-page .generator-selection-action{background:var(--sem-blue);color:white}
+.work-page .generator-selection-action:hover{background:var(--sem-navy);color:white}
 .model-lead-link{padding-top:12px}
 .reference .ref-bar .lead-button{flex:1;background:var(--sem-green);color:white}
 .reference .ref-bar .lead-button:hover{background:var(--sem-green-hover)}
@@ -349,13 +349,15 @@ body:has(.lead-popup[open]){overflow:hidden}
 
 @media(min-width:769px){
  .lead-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
- .lead-form-project{grid-template-areas:"name object" "phone selection" "submit power"}
+ .lead-form-project{grid-template-areas:"name object" "phone selection" "submit ."}
  .lead-form-project .lead-name{grid-area:name}
  .lead-form-project .lead-phone{grid-area:phone}
  .lead-form-project .lead-object{grid-area:object}
  .lead-form-project .lead-selection{grid-area:selection;align-self:end}
- .lead-form-project .lead-power{grid-area:power}
  .lead-form-project .lead-button{grid-area:submit;align-self:end}
+ .home-root .lead-form-compact .lead-contact-card{justify-content:flex-start;column-gap:20px}
+ .home-root .lead-form-compact .lead-form-project{grid-template-areas:"name object" "phone selection" "submit submit"}
+ .home-root .lead-form-compact .lead-button{width:min(100%,360px);justify-self:center}
  .lead-form :is(.privacy-notice,[role=alert]),.lead-form:not(.lead-form-project) :is(.lead-comment,.lead-button){grid-column:1 / -1}
  .lead-contact-intro{font-size:18px;font-weight:650;margin-bottom:12px}
  .lead-contact-card{padding:10px 14px}

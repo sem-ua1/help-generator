@@ -94,9 +94,8 @@ export async function POST(request: Request) {
     const pathname=new URL(page).pathname.replace(/\/$/,'')||'/';
     const service=pathname==='/servis';
     const range=bands.findIndex(band=>pathname==='/generatory/'+band);
-    const needsPower=service||pathname==='/generatory';
     if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
-       ((needsPower||data.power!==undefined)&&!leadPowers.includes(data.power))||
+       (data.power!==undefined&&!leadPowers.includes(data.power))||
        ((!service||data.object!==undefined)&&!leadObjects.includes(data.object))||
        (data.need_selection!==undefined&&(service||!['yes','no'].includes(data.need_selection)))||
        (data.comment!==undefined&&(typeof data.comment!=='string'||data.comment.length>700)))return fail(422);
