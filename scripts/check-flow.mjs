@@ -142,7 +142,10 @@ try{
         const titleColors=await page.locator('.intro h1 span').evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).color));
         assert.deepEqual(titleColors,['rgb(255, 255, 255)','rgb(255, 255, 255)','rgb(255, 255, 255)']);
         assert.deepEqual(await popupForm.locator('[name]').evaluateAll(nodes=>nodes.map(node=>node.name)),project);
-        await page.evaluate(()=>scrollTo(0,0));
+        await page.evaluate(()=>new Promise(resolve=>{
+          scrollTo(0,0);
+          requestAnimationFrame(()=>requestAnimationFrame(resolve));
+        }));
         await page.waitForFunction(()=>Math.abs(document.querySelector('.home-root header').getBoundingClientRect().top)<2);
         await page.evaluate(()=>scrollTo(0,600));
         await page.waitForFunction(()=>document.querySelector('.home-root header').getBoundingClientRect().bottom<=0);
