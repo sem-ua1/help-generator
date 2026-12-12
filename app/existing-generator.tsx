@@ -1,6 +1,6 @@
-export function AlreadyHaveGenerator({installation}:{installation?:'mobile'|'desktop'}){
-  const action=<a className="lead-button" href={installation?'#zayavka':'#zayavka-existing'} aria-haspopup="dialog">Отримати розрахунок</a>;
-  if(installation) return <section className={'work-section service-choice installation-existing installation-existing--'+installation}>
+export function AlreadyHaveGenerator({installation}:{installation?:boolean}){
+  const action=<a className="lead-button" href={installation?'#zayavka':'#zayavka-existing'} aria-haspopup={installation?undefined:'dialog'}>Отримати розрахунок</a>;
+  if(installation) return <section className="work-section service-choice installation-existing">
     <div>
       <h2>Вже є генератор?</h2>
       <p>Підключення, автоматика й запуск під навантаженням. Розрахунок за 1 день.</p>

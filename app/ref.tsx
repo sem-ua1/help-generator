@@ -24,7 +24,7 @@ export function Frame({children,showCta=true,service=false,mounting=false,hideFo
 }){
   const header=service?t.header.replace('Залишити заявку','Замовити сервіс'):t.header;
   const footer=hideFooterCta?t.footer.replace(/<a[^>]*data-lead-link[^>]*>[^<]*<\/a>/,''):t.footer;
-  return <main className="reference">
+  return <main className={service?'reference reference-service':'reference'}>
     <div className="ref-head" data-section="header">
       <Mark html={header}/>
       <details><summary aria-label="Меню">☰</summary><nav>{[['Генератори','generatory'],['Монтаж і АВР','montazh'],['Сервіс','servis'],['Об’єкти','obiekty'],['Про нас','pro-nas'],['Контакти','kontakty']].map(([label,url])=><a key={url} href={'/'+url}>{label}</a>)}</nav></details>
@@ -32,9 +32,9 @@ export function Frame({children,showCta=true,service=false,mounting=false,hideFo
     {children}
     {popup?<LeadPopup {...popup}/>:showCta&&<div data-section="cta"><LeadForm/></div>}
     <div data-section="footer"><Mark html={footer.replace('[ТЕЛЕФОН БУХГАЛТЕРІЇ]',contacts.accountsLabel).replace('[БУХГАЛТЕРІЯ_TEL]',contacts.accounts)}/></div>
-    <div className={'ref-bar'+(service||mounting?' ref-bar-single':'')}>
-      <a className="lead-button" href="#zayavka">{service?'Замовити сервіс':'Отримати розрахунок'}</a>
-      {!service&&!mounting&&<a href={'tel:'+phone} aria-label="Подзвонити інженеру">☎</a>}
-    </div>
+    {!service&&<div className={'ref-bar'+(mounting?' ref-bar-single':'')}>
+      <a className="lead-button" href="#zayavka">Отримати розрахунок</a>
+      {!mounting&&<a href={'tel:'+phone} aria-label="Подзвонити інженеру">☎</a>}
+    </div>}
   </main>;
 }

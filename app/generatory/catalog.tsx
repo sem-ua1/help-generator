@@ -16,6 +16,7 @@ const coverNames=['C17 D5','G45QS','HSF-110 T5','DE220E0'];
 const sortedSelection=[...selection].sort((a,b)=>a.kw-b.kw);
 const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
 const firstCatalogCover=selection.find(model=>model.brand==='HIMOINSA'&&model.name==='HSY-20 T5')!;
+const largeRangeCover='/images/ranges/cat-150-plus.webp';
 
 function GeneratorPhoto({model,cover=false}:{model:(typeof selection)[number];cover?:boolean}){
   return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
@@ -35,7 +36,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
   }
   return <Frame hideFooterCta popup={{fields:'project',defaultPower:index<0?undefined:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт'}}><div className="range-page">
     <section className="range-intro range-photo-intro">
-      <Image className="range-hero-image" src={(covers[index]||covers[1]).image} alt="" fill sizes="100vw" preload/>
+      <Image className="range-hero-image" src={large?largeRangeCover:(covers[index]||covers[1]).image} alt="" fill sizes="100vw" preload/>
       <div className="range-hero-copy">
         <nav aria-label="Хлібні крихти"><a href="/">Головна</a> / <a href="/generatory">Генератори</a>{band&&' / '+bandLabels[index]}</nav>
         <h1>{installationRange?'Монтаж ДГУ '+bandLabels[index]+' під ключ':title}</h1>
@@ -54,9 +55,11 @@ export default function Catalog({band='',title='Підберемо ідеаль�
       <div className="range-grid">{bands.map((slug,i)=>{
         const cover=i===0?firstCatalogCover:covers[i];
         return <a className="range-card" key={slug} href={'/generatory/'+slug}>
-          <GeneratorPhoto model={cover} cover/>
+          {i===3?<div className="generator-photo">
+            <Image src={largeRangeCover} alt="Промисловий генератор CAT" fill sizes="(max-width: 900px) 45vw, 22vw"/>
+          </div>:<GeneratorPhoto model={cover} cover/>}
           <div className="range-card-details"><h3>{bandLabels[i]}</h3><p>{ranges[i].uses}</p>
-            <small className="range-cover-caption">{cover.brand} {cover.name} · {manufacturerCountries[cover.brand]}</small>
+            <small className="range-cover-caption">{i===3?'Caterpillar · США':cover.brand+' '+cover.name+' · '+manufacturerCountries[cover.brand]}</small>
             <span>Переглянути →</span>
           </div>
         </a>;
