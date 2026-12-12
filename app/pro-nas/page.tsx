@@ -15,7 +15,7 @@ export default function About(){
     <h1>Про нас</h1>
     <p>Help Generator — інженерна компанія. Надаємо комплексні рішення для великих комерційних і промислових об’єктів.</p>
     <div className="about-metrics"><span><strong>20+</strong> років на ринку</span><span><strong>500+</strong> реалізованих об’єктів</span></div>
-    <a className="about-action" href="/generatory?quiz=1" data-quiz="">Підібрати генератор →</a>
+    <a className="about-action" href="#zayavka">Підібрати генератор →</a>
    </div>
    <Image src="/images/about/generator-team.webp" width={900} height={675} alt="Фахівець поруч із промисловим генератором на об’єкті" priority/>
   </section>

@@ -1,12 +1,34 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Script from 'next/script';
-import HomeQuiz from './home-quiz';
-import {contacts} from '../content/site';
-export default function Home(){
- const raw=fs.readFileSync(path.join(process.cwd(),'content/home-template.html'),'utf8');
- const style=raw.match(/<style>([\s\S]*?)<\/style>/)?.[1];
- const body=raw.split('<body>')[1].split('</body>')[0].replace('[ТЕЛЕФОН БУХГАЛТЕРІЇ]',contacts.accountsLabel).replace('[БУХГАЛТЕРІЯ_TEL]',contacts.accounts).replace(/<script[\s\S]*?<\/script>/g,'').trim().replace(/^<div[^>]*>/,'').replace(/<\/div>\s*$/,'');
- return <><style>{style}</style><link rel="stylesheet" href="/industrial.css"/><link rel="stylesheet" href="/generator-start.css"/><div role='main' className='home-root' style={{width:'100%',background:'var(--sem-surface)',color:'var(--sem-text)'}} dangerouslySetInnerHTML={{__html:body}}/><HomeQuiz/><Script src="/generator-start.js" strategy="afterInteractive"/></>
-}
+import {AlreadyHaveGenerator} from './existing-generator';
+import {LeadForm} from './lead-form';
+import {contacts,phone} from '../content/site';
 
+export default function Home(){
+  const raw=fs.readFileSync(path.join(process.cwd(),'content/home-template.html'),'utf8');
+  const style=raw.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+  const body=raw.split('<body>')[1].split('</body>')[0]
+    .replace('[ТЕЛЕФОН БУХГАЛТЕРІЇ]',contacts.accountsLabel)
+    .replace('[БУХГАЛТЕРІЯ_TEL]',contacts.accounts)
+    .replace(/<script[\s\S]*?<\/script>/g,'').trim().replace(/^<div[^>]*>/,'').replace(/<\/div>\s*$/,'');
+  const [services,afterServices]=body.split('<!-- existing-generator -->');
+  const [progress,footer]=afterServices.split('<!-- lead-form -->');
+  return <>
+    <style>{style}</style>
+    <link rel="stylesheet" href="/industrial.css"/>
+    <link rel="stylesheet" href="/generator-start.css"/>
+    <main className="home-root" style={{width:'100%',background:'var(--sem-surface)',color:'var(--sem-text)'}}>
+      <div className="home-fragment" dangerouslySetInnerHTML={{__html:services}}/>
+      <AlreadyHaveGenerator/>
+      <div className="home-fragment" dangerouslySetInnerHTML={{__html:progress}}/>
+      <div data-section="cta"><LeadForm title="Розрахуємо монтаж під ваш об’єкт"/></div>
+      <div className="home-fragment" dangerouslySetInnerHTML={{__html:footer}}/>
+      <div className="home-mobile-action">
+        <a className="lead-button" href="#zayavka">Отримати розрахунок</a>
+        <a className="lead-button home-mobile-phone" href={'tel:'+phone} aria-label="Подзвонити інженеру">☎</a>
+      </div>
+    </main>
+    <Script src="/generator-start.js" strategy="afterInteractive"/>
+  </>;
+}

@@ -1,0 +1,102 @@
+'use client';
+
+import {useId,useRef,useState} from 'react';
+import type {FormEvent} from 'react';
+import {leadObjects,leadPowers,leadPromise,type LeadPower} from '../content/lead-form';
+import {validPhone} from '../content/site';
+import {PhoneField} from './generatory/phone-field';
+import {PrivacyNotice} from './generatory/privacy-notice';
+
+function trackThenGo(event:string, fields:Record<string,unknown>, url:string) {
+  let done=false;
+  const go=()=>{
+    if(done) return;
+    done=true;
+    location.assign(url);
+  };
+  const w=window as Window & {dataLayer?:unknown[]};
+  (w.dataLayer ||= []).push({event,...fields,eventCallback:go,eventTimeout:1500});
+  setTimeout(go,1600);
+}
+
+export function LeadForm({id='zayavka',defaultPower,title='Отримати розрахунок'}:{
+  id?:string;
+  defaultPower?:LeadPower;
+  title?:string;
+}){
+  const titleId=useId();
+  const locked=useRef(false);
+  const pageInput=useRef<HTMLInputElement>(null);
+  const [phone,setPhone]=useState('+380');
+  const [pending,setPending]=useState(false);
+  const [error,setError]=useState('');
+
+  async function submit(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(locked.current) return;
+    const form=event.currentTarget;
+    if(!validPhone(phone)){
+      setError('Введіть 9 цифр після +380.');
+      form.querySelector<HTMLInputElement>('[type=tel]')?.focus();
+      return;
+    }
+
+    const data=new FormData(form);
+    const name=String(data.get('name')??'').trim();
+    if(!name){
+      setError('Вкажіть ім’я.');
+      form.querySelector<HTMLInputElement>('[name=name]')?.focus();
+      return;
+    }
+    const page=location.origin+location.pathname;
+    if(pageInput.current) pageInput.current.value=page;
+    data.set('page',page);
+    data.set('name',name);
+    const fields=Object.fromEntries(data);
+    locked.current=true;
+    setPending(true);
+    setError('');
+    try{
+      let attribution={};
+      try{attribution=JSON.parse(localStorage.getItem('hg-first-visit')||'{}')}catch{}
+      const response=await fetch('/api/lead',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...fields,flow:'lead-form',attribution}),
+      });
+      if(!response.ok||!(await response.json()).ok) throw Error();
+      trackThenGo('generate_lead',{power:fields.power},'/dyakuyemo');
+    }catch{
+      locked.current=false;
+      setPending(false);
+      setError('Не вдалося надіслати заявку. Спробуйте ще раз або подзвоніть інженеру.');
+    }
+  }
+
+  return <section id={id} className="lead-form-section" aria-labelledby={titleId}>
+    <h2 id={titleId}>{title}</h2>
+    <form className="lead-form" onSubmit={submit} aria-busy={pending}>
+      <div className="lead-form-fields">
+        <label>Ім’я <span aria-hidden="true">*</span><input name="name" type="text" autoComplete="given-name" maxLength={100} required/></label>
+        <PhoneField value={phone} onChange={setPhone}/>
+        <label>Потужність <span aria-hidden="true">*</span>
+          <select name="power" required defaultValue={defaultPower??''}><option value="" disabled>Оберіть потужність</option>
+            {leadPowers.map(power=><option key={power}>{power}</option>)}
+          </select>
+        </label>
+        <label>Тип об’єкта <span aria-hidden="true">*</span>
+          <select name="object" required defaultValue=""><option value="" disabled>Оберіть об’єкт</option>
+            {leadObjects.map(object=><option key={object}>{object}</option>)}
+          </select>
+        </label>
+      </div>
+      <label>Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>
+      <input type="hidden" name="page" ref={pageInput} />
+      <input className="trap" name="website" type="text" autoComplete="off" aria-hidden="true" tabIndex={-1}/>
+      {error&&<p role="alert">{error}</p>}
+      <button type="submit" className="lead-button" disabled={pending}>{pending?'Надсилаємо…':'Отримати розрахунок'}</button>
+      <p className="lead-form-promise">{leadPromise}</p>
+      <PrivacyNotice/>
+    </form>
+  </section>;
+}

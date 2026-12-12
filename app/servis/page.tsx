@@ -1,31 +1,33 @@
 import Image from 'next/image';
 import {Frame} from '../ref';
 import {FAQ} from '../info';
+import {LeadForm} from '../lead-form';
 
 export const metadata={title:'Сервіс і ТО генераторів | Help Generator'};
-const maintenance=[
- ['Механіка й витратні матеріали','Оглядаємо вузли на витоки. Перевіряємо мастило, охолоджувальну рідину та фільтри.'],
- ['Електрика й автоматика','Перевіряємо акумулятор, підключення й автозапуск, якщо він передбачений.'],
- ['Контрольний запуск','Запускаємо генератор, перевіряємо роботу та фіксуємо, що зроблено.'],
-];
+const packages=[
+ ['Разове ТО',['Регламентні роботи','Заміна оливи й фільтрів','Тест під навантаженням','Перевірка АВР і автозапуску']],
+ ['Річний договір',['ТО за графіком','Пріоритетний аварійний виїзд','Один підрядник на весь рік']],
+] as const;
 
 export default function Service(){
  return <Frame showCta={false} service><div className="work-page service-page">
   <section className="work-hero inspection-hero"><div>
    <h1>Сервіс і ТО генераторів</h1>
    <p className="work-hero-summary">Проводимо планове обслуговування та діагностику. Після огляду пояснюємо стан генератора й погоджуємо потрібні роботи.</p>
-   <div className="work-actions"><button data-quiz>Замовити сервіс</button></div>
+   <div className="work-actions"><a className="lead-button" href="#zayavka">Замовити сервіс</a></div>
   </div></section>
   <section className="work-section maintenance-section">
    <div><h2>Що входить у ТО</h2>
     <p>Графік складаємо за мотогодинами та вимогами виробника.</p>
-    <div className="maintenance-items">{maintenance.map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
+    <div className="maintenance-items service-packages">{packages.map(([title,items])=><article key={title}><h3>{title}</h3><ul>{items.map(item=><li key={item}>{item}</li>)}</ul></article>)}</div>
    </div>
    <Image src="/images/service-generator-diagnostics.webp" alt="Відкритий дизельний генератор у технічному приміщенні" width={1600} height={1200} unoptimized/>
   </section>
+  <p className="service-all-brands">Будь-які бренди та потужності</p>
+  <LeadForm title="Отримати розрахунок на сервіс"/>
   <section className="work-section service-diagnosis">
    <Image src="/images/service-panel.webp" alt="Апаратура всередині електричної шафи" width={680} height={453} unoptimized/>
-   <div><h2>Генератор працює з перебоями?</h2><p>Опишіть симптоми й вкажіть адресу. Інженер зв’яжеться з вами, щоб уточнити деталі та погодити діагностику.</p><button data-quiz>Замовити діагностику</button></div>
+   <div><h2>Генератор працює з перебоями?</h2><p>Опишіть симптоми й вкажіть адресу. Інженер зв’яжеться з вами, щоб уточнити деталі та погодити діагностику.</p><a className="lead-button" href="#zayavka">Замовити діагностику</a></div>
   </section>
   <FAQ items={[
    ['Що підготувати до звернення?','Буде корисно мати фото таблички, показання лічильника мотогодин та опис проблеми.'],
