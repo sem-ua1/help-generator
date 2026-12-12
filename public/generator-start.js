@@ -12,7 +12,7 @@
   last=now;
   const center=(rect.top+rect.height/2)/innerHeight;
   const visible=rect.bottom>0&&rect.top<innerHeight;
-  const target=visible?clamp((1.02-center)/.52):0;
+  const target=visible&&scrollY>0?clamp((1.02-center)/.52):0;
   current=reduce.matches?target:Number((current+(target-current)*Math.min(1,elapsed/115)).toFixed(5));
   if(Math.abs(target-current)<.002)current=target;
   const running=visible&&current>.02&&!reduce.matches;

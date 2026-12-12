@@ -32,7 +32,7 @@
     "name": "F50-1",
     "kw": 35.7,
     "source": "https://vinur.com.ua/ua/products/diesel-generators/32-f50-1-canopy",
-    "image": "/images/ranges/F50-1.webp",
+    "image": "/images/ranges/F50-1-open.webp",
     "use": "Для кафе з електрокухнею: пріоритетні прилади, витяжка й холодильне обладнання. Узгоджуємо, що працює одночасно.",
     "studioPhoto": true,
     "examples": "харчовий цех, кафе або торговий зал із холодильною зоною"
@@ -52,7 +52,7 @@
     "name": "P1000E1",
     "kw": 728,
     "source": "https://vinur.com.ua/ua/products/diesel-generators/p1000e1",
-    "image": "/images/ranges/P1000E1.webp",
+    "image": "/images/ranges/P1000E1-open.webp",
     "use": "Для промислового майданчика: кілька пріоритетних виробничих ліній і насосна станція після розрахунку навантаження.",
     "studioPhoto": true,
     "examples": "підприємство з кількома виробничими лініями, насосна станція або великий промисловий комплекс"
@@ -104,7 +104,7 @@
     "name": "C44 D5e",
     "kw": 32,
     "source": "https://energopoint.com.ua/product/dizelnii-generator-cummins-c44-d5e-1e18d0",
-    "image": "/images/ranges/Cummins-32.webp",
+    "image": "/images/ranges/C44-D5e-product.webp",
     "use": "Для СТО з однією робочою зоною: підйомник, компресор, діагностика та світло. Узгоджуємо черговість пуску.",
     "studioPhoto": true,
     "examples": "СТО, комерційна кухня або виробнича дільниця"
@@ -214,7 +214,7 @@
     "name": "DE33E0",
     "kw": 24,
     "source": "https://caterpillar.intersv.com/dcv.php?page=2",
-    "image": "/images/ranges/DE33E0-scene.webp",
+    "image": "/images/ranges/DE33E0-product.webp",
     "use": "Для кав’ярні з однією кавомашиною, холодильною вітриною й касою. Повноцінну електрокухню рахуємо окремо.",
     "photoSource": "https://i.machinio.com/medium/al/2i9mnh/3370634897_3/ddf6/caterpillar-de33e0-generator-set.jpg",
     "examples": "кава-бар із холодильним обладнанням, мала майстерня або магазин із вентиляцією"
@@ -284,7 +284,7 @@
     "name": "SG048",
     "kw": 43,
     "source": "https://vinur.com.ua/ua/products/gas-generators/sg048",
-    "image": "/images/ranges/SG048.webp",
+    "image": "/images/ranges/SG048-product.webp",
     "use": "Газовий резерв для будівлі з котельнею: автоматика, циркуляційні насоси, вентиляція та світло. Перевіряємо параметри газопостачання.",
     "fuel": "газ",
     "studioPhoto": true,
@@ -427,7 +427,7 @@
     "name": "HFW-500 T5",
     "kw": 400,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_500_t5_430_400_kvt_dnqrk/",
-    "image": "/images/ranges/HFW-500-T5.webp",
+    "image": "/images/ranges/HFW-500-T5-enclosed.webp",
     "use": "Для харчового виробництва: холодильні установки, вентиляція та пріоритетна лінія переробки.",
     "examples": "харчове виробництво, холодильний термінал або великий логістичний центр"
   },

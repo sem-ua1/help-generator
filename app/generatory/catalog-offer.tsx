@@ -1,25 +1,11 @@
-'use client';
-import {useState} from 'react';
-import {objectOptions,primaryObjectOptions} from '../../content/site';
-import {PowerDialog} from './power-dialog';
+import {catalogModelCount} from '../../content/catalog';
 
-const extraObjects=objectOptions.filter(option=>!primaryObjectOptions.includes(option));
-
-export function CatalogOffer({power}:{power:string}){
- const [chosen,setChosen]=useState<string>();
- return <section className="pick-model catalog-offer" id="range-quiz" tabIndex={-1}>
-  <div className="pick-count">
-   <div className="offer-count-line"><strong>43+</strong><span>моделей в каталозі підбору</span></div>
-   <h3>Підберемо ідеальний генератор під ваш об’єкт</h3>
-  </div>
-  <div className="pick-details">
-   <p className="offer-object-label">Оберіть тип об’єкта</p>
-   <div className="range-options">{primaryObjectOptions.map(option=><button type="button" key={option} onClick={()=>setChosen(option)}>{option}</button>)}</div>
-   <details className="offer-extra">
-    <summary>Усі варіанти<span aria-hidden="true"></span></summary>
-    <div className="range-options">{extraObjects.map(option=><button type="button" key={option} onClick={()=>setChosen(option)}>{option}</button>)}</div>
-   </details>
-  </div>
-  {chosen&&<PowerDialog power={power} initialObject={chosen} close={()=>setChosen(undefined)}/>}
- </section>;
+export function CatalogOffer(){
+  return <section className="pick-model catalog-offer">
+    <p className="offer-count-line"><strong>{catalogModelCount}</strong> моделей у каталозі підбору</p>
+    <h3>Підберемо ідеальний генератор під ваш об’єкт</h3>
+    <p className="offer-summary">Зв’яжемось з вами, з’ясуємо деталі й за 1 день запропонуємо 2–3 варіанти з цінами. Додатково прорахуємо монтаж</p>
+    <strong className="offer-bonus">+ 1 рік ТО безкоштовно</strong>
+    <a className="lead-button" href="#zayavka" aria-haspopup="dialog">Отримати розрахунок</a>
+  </section>;
 }
