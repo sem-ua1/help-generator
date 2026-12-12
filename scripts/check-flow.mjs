@@ -86,8 +86,8 @@ try{
     comment:'Перевірка монтажу',page:base+large,website:'',flow:'lead-form',attribution:undefined,
   });
   const emitted=await page.waitForFunction(()=>window.dataLayer?.find(item=>item.event==='generate_lead'));
-  const analytics=await emitted.evaluate(item=>({power:item.power,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
-  assert.deepEqual(analytics,{power:'150+ кВт',timeout:1500,callback:'function'});
+  const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
+  assert.deepEqual(analytics,{power:'150+ кВт',source:'power-page',timeout:1500,callback:'function'});
   await page.waitForURL('**/dyakuyemo');
 
   const trapped=await context.request.post(base+'/api/lead',{data:{...payload,website:'bot'}});

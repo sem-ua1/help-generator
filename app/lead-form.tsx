@@ -65,7 +65,9 @@ export function LeadForm({id='zayavka',defaultPower,title='Отримати ро
         body:JSON.stringify({...fields,flow:'lead-form',attribution}),
       });
       if(!response.ok||!(await response.json()).ok) throw Error();
-      trackThenGo('generate_lead',{power:fields.power},'/dyakuyemo');
+      const source=location.pathname==='/servis'?'service':location.pathname==='/montazh'?'mounting':
+        /^\/generatory\/(?:10-30|30-50|50-150|150-plus)-kvt$/.test(location.pathname)?'power-page':undefined;
+      trackThenGo('generate_lead',{power:fields.power,...(source&&{source})},'/dyakuyemo');
     }catch{
       locked.current=false;
       setPending(false);
