@@ -19,6 +19,7 @@ export const ranges = [
 export const privacyPolicyPath = '/polityka-konfidentsiinosti';
 export const phone = '+380950218607';
 export const phoneLabel = '+38 095 021 86 07';
+export const telegramUrl = 'https://t.me/Vitala8620';
 export const primaryObjectOptions=['Склад або виробництво','Магазин або кафе','Медзаклад або офіс'];
 export const objectOptions=[...primaryObjectOptions,'Приватний будинок','Готель чи ресторан','Ферма або елеватор','Інший об’єкт'];
 export const legacyObjectOptions=['Магазин','СТО','Склад','Виробництво','Кафе','Ресторан','Готель','Медзаклад','Офіс','Приватний будинок','Інше','Кафе чи ресторан','Магазин або офіс','Готель чи медзаклад','СТО, склад або виробництво','Ресторан або виробництво','Будинок або інший об’єкт'];

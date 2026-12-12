@@ -33,7 +33,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     const [cummins]=examples.splice(cumminsPosition,1);
     examples.splice(2,0,cummins);
   }
-  return <Frame hideFooterCta popup={{fields:'catalog',defaultPower:index<0?undefined:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт'}}><div className="range-page">
+  return <Frame hideFooterCta popup={{fields:'project',defaultPower:index<0?undefined:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт'}}><div className="range-page">
     <section className="range-intro range-photo-intro">
       <Image className="range-hero-image" src={(covers[index]||covers[1]).image} alt="" fill sizes="100vw" preload/>
       <div className="range-hero-copy">
