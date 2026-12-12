@@ -25,7 +25,7 @@ export default function Home(){
       <AlreadyHaveGenerator/>
       <LeadPopup id="zayavka-existing" fields="project"/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:progress}}/>
-      <div data-section="cta"><LeadForm title="Розрахуємо монтаж під ваш об’єкт" fields="project" compact/></div>
+      <div data-section="cta"><LeadForm compact/></div>
       <WhyHelpGenerator/>
       <AboutHelpGenerator/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:footer}}/>

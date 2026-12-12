@@ -20,7 +20,7 @@ export function Frame({children,showCta=true,service=false,mounting=false,hideFo
   service?:boolean;
   mounting?:boolean;
   hideFooterCta?:boolean;
-  popup?:{fields:LeadFieldSet;title?:string;defaultPower?:LeadPower};
+  popup?:{fields:LeadFieldSet;submitLabel?:string;defaultPower?:LeadPower};
 }){
   const header=service?t.header.replace('Залишити заявку','Замовити сервіс'):t.header;
   const footer=hideFooterCta?t.footer.replace(/<a[^>]*data-lead-link[^>]*>[^<]*<\/a>/,''):t.footer;

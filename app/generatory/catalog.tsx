@@ -33,15 +33,15 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     const [cummins]=examples.splice(cumminsPosition,1);
     examples.splice(2,0,cummins);
   }
-  return <Frame hideFooterCta popup={index<0?{fields:'catalog'}:{fields:'project',defaultPower:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт'}}><div className="range-page">
+  return <Frame hideFooterCta popup={{fields:'catalog',defaultPower:index<0?undefined:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт'}}><div className="range-page">
     <section className="range-intro range-photo-intro">
       <Image className="range-hero-image" src={(covers[index]||covers[1]).image} alt="" fill sizes="100vw" preload/>
       <div className="range-hero-copy">
         <nav aria-label="Хлібні крихти"><a href="/">Головна</a> / <a href="/generatory">Генератори</a>{band&&' / '+bandLabels[index]}</nav>
         <h1>{installationRange?'Монтаж ДГУ '+bandLabels[index]+' під ключ':title}</h1>
-        {index<0&&
-          <p>Оберіть потужність, щоб переглянути приклади обладнання. Підберемо генератор і розрахуємо монтаж під ваш об’єкт.</p>}
+        {index<0&&<p>Підберемо генератор та проведемо монтаж</p>}
         <a className="lead-button range-hero-action" href="#zayavka" aria-haspopup="dialog">Отримати розрахунок</a>
+        {index<0&&<p className="catalog-hero-promise">Надаємо 1 рік ТО безкоштовно</p>}
       </div>
     </section>
     {installationRange&&<>
@@ -71,6 +71,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
           <h2>Підберемо обладнання під <em>ваші</em> потреби та прорахуємо монтаж</h2>
           <ul><li>Потужність за роботою вашого обладнання</li><li>Запас для запуску двигунів і компресорів</li><li>Комплектація під ваш щит і місце монтажу</li></ul>
         </div>
+        {installationRange&&<h3 className="range-mobile-models-title">Декілька моделей з нашого каталогу</h3>}
         <div className="pick-grid">{examples.map((m,i)=><Fragment key={m.brand+m.name}>
           {i===3&&<CatalogOffer/>}
           <ModelCard model={m.brand+' '+m.name} examples={m.examples} manufacturer={m.brand} country={manufacturerCountries[m.brand]} kw={m.kw} gas={m.fuel==='газ'} detail={generatorDetails[m.name]} photo={<GeneratorPhoto model={m}/>}>

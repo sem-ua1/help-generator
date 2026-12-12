@@ -1,12 +1,12 @@
 'use client';
 
 import {useEffect,useRef} from 'react';
-import type {LeadFieldSet,LeadPower} from '../content/lead-form';
+import {leadFormTitle,type LeadFieldSet,type LeadPower} from '../content/lead-form';
 import {LeadForm} from './lead-form';
 
-export function LeadPopup({fields,title,defaultPower,id='zayavka'}:{
+export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka'}:{
   fields:LeadFieldSet;
-  title?:string;
+  submitLabel?:string;
   defaultPower?:LeadPower;
   id?:string;
 }){
@@ -28,13 +28,13 @@ export function LeadPopup({fields,title,defaultPower,id='zayavka'}:{
     return ()=>document.removeEventListener('click',open);
   },[id]);
 
-  return <dialog id={id} ref={dialog} className="lead-popup" aria-label={title??'Отримати розрахунок'}
+  return <dialog id={id} ref={dialog} className="lead-popup" aria-label={leadFormTitle}
     onClick={event=>{if(event.target===event.currentTarget) event.currentTarget.close()}}>
     <div className="lead-popup-panel">
       <button type="button" className="lead-popup-close" aria-label="Закрити форму" onClick={()=>dialog.current?.close()}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
-      <LeadForm id="lead-popup-form" fields={fields} defaultPower={defaultPower} title={title} submitLabel={title}/>
+      <LeadForm id="lead-popup-form" fields={fields} defaultPower={defaultPower} submitLabel={submitLabel}/>
     </div>
   </dialog>;
 }
