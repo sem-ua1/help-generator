@@ -2,8 +2,8 @@
 
 import {useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
-import {leadFieldSets,leadObjects,leadPowers,leadPromise,type LeadFieldSet,type LeadPower} from '../content/lead-form';
-import {validPhone} from '../content/site';
+import {leadFieldSets,leadFormTitle,leadObjects,leadPowers,type LeadFieldSet,type LeadPower} from '../content/lead-form';
+import {phone as engineerPhone,phoneLabel,validPhone} from '../content/site';
 import {PhoneField} from './generatory/phone-field';
 import {PrivacyNotice} from './generatory/privacy-notice';
 
@@ -19,11 +19,10 @@ function trackThenGo(event:string, fields:Record<string,unknown>, url:string) {
   setTimeout(go,1600);
 }
 
-export function LeadForm({id='zayavka',defaultPower,fields='standard',title='Отримати розрахунок',compact=false,submitLabel='Отримати розрахунок'}:{
+export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,submitLabel='Отримати розрахунок'}:{
   id?:string;
   defaultPower?:LeadPower;
   fields?:LeadFieldSet;
-  title?:string;
   compact?:boolean;
   submitLabel?:string;
 }){
@@ -34,6 +33,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='standard',title='О�
   const [pending,setPending]=useState(false);
   const [error,setError]=useState('');
   const visibleFields:readonly string[]=leadFieldSets[fields];
+  const asksForSelection=fields!=='service';
 
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
@@ -56,6 +56,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='standard',title='О�
     if(pageInput.current) pageInput.current.value=page;
     data.set('page',page);
     data.set('name',name);
+    if(asksForSelection) data.set('need_selection',data.has('need_selection')?'yes':'no');
     const values=Object.fromEntries(data);
     locked.current=true;
     setPending(true);
@@ -71,7 +72,11 @@ export function LeadForm({id='zayavka',defaultPower,fields='standard',title='О�
       if(!response.ok||!(await response.json()).ok) throw Error();
       const source=location.pathname==='/servis'?'service':location.pathname==='/montazh'?'mounting':
         /^\/generatory\/(?:10-30|30-50|50-150|150-plus)-kvt$/.test(location.pathname)?'power-page':undefined;
-      trackThenGo('generate_lead',{power:values.power??defaultPower??'Не знаю',...(source&&{source})},'/dyakuyemo');
+      trackThenGo('generate_lead',{
+        power:values.power??defaultPower??'Не знаю',
+        ...(asksForSelection&&{need_selection:values.need_selection}),
+        ...(source&&{source}),
+      },'/dyakuyemo');
     }catch{
       locked.current=false;
       setPending(false);
@@ -80,7 +85,20 @@ export function LeadForm({id='zayavka',defaultPower,fields='standard',title='О�
   }
 
   return <section id={id} className={'lead-form-section'+(compact?' lead-form-compact':'')} aria-labelledby={titleId}>
-    <h2 id={titleId}>{title}</h2>
+    <h2 id={titleId}>{leadFormTitle}</h2>
+    <p className="lead-contact-intro">або зв’яжіться з нами напряму</p>
+    <div className="lead-contact-card">
+      <p><strong>Віталій</strong> — головний інженер, 20+ років у сфері</p>
+      <div className="lead-contact-actions">
+        <a className="lead-contact-phone" href={'tel:'+engineerPhone}>{phoneLabel}</a>
+        <a className="lead-messenger" href={'viber://chat?number='+encodeURIComponent(engineerPhone)} aria-label="Viber">
+          <img src="/images/viber.svg" alt="" width="17" height="17"/>
+        </a>
+        <a className="lead-messenger lead-messenger-telegram" href={'https://t.me/'+engineerPhone} aria-label="Telegram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>
+        </a>
+      </div>
+    </div>
     <form className="lead-form" onSubmit={submit} aria-busy={pending}>
       <div className="lead-form-fields">
         <label>Ім’я<input name="name" type="text" autoComplete="given-name" maxLength={100} required/></label>
@@ -90,22 +108,20 @@ export function LeadForm({id='zayavka',defaultPower,fields='standard',title='О�
             {leadPowers.map(power=><option key={power}>{power}</option>)}
           </select>
         </label>}
-        {visibleFields.includes('object')&&<label>Тип об’єкта
-          <select name="object" required defaultValue=""><option value="" disabled>Оберіть об’єкт</option>
-            {leadObjects.map(object=><option key={object}>{object}</option>)}
-          </select>
-        </label>}
+        {visibleFields.includes('object')&&<div className="lead-project-fields">
+          <label className="lead-selection"><input name="need_selection" type="checkbox" value="yes"/>Потрібен підбір генератора</label>
+          <label>Тип об’єкта
+            <select name="object" required defaultValue=""><option value="" disabled>Оберіть об’єкт</option>
+              {leadObjects.map(object=><option key={object}>{object}</option>)}
+            </select>
+          </label>
+        </div>}
       </div>
       {visibleFields.includes('comment')&&<label>Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
       <input type="hidden" name="page" ref={pageInput} />
       <input className="trap" name="website" type="text" autoComplete="off" aria-hidden="true" tabIndex={-1}/>
       {error&&<p role="alert">{error}</p>}
       <button type="submit" className="lead-button" disabled={pending}>{pending?'Надсилаємо…':submitLabel}</button>
-      <p className="lead-form-promise">{leadPromise}</p>
-      {compact&&<div className="lead-form-desktop-note">
-        <p>Зв’яжемось з вами та за 1 день дамо 2–3 варіанти з цінами</p>
-        <strong>+ 1 рік ТО безкоштовно</strong>
-      </div>}
       <PrivacyNotice/>
     </form>
   </section>;

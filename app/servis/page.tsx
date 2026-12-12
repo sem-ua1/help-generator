@@ -10,7 +10,7 @@ const packages=[
 ] as const;
 
 export default function Service(){
- return <Frame service popup={{fields:'service',title:'Отримати розрахунок на сервіс'}}><div className="work-page service-page">
+ return <Frame service popup={{fields:'service',submitLabel:'Отримати розрахунок на сервіс'}}><div className="work-page service-page">
   <section className="work-hero inspection-hero"><div>
    <h1>Сервіс і ТО генераторів</h1>
    <p className="work-hero-summary">Проводимо планове обслуговування та діагностику. Після огляду пояснюємо стан генератора й погоджуємо потрібні роботи.</p>

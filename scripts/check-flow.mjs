@@ -5,20 +5,22 @@ import {chromium,devices} from 'playwright';
 const base=process.argv[2]||'http://localhost:3000';
 const screenshotDir=process.env.LEAD_SCREENSHOTS;
 const screenshotPaths=process.env.LEAD_SCREENSHOT_PATHS?.split(',');
+const formScreens=process.env.FORM_REVIEW_SCREENSHOTS;
 const modelPaths=[12,16,22,33,44,60,80,100,150,200,300,400].map(kw=>'/generatory/dyzelnyi-'+kw+'-kvt');
 const paths=['/','/generatory','/generatory/10-30-kvt','/generatory/30-50-kvt','/generatory/50-150-kvt','/generatory/150-plus-kvt','/montazh','/servis',...modelPaths];
 const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'];
 const ranges=paths.slice(2,6);
-const project=['name','phone','object','page','website'];
-const catalog=['name','phone','power','object','page','website'];
+const project=['name','phone','need_selection','object','page','website'];
+const catalog=['name','phone','power','need_selection','object','page','website'];
 const service=['name','phone','power','comment','page','website'];
-const expectedFields=path=>path==='/servis'?service:path==='/generatory'?catalog:project;
+const expectedFields=path=>path==='/servis'?service:path==='/generatory'||ranges.includes(path)?catalog:project;
 const popupTrigger=path=>path==='/montazh'?'.installation-hero [href="#zayavka"]':
   path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
   '.range-intro [href="#zayavka"]';
 
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge'});
+if(formScreens) await mkdir(formScreens,{recursive:true});
 try{
   const viewportSizes=[[390,844],[1440,900]];
   for(const [width,height] of viewportSizes){
@@ -60,6 +62,35 @@ try{
         }else assert(boxes.every(box=>box.top===boxes[0].top),path);
       }
 
+      const slug=path.slice(1).replaceAll('/','-')||'home';
+      const form=page.locator('#zayavka form');
+      const dialogId=path==='/'?'zayavka-existing':'zayavka';
+      const dialog=page.locator('dialog#'+dialogId);
+      const popupForm=dialog.locator('form');
+      const assertForm=async activeForm=>{
+        assert.deepEqual(await activeForm.locator('[name]').evaluateAll(nodes=>nodes.map(node=>node.name)),expectedFields(path),path);
+        const section=activeForm.locator('..');
+        await section.getByRole('heading',{name:'Розрахуємо монтаж під ваш об’єкт',exact:true}).waitFor();
+        await section.getByText('або зв’яжіться з нами напряму',{exact:true}).waitFor();
+        const privacy=activeForm.locator('.privacy-notice');
+        assert.equal(await privacy.evaluate(node=>getComputedStyle(node).fontSize),'12px',path);
+        assert.equal(await privacy.locator('a').getAttribute('href'),'/polityka-konfidentsiinosti',path);
+        assert.doesNotMatch(await activeForm.textContent(),/Інженер зв’яжеться та дасть|\*/,path);
+        const card=section.locator('.lead-contact-card');
+        const links=card.getByRole('link');
+        assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href'))),[
+          'tel:+380950218607','viber://chat?number=%2B380950218607','https://t.me/+380950218607',
+        ],path);
+        await links.evaluateAll(nodes=>nodes.forEach(node=>node.addEventListener('click',event=>event.preventDefault(),{once:true})));
+        const initial=await page.evaluate(()=>window.dataLayer?.length??0);
+        for(const link of await links.all())await link.click();
+        const names=await page.evaluate(from=>window.dataLayer.slice(from).map(event=>event.event).filter(name=>name.startsWith('click_')),initial);
+        assert.deepEqual(names,['click_phone','click_viber','click_telegram'],path);
+      };
+      if(path==='/'||!paths.includes(path)){
+        await assertForm(form);
+        if(formScreens)await form.locator('..').screenshot({path:formScreens+'/'+slug+'-form-'+width+'.png',animations:'disabled',scale:'css'});
+      }
       if(!paths.includes(path))continue;
       if(width===390){
         const bar=page.locator(path==='/'?'.home-mobile-action':'.ref-bar');
@@ -79,22 +110,19 @@ try{
           await Promise.all(images.map(img=>{img.loading='eager';return img.decode().catch(()=>{});}));
           scrollTo(0,0);
         });
-        const slug=path.slice(1).replaceAll('/','-')||'home';
         await page.screenshot({path:screenshotDir+'/'+slug+'-'+width+'.png',fullPage:true,animations:'disabled',scale:'css'});
       }
 
-      const form=page.locator('#zayavka form');
-      assert.deepEqual(await form.locator('[name]').evaluateAll(nodes=>nodes.map(node=>node.name)),expectedFields(path),path);
-      assert.doesNotMatch(await form.textContent(),/\*/,path);
-      const dialogId=path==='/'?'zayavka-existing':'zayavka';
-      const dialog=page.locator('dialog#'+dialogId);
-      const popupForm=dialog.locator('form');
       const allTriggers=await page.locator('a[href="#'+dialogId+'"]:visible').all();
-      for(const button of allTriggers){
+      for(const [index,button] of allTriggers.entries()){
         await button.click();
         await popupForm.waitFor();
         const [formBox,submit]=await Promise.all([popupForm.boundingBox(),popupForm.locator('button[type=submit]').boundingBox()]);
         assert(submit.x>=formBox.x-1&&submit.x+submit.width<=formBox.x+formBox.width+1,path);
+        if(index===0){
+          await assertForm(popupForm);
+          if(formScreens)await dialog.screenshot({path:formScreens+'/'+slug+'-popup-'+width+'.png',animations:'disabled',scale:'css'});
+        }
         await dialog.getByRole('button',{name:'Закрити форму'}).click();
         await dialog.waitFor({state:'hidden'});
       }
@@ -103,8 +131,6 @@ try{
         assert.deepEqual(order,['cta','why','about']);
         const titleColors=await page.locator('.intro h1 span').evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).color));
         assert.deepEqual(titleColors,['rgb(255, 255, 255)','rgb(255, 255, 255)','rgb(255, 255, 255)']);
-        assert.equal(await form.locator('.privacy-notice').isVisible(),width===390);
-        assert.equal(await form.getByText('+ 1 рік ТО безкоштовно',{exact:true}).isVisible(),width===1440);
         assert.deepEqual(await popupForm.locator('[name]').evaluateAll(nodes=>nodes.map(node=>node.name)),project);
         await page.evaluate(()=>scrollTo(0,0));
         await page.waitForFunction(()=>Math.abs(document.querySelector('.home-root header').getBoundingClientRect().top)<2);
@@ -114,6 +140,9 @@ try{
         await page.waitForFunction(()=>Math.abs(document.querySelector('.home-root header').getBoundingClientRect().top)<2);
       }else{
         if(path==='/generatory'){
+          await page.getByText('Підберемо генератор та проведемо монтаж',{exact:true}).waitFor();
+          await page.locator('.range-hero-copy .catalog-hero-promise').getByText('Надаємо 1 рік ТО безкоштовно',{exact:true}).waitFor();
+          if(formScreens)await page.locator('.range-intro').screenshot({path:formScreens+'/generatory-hero-'+width+'.png',animations:'disabled',scale:'css'});
           await page.locator('.selection-index').getByText(/110\+ моделей/).waitFor();
           await page.locator('.range-card').first().getByText('HIMOINSA HSY-20 T5 · Іспанія',{exact:true}).waitFor();
         }
@@ -140,6 +169,12 @@ try{
         await dialog.getByRole('button',{name:'Закрити форму'}).click();
         await dialog.waitFor({state:'hidden'});
         if(ranges.includes(path)){
+          if(ranges.slice(-2).includes(path)){
+            const heading=page.locator('.range-mobile-models-title');
+            assert.equal(await heading.isVisible(),width===390,path);
+            await page.locator('.range-value h2').getByText(/прорахуємо монтаж/).waitFor();
+            if(formScreens&&width===390)await page.locator('.range-body:has(.range-mobile-models-title)').screenshot({path:formScreens+'/'+slug+'-models-390.png',animations:'disabled',scale:'css'});
+          }
           const count=page.locator('.catalog-offer .offer-count-line');
           await count.getByText('110+',{exact:true}).waitFor();
           assert.equal(await count.evaluate(node=>node.scrollWidth<=node.clientWidth),true,path);
@@ -150,6 +185,7 @@ try{
           }
           await page.locator('.catalog-offer a').click();
           await form.waitFor();
+          if(formScreens&&path===ranges[0])await dialog.screenshot({path:formScreens+'/catalog-cta-popup-'+width+'.png',animations:'disabled',scale:'css'});
           await page.keyboard.press('Escape');
           await dialog.waitFor({state:'hidden'});
         }
@@ -163,13 +199,25 @@ try{
         await trigger.click();
       }
 
+      if(path==='/'||path==='/montazh'){
+        const why=page.locator('.company-why');
+        assert.equal(await why.locator('li').count(),3);
+        const photo=why.locator('.company-photo');
+        await photo.evaluate(async img=>{img.loading='eager';await img.decode()});
+        if(width===390){
+          const [imageBox,listBox]=await Promise.all([photo.boundingBox(),why.locator('ul').boundingBox()]);
+          assert(imageBox.height>80&&imageBox.y+imageBox.height<=listBox.y);
+          if(formScreens)await why.screenshot({path:formScreens+'/'+slug+'-why-390.png',animations:'disabled',scale:'css'});
+        }
+      }
       if(width===1440||(modelPaths.includes(path)&&!path.endsWith('dyzelnyi-33-kvt')))continue;
-      async function submit(trap,activeForm=form){
+      async function submit(trap,activeForm=form,checked=trap){
         await activeForm.waitFor();
         await activeForm.locator('[name=name]').fill('Тестова заявка');
         await activeForm.locator('[name=phone]').fill('0950000000');
         if(expectedFields(path).includes('power'))await activeForm.locator('[name=power]').selectOption('150+ кВт');
         if(expectedFields(path).includes('object'))await activeForm.locator('[name=object]').selectOption('Виробництво або склад');
+        if(expectedFields(path).includes('need_selection')&&checked)await activeForm.getByRole('checkbox').check();
         if(expectedFields(path).includes('comment'))await activeForm.locator('[name=comment]').fill('Перевірка сервісу');
         if(trap)await activeForm.locator('[name=website]').evaluate(input=>{input.value='test'});
         const pending=page.waitForResponse(response=>response.url().endsWith('/api/lead'));
@@ -181,12 +229,15 @@ try{
         assert.equal(payload.page,base+path);
         assert.equal(payload.phone,'+380950000000');
         assert.equal(payload.website,trap?'test':'');
+        const selection=path==='/servis'?undefined:checked?'yes':'no';
+        assert.equal(payload.need_selection,selection,path);
         const emitted=await page.waitForFunction(()=>window.dataLayer?.find(item=>item.event==='generate_lead'));
-        const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
+        const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,needSelection:item.need_selection,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
         const source=path==='/servis'?'service':path==='/montazh'?'mounting':ranges.includes(path)?'power-page':undefined;
         assert.equal(analytics.source,source,path);
         assert.equal(analytics.timeout,1500,path);
         assert.equal(analytics.callback,'function',path);
+        assert.equal(analytics.needSelection,selection,path);
         if(path===ranges.at(-1))assert.equal(analytics.power,'150+ кВт');
         if(trap)await emitted.evaluate(item=>item.eventCallback()).catch(()=>{});
         await page.waitForURL('**/dyakuyemo');
@@ -198,10 +249,10 @@ try{
       if(path!=='/')await page.locator(popupTrigger(path)).first().click();
       const payload=await submit(false);
       if(path==='/'){
-        for(const trap of [true,false]){
+        for(const [trap,checked] of [[true,false],[false,true]]){
           await page.goto(base);
           await page.locator('.existing-generator [href="#zayavka-existing"]').click();
-          await submit(trap,popupForm);
+          await submit(trap,popupForm,checked);
         }
         const badName=await context.request.post(base+'/api/lead',{data:{...payload,name:' '}});
         assert.equal(badName.status(),422);
