@@ -14,8 +14,7 @@ const ranges=paths.slice(2,6);
 const project=['name','phone','object','need_selection','page','website'];
 const service=['name','phone','comment','page','website'];
 const expectedFields=path=>path==='/servis'?service:project;
-const popupTrigger=path=>path==='/montazh'?'.installation-hero [href="#zayavka"]':
-  path==='/servis'?'.service-calculation a':
+const popupTrigger=path=>path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
   '.range-intro [href="#zayavka"]';
 
@@ -75,7 +74,7 @@ try{
       const assertForm=async activeForm=>{
         assert.deepEqual(await activeForm.locator('[name]').evaluateAll(nodes=>nodes.map(node=>node.name)),expectedFields(path),path);
         const section=activeForm.locator('..');
-        const homeInline=path==='/'&&await section.getAttribute('id')==='zayavka';
+        const homeInline=(path==='/'||path==='/montazh')&&await section.getAttribute('id')==='zayavka';
         await section.getByRole('heading',{name:'Залиште заявку',exact:true}).waitFor();
         await section.getByText('або зв’яжіться з нашим спеціалістом напряму',{exact:true}).waitFor();
         if(path!=='/servis'){
@@ -111,12 +110,13 @@ try{
         const names=await page.evaluate(from=>window.dataLayer.slice(from).map(event=>event.event).filter(name=>name.startsWith('click_')),initial);
         assert.deepEqual(names,['click_phone','click_viber','click_telegram'],path);
       };
-      if(path==='/'||!paths.includes(path)){
+      if(path==='/'||path==='/montazh'||!paths.includes(path)){
         await assertForm(form);
         if(formScreens)await form.locator('..').screenshot({path:formScreens+'/'+slug+'-form-'+width+'.png',animations:'disabled',scale:'css'});
       }
       if(!paths.includes(path))continue;
-      if(width===390){
+      if(path==='/servis')assert.equal(await page.locator('.ref-bar').count(),0);
+      if(width===390&&path!=='/servis'){
         const bar=page.locator(path==='/'?'.home-mobile-action':'.ref-bar');
         const panel=await bar.boundingBox();
         const cta=await bar.locator('[href="#zayavka"]').boundingBox();
@@ -137,7 +137,7 @@ try{
         await page.screenshot({path:screenshotDir+'/'+slug+'-'+width+'.png',fullPage:true,animations:'disabled',scale:'css'});
       }
 
-      const allTriggers=await page.locator('a[href="#'+dialogId+'"]:visible').all();
+      const allTriggers=path==='/montazh'?[]:await page.locator('a[href="#'+dialogId+'"]:visible').all();
       for(const [index,button] of allTriggers.entries()){
         await button.click();
         await popupForm.waitFor();
@@ -174,56 +174,59 @@ try{
           await page.locator('.range-card').first().getByText('HIMOINSA HSY-20 T5 · Іспанія',{exact:true}).waitFor();
         }
         if(path==='/montazh'){
-          const order=await page.locator('.work-page > :is(.work-hero,.installation-mobile-scope,.installation-desktop-scope,.installation-locations,.service-choice,.work-steps,.company-why,.avr,.company-about,.ref-extra):visible').evaluateAll(nodes=>nodes.map(node=>[...node.querySelectorAll('h1,h2')].find(heading=>heading.getClientRects().length)?.textContent));
+          assert.equal(await page.locator('.installation-hero h1').innerText(),'Монтаж генераторів\nдля бізнесу\nпід ключ');
+          await page.getByText('1 рік гарантії та ТО безкоштовно',{exact:false}).first().waitFor();
+          const order=await page.locator('.work-page > :is(.work-hero,.installation-mobile-scope,.installation-desktop-scope,.installation-locations,.service-choice,.work-steps,.company-why,.installation-lead,.company-about,.ref-extra):visible').evaluateAll(nodes=>nodes.map(node=>[...node.querySelectorAll('h1,h2')].find(heading=>heading.getClientRects().length)?.innerText.replace(/\s+/g,' ')));
           assert.deepEqual(order,width===390?[
             'Монтаж генераторів для бізнесу під ключ','Що входить у монтаж','Вже є генератор?','Де ставимо','Потрібен генератор?','Як ми працюємо',
-            'Чому Help Generator','Що таке АВР простими словами','Про нас','Поширені запитання',
+            'Чому Help Generator','Залиште заявку','Про нас','Поширені запитання',
           ]:[
             'Монтаж генераторів для бізнесу під ключ','Що входить у монтаж','Де ставимо','Генератор уже є?','Як ми працюємо',
-            'Чому Help Generator','Що таке АВР простими словами','Вже є генератор?','Про нас','Поширені запитання',
+            'Чому Help Generator','Залиште заявку','Про нас','Поширені запитання',
           ]);
           assert.equal(await page.locator('.existing-choice').isVisible(),width===1440);
-          const current=page.locator('.installation-existing:visible .lead-button');
+          assert.equal(await page.locator('.installation-existing').isVisible(),width===390);
           const needed=page.locator('.generator-selection-action');
-          assert.equal(await current.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(8, 110, 40)');
           assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(5, 53, 104)');
           await needed.hover();
           assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(1, 26, 51)');
         }
-        const trigger=page.locator(popupTrigger(path)).first();
-        await trigger.click();
-        await form.waitFor();
-        await dialog.getByRole('button',{name:'Закрити форму'}).click();
-        await dialog.waitFor({state:'hidden'});
-        if(ranges.includes(path)){
-          if(ranges.slice(-2).includes(path)){
-            const heading=page.locator('.range-mobile-models-title');
-            assert.equal(await heading.isVisible(),width===390,path);
-            await page.locator('.range-value h2').getByText(/прорахуємо монтаж/).waitFor();
-            if(formScreens&&width===390)await page.locator('.range-body:has(.range-mobile-models-title)').screenshot({path:formScreens+'/'+slug+'-models-390.png',animations:'disabled',scale:'css'});
-          }
-          const count=page.locator('.catalog-offer .offer-count-line');
-          await count.getByText('110+',{exact:true}).waitFor();
-          assert.equal(await count.evaluate(node=>node.scrollWidth<=node.clientWidth),true,path);
-          if(width===1440){
-            const card=await page.locator('.catalog-offer').boundingBox();
-            const neighbour=await page.locator('.catalog-offer + .pick-model').boundingBox();
-            assert(Math.abs(card.height-neighbour.height)<1,path);
-          }
-          await page.locator('.catalog-offer a').click();
+        if(path!=='/montazh'){
+          const trigger=page.locator(popupTrigger(path)).first();
+          await trigger.click();
           await form.waitFor();
-          if(formScreens&&path===ranges[0])await dialog.screenshot({path:formScreens+'/catalog-cta-popup-'+width+'.png',animations:'disabled',scale:'css'});
-          await page.keyboard.press('Escape');
+          await dialog.getByRole('button',{name:'Закрити форму'}).click();
           await dialog.waitFor({state:'hidden'});
+          if(ranges.includes(path)){
+            if(ranges.slice(-2).includes(path)){
+              const heading=page.locator('.range-mobile-models-title');
+              assert.equal(await heading.isVisible(),width===390,path);
+              await page.locator('.range-value h2').getByText(/прорахуємо монтаж/).waitFor();
+              if(formScreens&&width===390)await page.locator('.range-body:has(.range-mobile-models-title)').screenshot({path:formScreens+'/'+slug+'-models-390.png',animations:'disabled',scale:'css'});
+            }
+            const count=page.locator('.catalog-offer .offer-count-line');
+            await count.getByText('110+',{exact:true}).waitFor();
+            assert.equal(await count.evaluate(node=>node.scrollWidth<=node.clientWidth),true,path);
+            if(width===1440){
+              const card=await page.locator('.catalog-offer').boundingBox();
+              const neighbour=await page.locator('.catalog-offer + .pick-model').boundingBox();
+              assert(Math.abs(card.height-neighbour.height)<1,path);
+            }
+            await page.locator('.catalog-offer a').click();
+            await form.waitFor();
+            if(formScreens&&path===ranges[0])await dialog.screenshot({path:formScreens+'/catalog-cta-popup-'+width+'.png',animations:'disabled',scale:'css'});
+            await page.keyboard.press('Escape');
+            await dialog.waitFor({state:'hidden'});
+          }
+          if(path==='/servis'){
+            await page.locator('.service-diagnosis a').click();
+            await form.waitFor();
+            await page.mouse.click(3,3);
+            await dialog.waitFor({state:'hidden'});
+          }
+          if(width===1440||skipSubmissions)continue;
+          await trigger.click();
         }
-        if(path==='/servis'){
-          await page.locator('.service-diagnosis a').click();
-          await form.waitFor();
-          await page.mouse.click(3,3);
-          await dialog.waitFor({state:'hidden'});
-        }
-        if(width===1440||skipSubmissions)continue;
-        await trigger.click();
       }
 
       if(path==='/'||path==='/montazh'){
@@ -272,7 +275,7 @@ try{
 
       await submit(true);
       await page.goto(base+path);
-      if(path!=='/')await page.locator(popupTrigger(path)).first().click();
+      if(path!=='/'&&path!=='/montazh')await page.locator(popupTrigger(path)).first().click();
       const payload=await submit(false);
       if(path==='/'){
         for(const [trap,checked] of [[true,false],[false,true]]){
