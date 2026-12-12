@@ -26,22 +26,28 @@ function GeneratorPhoto({model,cover=false}:{model:(typeof selection)[number];co
 export default function Catalog({band='',title='Підберемо ідеальний генератор під ваш об’єкт',children}:{band?:string;title?:string;children?:React.ReactNode}){
   const index=bands.findIndex(value=>value===band);
   const large=band==='150-plus-kvt';
+  const installationRange=large||band==='50-150-kvt';
   const examples=sortedSelection.filter(model=>model.use&&bandOf(model.kw)===index);
+  const cumminsPosition=examples.findIndex(model=>model.name==='C220 D5e');
+  if(cumminsPosition>=0){
+    const [cummins]=examples.splice(cumminsPosition,1);
+    examples.splice(2,0,cummins);
+  }
   return <Frame hideFooterCta popup={index<0?{fields:'catalog'}:{fields:'project',defaultPower:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт'}}><div className="range-page">
     <section className="range-intro range-photo-intro">
       <Image className="range-hero-image" src={(covers[index]||covers[1]).image} alt="" fill sizes="100vw" preload/>
       <div className="range-hero-copy">
         <nav aria-label="Хлібні крихти"><a href="/">Головна</a> / <a href="/generatory">Генератори</a>{band&&' / '+bandLabels[index]}</nav>
-        <h1>{large?'Монтаж ДГУ 150+ кВт під ключ':title}</h1>
-        {large?<p>Монтуємо ДГУ для підприємств, ТЦ та медзакладів. Підключаємо до ГРЩ, встановлюємо АВР і запускаємо під навантаженням.</p>:index<0&&
+        <h1>{installationRange?'Монтаж ДГУ '+bandLabels[index]+' під ключ':title}</h1>
+        {index<0&&
           <p>Оберіть потужність, щоб переглянути приклади обладнання. Підберемо генератор і розрахуємо монтаж під ваш об’єкт.</p>}
         <a className="lead-button range-hero-action" href="#zayavka" aria-haspopup="dialog">Отримати розрахунок</a>
       </div>
     </section>
-    {large&&<>
+    {installationRange&&<>
       <div className="work-page"><InstallationScope/></div>
       <section className="ref-extra objects-page large-range-objects">
-        <h2>Фото наших об’єктів</h2><ObjectGallery/>
+        <h2>Фото наших об’єктів</h2><ObjectGallery compact/>
       </section>
     </>}
     {index<0?<section className="range-body"><h2>Оберіть потужність</h2>
@@ -61,9 +67,8 @@ export default function Catalog({band='',title='Підберемо ідеаль�
       <p className="selection-summary">У каталозі підбору {catalogModelCount} моделей провідних брендів. Проконсультуємо, підберемо генератор під ваш об’єкт і додатково прорахуємо монтаж.</p>
     </section>:<>
       <section className="range-body">
-        {large&&<h2>Приклади моделей</h2>}
         <div className="range-value">
-          <h2>Підберемо обладнання під <em>ваші</em> потреби</h2>
+          <h2>Підберемо обладнання під <em>ваші</em> потреби та прорахуємо монтаж</h2>
           <ul><li>Потужність за роботою вашого обладнання</li><li>Запас для запуску двигунів і компресорів</li><li>Комплектація під ваш щит і місце монтажу</li></ul>
         </div>
         <div className="pick-grid">{examples.map((m,i)=><Fragment key={m.brand+m.name}>

@@ -127,6 +127,12 @@ try{
             'Чому Help Generator','Що таке АВР простими словами','Вже є генератор?','Про нас','Поширені запитання',
           ]);
           assert.equal(await page.locator('.existing-choice').isVisible(),width===1440);
+          const current=page.locator('.installation-existing:visible .lead-button');
+          const needed=page.locator('.generator-selection-action');
+          assert.equal(await current.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(8, 110, 40)');
+          assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(189, 32, 44)');
+          await needed.hover();
+          assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(158, 24, 34)');
         }
         const trigger=page.locator(popupTrigger(path)).first();
         await trigger.click();

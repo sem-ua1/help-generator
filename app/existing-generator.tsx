@@ -1,5 +1,5 @@
 export function AlreadyHaveGenerator({installation}:{installation?:'mobile'|'desktop'}){
-  const action=<a className={installation?'lead-button choice-secondary':'lead-button'} href={installation?'#zayavka':'#zayavka-existing'} aria-haspopup="dialog">Отримати розрахунок</a>;
+  const action=<a className="lead-button" href={installation?'#zayavka':'#zayavka-existing'} aria-haspopup="dialog">Отримати розрахунок</a>;
   if(installation) return <section className={'work-section service-choice installation-existing installation-existing--'+installation}>
     <div>
       <h2>Вже є генератор?</h2>

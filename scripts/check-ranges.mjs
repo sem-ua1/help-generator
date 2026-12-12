@@ -57,7 +57,32 @@ try{
    assert.equal(await page.locator('.pick-grid > :nth-child(4) a').getAttribute('href'),'#zayavka');
    assert.equal(await page.locator('footer').getByRole('link',{name:'Підібрати генератор'}).count(),0);
    const kw=await page.locator('[data-kw]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.kw)));
-   assert.deepEqual(kw,[...kw].sort((a,b)=>a-b));
+   if(index===3){
+    const names=await models.locator('h3').allTextContents();
+    assert.equal(names.indexOf('C220 D5e'),2);
+    const otherPower=kw.filter((_,position)=>names[position]!=='C220 D5e');
+    assert.deepEqual(otherPower,[...otherPower].sort((a,b)=>a-b));
+   }else assert.deepEqual(kw,[...kw].sort((a,b)=>a-b));
+   await page.getByRole('heading',{name:'Підберемо обладнання під ваші потреби та прорахуємо монтаж',exact:true}).waitFor();
+   const photos=await models.locator('.model-trigger img').evaluateAll(nodes=>nodes.map(node=>({
+    height:node.getBoundingClientRect().height,
+    fit:getComputedStyle(node).objectFit,
+   })));
+   assert(photos.every(photo=>photo.fit==='cover'&&Math.abs(photo.height-photos[0].height)<1));
+   if(index>=2){
+    const label=index===2?'50–150 кВт':'150+ кВт';
+    await page.getByRole('heading',{name:'Монтаж ДГУ '+label+' під ключ',exact:true}).waitFor();
+    const sections=['.range-intro',width===390?'.installation-mobile-scope':'.installation-desktop-scope','.large-range-objects','.pick-grid','.range-process','.ref-extra:has(summary)'];
+    const positions=await Promise.all(sections.map(selector=>page.locator(selector).evaluate(node=>node.getBoundingClientRect().top)));
+    assert(positions.every((top,position)=>position===0||top>positions[position-1]));
+    assert.equal(await page.locator('.range-hero-copy p').count(),0);
+    assert.equal(await page.getByRole('heading',{name:'Приклади моделей',exact:true}).count(),0);
+    const photos=page.locator('.large-range-objects figure');
+    assert.equal(await photos.count(),4);
+    const rowHeights=await photos.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
+    assert.equal(new Set(rowHeights).size,width===390?2:1);
+    await photos.getByText('Генератор у захисному кожусі',{exact:true}).waitFor();
+   }
    assert.ok(!(await page.locator('main').innerText()).includes('грн'));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await models.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));
@@ -90,6 +115,6 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.screenshot({path:'.compare/'+path+'-'+width+'.png',fullPage:true});
   }
-  console.log(width,'about, range photos, sorted models, and model/lead form links passed');
+  console.log(width,'about, range layouts, photo framing, model order, and lead links passed');
  }
 }finally{await browser.close()}

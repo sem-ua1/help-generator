@@ -17,7 +17,7 @@ export default function Installation(){
  <InstallationScope/>
  <AlreadyHaveGenerator installation="mobile"/>
  <section className="work-section installation-locations"><h2>Де ставимо</h2><div className="place-list installation-places">{places.map(([name,icon,copy])=><details key={name}><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon}/></svg>{name}</summary><p>{copy}</p></details>)}</div><div className="installation-places-desktop">{places.map(([name,icon,copy])=><article key={name}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon}/></svg><h3>{name}</h3><p>{copy}</p></article>)}</div></section>
- <section className="work-section service-choice"><div className="existing-choice"><h2>Генератор уже є?</h2><p>Погодимо підключення вашого обладнання та перевіримо, чи потрібен АВР.</p><a className="lead-button" href="#zayavka">Замовити монтаж</a></div><div><h2>Потрібен генератор?</h2><p>Підберемо потужність і розрахуємо вартість генератора з монтажем під ваш об’єкт.</p><a className="lead-button choice-secondary" href="#zayavka">Підібрати генератор</a></div></section>
+ <section className="work-section service-choice"><div className="existing-choice"><h2>Генератор уже є?</h2><p>Погодимо підключення вашого обладнання та перевіримо, чи потрібен АВР.</p><a className="lead-button" href="#zayavka">Замовити монтаж</a></div><div><h2>Потрібен генератор?</h2><p>Підберемо потужність і розрахуємо вартість генератора з монтажем під ваш об’єкт.</p><a className="lead-button generator-selection-action" href="#zayavka">Підібрати генератор</a></div></section>
  <div className="work-steps"><Mark html={templates.steps}/></div>
  <WhyHelpGenerator/>
  <section className="work-section avr">

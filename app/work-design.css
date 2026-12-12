@@ -162,7 +162,12 @@
 .large-range-intro .lead-form .lead-form-promise{color:var(--sem-text)}
 .large-range-intro .lead-form .privacy-notice{color:var(--sem-muted)}
 .large-range-objects h2{margin-bottom:12px}
-.large-range-objects .objects-grid{margin-top:0}
+.range-page .large-range-objects{padding-block:26px 32px}
+.large-range-objects .objects-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:0}
+.large-range-objects .objects-grid figure{min-height:0;aspect-ratio:16/9}
+.large-range-objects .objects-grid figcaption{padding:18px 10px 8px;font-size:13px;line-height:1.3}
+.work-page .generator-selection-action{background:#bd202c;color:white}
+.work-page .generator-selection-action:hover{background:#9e1822;color:white}
 .model-lead-link{padding-top:12px}
 .reference .ref-bar .lead-button{flex:1;background:var(--sem-green);color:white}
 .reference .ref-bar .lead-button:hover{background:var(--sem-green-hover)}
@@ -171,6 +176,9 @@
  .range-page .range-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:768px){
+ .large-range-objects .objects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .large-range-objects .objects-grid figure{aspect-ratio:4/3}
+ .large-range-objects .objects-grid figcaption{padding:15px 7px 6px;font-size:11px}
  .lead-form-section{margin:24px 20px}
  .home-root>[data-section=cta] .lead-form-section,.reference>[data-section=cta] .lead-form-section{margin-inline:0}
  .existing-generator{display:grid;padding:20px}
