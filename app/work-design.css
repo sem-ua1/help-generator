@@ -146,7 +146,7 @@
 .lead-form .trap{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;clip-path:inset(50%);overflow:hidden}
 .lead-form [role=alert]{margin:0;color:#9e2525;font-size:14px}
 .lead-form .lead-form-promise{margin:0;color:var(--sem-text);font-size:14px;line-height:1.45}
-.lead-form .lead-button{width:100%}
+.lead-form .lead-button{box-sizing:border-box;width:100%}
 .home-root>[data-section=cta],.reference>[data-section=cta]{padding-inline:20px}
 .existing-generator{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px max(5.5vw,calc((100vw - 1300px)/2));background:var(--sem-green-surface);color:var(--sem-navy)}
 .existing-generator h2{margin:0 0 5px!important;font-size:clamp(23px,3vw,34px)!important;line-height:1.15}

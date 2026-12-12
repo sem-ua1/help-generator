@@ -101,6 +101,8 @@ try{
         const trigger=page.locator(popupTrigger(path)).first();
         await trigger.click();
         await form.waitFor();
+        const [formBox,submit]=await Promise.all([form.boundingBox(),form.locator('button[type=submit]').boundingBox()]);
+        assert(submit.x>=formBox.x-1&&submit.x+submit.width<=formBox.x+formBox.width+1,path);
         if(screenshotDir&&['/generatory',ranges[0],'/montazh','/servis'].includes(path)){
           await page.screenshot({path:screenshotDir+'/'+path.slice(1).replaceAll('/','-')+'-popup-'+width+'.png',animations:'disabled',scale:'css'});
         }
