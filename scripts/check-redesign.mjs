@@ -18,13 +18,19 @@ try{
    }
    await page.screenshot({path:'.compare/review-'+name+'-'+width+'.png'});
    if(name==='installation'){
-    const place=page.getByText('Вулиця',{exact:true});await place.click();assert.equal(await place.evaluate(el=>el.closest('details').open),true);
-    await page.getByRole('button',{name:'Замовити монтаж',exact:true}).click();
-    await page.locator('dialog[open]').waitFor();await page.getByLabel('Закрити').click();
+    if(width===390){
+     const place=page.locator('.installation-places summary').filter({hasText:'Вулиця'});
+     await place.click();
+     assert.equal(await place.evaluate(el=>el.closest('details').open),true);
+    }else{
+     await page.locator('.installation-places-desktop').getByRole('heading',{name:'Вулиця',exact:true}).waitFor();
+    }
+    await page.locator('.installation-hero').getByRole('link',{name:'Замовити монтаж',exact:true}).click();
+    await page.waitForURL('**#zayavka');
     await page.locator('.work-steps').scrollIntoViewIfNeeded();
     await page.locator('.work-steps').screenshot({path:'.compare/review-steps-'+width+'.png'});
    }
-   if(name==='home'&&width===390){await page.locator('.bulb-photo').scrollIntoViewIfNeeded();await page.waitForTimeout(1200);await page.locator('[data-section=benefits]').screenshot({path:'.compare/review-lamp-390.png'})}
+   if(name==='home'&&width===390){await page.locator('.generator-machine').scrollIntoViewIfNeeded();await page.waitForTimeout(1200);await page.locator('[data-section=benefits]').screenshot({path:'.compare/review-generator-390.png'})}
    console.log(width,name,'OK');
   }
  }

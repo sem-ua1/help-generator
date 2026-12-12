@@ -50,7 +50,7 @@ header { background:var(--ink); }
   .intro .hero-services { margin-top:12px; }
 }
 @media(max-width:768px) {
-  body > div > section:is([data-section=benefits],[data-section=steps],[data-section=power]) { padding-block:44px!important; }
+  .home-root .home-fragment > section:is([data-section=benefits],[data-section=steps],[data-section=power]) { padding-block:44px!important; }
   [data-section=benefits] > div .benefit-list { gap:0!important; }
   .benefit { padding:15px 0; }
   .process-step { padding:24px 0!important; }
@@ -99,7 +99,7 @@ header { background:var(--sem-navy); }
   .intro .actions { width:auto!important; }
   .intro .actions a:first-child { font-size:15px; padding:12px 16px!important; }
   .intro .hero-services { color:#fff; }
-  body > div > section:is([data-section=benefits],[data-section=steps],[data-section=power]) { padding-block:32px!important; }
+  .home-root .home-fragment > section:is([data-section=benefits],[data-section=steps],[data-section=power]) { padding-block:32px!important; }
   [data-section] h2 { font-size:28px!important; }
   [data-section=benefits] > div { gap:16px!important; }
   .benefit { gap:12px!important; padding:12px 0; }

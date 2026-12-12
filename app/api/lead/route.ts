@@ -1,3 +1,4 @@
+import {leadObjects,leadPowers} from '../../../content/lead-form';
 import selection from '../../../content/selection.json';
 import {rangeQuestions,previousObjectAnswers} from '../../../content/range-questions';
 import {bandLabels,bandOf,bands} from '../../../content/models';
@@ -11,7 +12,7 @@ const telegramRecipients = [
 
 const leadBackupKeys = [
   'flow', 'phone', 'name', 'channel', 'region', 'object', 'load', 'power',
-  'avr', 'fuel', 'when', 'model', 'request', 'issue', 'address', 'intent',
+  'avr', 'fuel', 'when', 'model', 'request', 'issue', 'address', 'intent', 'comment',
 ];
 
 const fieldLabels: Record<string, string> = {
@@ -33,14 +34,16 @@ function leadField(label: string, value: string) {
   return `<b>${label}:</b> ${escapeText(value.trim().replace(/\s+/g, ' '))}`;
 }
 
-function sourcePage(request: Request, fallback: string) {
-  const referrer = request.headers.get('referer');
+function sourcePage(request: Request, fallback: string, submittedPage?: string) {
+  const referrer = submittedPage ?? request.headers.get('referer');
   if (!referrer) return fallback;
 
   try {
     const url = new URL(referrer);
-    if (url.origin === new URL(request.url).origin && /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/i.test(url.pathname) && url.pathname.length <= 180) {
-      return url.pathname;
+    const sameOrigin = url.origin === new URL(request.url).origin ||
+      (url.host === request.headers.get('host') && url.origin === request.headers.get('origin'));
+    if (sameOrigin && /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/i.test(url.pathname) && url.pathname.length <= 180) {
+      return submittedPage === undefined ? url.pathname : url.origin + url.pathname;
     }
   } catch {
     return fallback;
@@ -84,7 +87,18 @@ export async function POST(request: Request) {
   let title = 'Підбір генератора';
   let fallbackPage = '/';
   const fields: string[] = [];
-  if(data.flow==='home-request'){
+  if(data.flow==='lead-form'){
+    if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
+       !leadPowers.includes(data.power)||!leadObjects.includes(data.object)||
+       (data.comment!==undefined&&(typeof data.comment!=='string'||data.comment.length>700))||
+       typeof data.page!=='string'||data.page.length>300)return fail(422);
+    const page=sourcePage(request,'',data.page);
+    if(!page)return fail(422);
+    title = 'Заявка на розрахунок';
+    fallbackPage = page;
+    fields.push(leadField('Ім’я',data.name),leadField('Потужність',data.power),leadField('Тип об’єкта',data.object));
+    fields.push(leadField('Коментар',data.comment?.trim()||'—'));
+  }else if(data.flow==='home-request'){
     if(typeof data.request!=='string'||!data.request.trim()||data.request.length>700)return fail(422);
     title = 'Заявка з головної';
     fields.push(leadField('Що потрібно', data.request));
@@ -125,7 +139,7 @@ export async function POST(request: Request) {
   }
   if (context !== 'production') return Response.json({ok:true, mode:'demo'});
 
-  const page = sourcePage(request, fallbackPage);
+  const page = data.flow==='lead-form' ? fallbackPage : sourcePage(request, fallbackPage);
   const attribution = Object.fromEntries(attributionKeys.flatMap(key => {
     const value = data.attribution?.[key];
     return typeof value === 'string' && value.trim() ? [[key, value]] : [];

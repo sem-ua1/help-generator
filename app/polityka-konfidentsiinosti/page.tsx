@@ -12,7 +12,7 @@ const email = contacts.email;
 
 export default function PrivacyPolicy() {
   return (
-    <Frame showCta={false}>
+    <Frame>
       <div className="work-page">
         <article className="work-section privacy-policy">
           <h1>Політика конфіденційності</h1>
@@ -28,8 +28,8 @@ export default function PrivacyPolicy() {
           <section>
             <h2>Які дані збираємо</h2>
             <ul>
-              <li>Номер телефону, ім’я (якщо ви його вказали), відповіді на запитання квізу та область, якщо ви її зазначили.</li>
-              <li>Опис проблеми та адресу генератора, якщо ви подаєте заявку на сервіс.</li>
+              <li>Номер телефону, ім’я (якщо ви його вказали), потужність генератора, тип об’єкта та коментар, якщо ви його залишили.</li>
+              <li>Опис проблеми та адресу генератора, якщо ви додали їх до заявки на сервіс.</li>
               <li>Джерело переходу на сайт, зокрема UTM-параметри та ідентифікатор кліку Google Ads (gclid), а також технічні дані, які збираються за допомогою cookies.</li>
             </ul>
           </section>
