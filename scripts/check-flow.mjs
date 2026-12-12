@@ -10,8 +10,8 @@ const modelPaths=[12,16,22,33,44,60,80,100,150,200,300,400].map(kw=>'/generatory
 const paths=['/','/generatory','/generatory/10-30-kvt','/generatory/30-50-kvt','/generatory/50-150-kvt','/generatory/150-plus-kvt','/montazh','/servis',...modelPaths];
 const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'];
 const ranges=paths.slice(2,6);
-const project=['name','phone','need_selection','object','page','website'];
-const catalog=['name','phone','power','need_selection','object','page','website'];
+const project=['name','phone','object','need_selection','page','website'];
+const catalog=['name','phone','power','object','need_selection','page','website'];
 const service=['name','phone','power','comment','page','website'];
 const expectedFields=path=>path==='/servis'?service:path==='/generatory'||ranges.includes(path)?catalog:project;
 const popupTrigger=path=>path==='/montazh'?'.installation-hero [href="#zayavka"]':
@@ -70,8 +70,18 @@ try{
       const assertForm=async activeForm=>{
         assert.deepEqual(await activeForm.locator('[name]').evaluateAll(nodes=>nodes.map(node=>node.name)),expectedFields(path),path);
         const section=activeForm.locator('..');
-        await section.getByRole('heading',{name:'Розрахуємо монтаж під ваш об’єкт',exact:true}).waitFor();
-        await section.getByText('або зв’яжіться з нами напряму',{exact:true}).waitFor();
+        await section.getByRole('heading',{name:'Залиште заявку',exact:true}).waitFor();
+        await section.getByText('або зв’яжіться з нашим спеціалістом напряму',{exact:true}).waitFor();
+        if(path!=='/servis'){
+          const [name,phone,object,selection,submit]=await Promise.all(
+            ['.lead-name','.lead-phone','.lead-object','.lead-selection','.lead-button'].map(selector=>activeForm.locator(selector).boundingBox())
+          );
+          assert(selection.y>object.y,path);
+          if(width===1440){
+            assert(Math.abs(name.x-phone.x)<1&&Math.abs(name.x-submit.x)<1&&phone.y>name.y&&submit.y>phone.y,path);
+            assert(object.x>name.x&&Math.abs(object.y-name.y)<1&&Math.abs(object.x-selection.x)<1,path);
+          }
+        }
         const privacy=activeForm.locator('.privacy-notice');
         assert.equal(await privacy.evaluate(node=>getComputedStyle(node).fontSize),'12px',path);
         assert.equal(await privacy.locator('a').getAttribute('href'),'/polityka-konfidentsiinosti',path);
@@ -79,7 +89,7 @@ try{
         const card=section.locator('.lead-contact-card');
         const links=card.getByRole('link');
         assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href'))),[
-          'tel:+380950218607','viber://chat?number=%2B380950218607','https://t.me/+380950218607',
+          'tel:+380950218607','viber://chat?number=%2B380950218607','https://t.me/Vitala8620',
         ],path);
         await links.evaluateAll(nodes=>nodes.forEach(node=>node.addEventListener('click',event=>event.preventDefault(),{once:true})));
         const initial=await page.evaluate(()=>window.dataLayer?.length??0);
@@ -261,7 +271,7 @@ try{
 
         await page.goto(base);
         const clickEvents=await page.evaluate(()=>{
-          for(const url of ['tel:+380950218607','viber://chat?number=380950218607','https://t.me/+380950218607','https://wa.me/380950218607']){
+          for(const url of ['tel:+380950218607','viber://chat?number=380950218607','https://t.me/Vitala8620','https://wa.me/380950218607']){
             const link=document.querySelector('footer a[href="'+url+'"]')||document.createElement('a');
             link.href=url;
             if(!link.isConnected)document.body.append(link);

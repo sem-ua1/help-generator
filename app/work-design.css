@@ -159,10 +159,8 @@
 .lead-messenger-telegram{background:var(--sem-blue)}
 .lead-messenger-telegram:hover{background:var(--sem-navy)}
 .lead-form{display:grid;gap:12px}
-.lead-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.lead-project-fields{display:grid;gap:8px}
-.lead-form .lead-selection{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
-.lead-form .lead-selection input{width:18px;min-width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--sem-green);cursor:pointer}
+.lead-form .lead-selection{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--sem-border);border-radius:8px;background:var(--sem-green-surface);color:var(--sem-navy);cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;line-height:1.35}
+.lead-form .lead-selection input{flex:none;width:20px;min-width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--sem-green);cursor:pointer}
 .lead-form label{display:block;min-width:0;font-size:14px;font-weight:750}
 .lead-form label small{display:inline;color:var(--sem-muted);font-weight:500;margin:0}
 .lead-form :is(input:not([type=hidden],[type=checkbox]),select,textarea){display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin-top:5px;padding:9px 10px;border:1px solid var(--sem-border-strong);border-radius:8px;background:white;color:var(--sem-navy);font-family:inherit;font-size:16px;font-weight:500;line-height:1.35}
@@ -227,9 +225,6 @@
  .range-page .large-range-intro{grid-template-columns:1fr;gap:22px}
  .large-range-intro .lead-form-section{margin:0}
 }
-@media(max-width:400px){
- .lead-form-fields{grid-template-columns:1fr}
-}
 
 .lead-popup {
  box-sizing:border-box;
@@ -277,7 +272,7 @@ body:has(.lead-popup[open]){overflow:hidden}
  padding:clamp(28px,4.2vw,60px) max(5.5vw,calc((100vw - 1300px)/2));
  color:var(--sem-navy);
 }
-.company-band h2{margin:0;font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.03em}
+.company-band :is(h1,h2){margin:0;font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.03em}
 .company-why{background:var(--sem-surface);align-items:start}
 .company-photo{
  grid-column:2;
@@ -315,7 +310,6 @@ body:has(.lead-popup[open]){overflow:hidden}
  border-inline-start:5px solid var(--sem-green);
  background:var(--sem-green-surface);
 }
-.home-root .lead-form-compact .lead-form-fields{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
 .existing-generator,.service-calculation{
  display:grid;
  grid-template-columns:auto minmax(0,1fr) auto;
@@ -353,12 +347,19 @@ body:has(.lead-popup[open]){overflow:hidden}
 .work-page .avr ol{padding:10px 0 0 21px}
 .reference .range-intro .range-hero-action{margin-top:16px}
 
-@media(min-width:1000px){
- .home-root .lead-form-compact form{grid-template-columns:minmax(0,1fr) auto;align-items:end}
- .home-root .lead-form-compact form :is(.privacy-notice,[role=alert]){grid-column:1 / -1}
- .home-root .lead-form-compact .lead-button{width:auto;height:44px}
-}
 @media(min-width:769px){
+ .lead-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .lead-form-project{grid-template-areas:"name object" "phone selection" "submit power"}
+ .lead-form-project .lead-name{grid-area:name}
+ .lead-form-project .lead-phone{grid-area:phone}
+ .lead-form-project .lead-object{grid-area:object}
+ .lead-form-project .lead-selection{grid-area:selection;align-self:end}
+ .lead-form-project .lead-power{grid-area:power}
+ .lead-form-project .lead-button{grid-area:submit;align-self:end}
+ .lead-form :is(.privacy-notice,[role=alert]),.lead-form:not(.lead-form-project) :is(.lead-comment,.lead-button){grid-column:1 / -1}
+ .lead-contact-intro{font-size:18px;font-weight:650;margin-bottom:12px}
+ .lead-contact-card{padding:10px 14px}
+ .lead-contact-card p,.lead-contact-phone{font-size:16px}
  .home-root [data-section=hero]{padding-top:89px;z-index:8}
  .home-root [data-section=hero] header{
   position:fixed;
@@ -408,7 +409,6 @@ body:has(.lead-popup[open]){overflow:hidden}
  }
  .home-root [data-section=power] .power-card>div:first-child{height:clamp(60px,19vw,108px)!important}
  .home-root [data-section=cta]{padding-inline:20px}
- .home-root .lead-form-compact .lead-form-fields{grid-template-columns:minmax(0,1fr)}
  .existing-generator,.service-calculation{margin:18px 20px;padding:16px;gap:12px}
  .existing-generator{grid-template-columns:minmax(0,1fr)}
  .existing-generator h2{gap:9px}

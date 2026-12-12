@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import {Frame} from '../ref';
+import {AboutHelpGenerator} from '../company-blocks';
 import './about.css';
 
 export const metadata={
@@ -10,15 +11,7 @@ export const metadata={
 
 export default function About(){
  return <Frame><div className="about-page">
-  <section className="about-hero">
-   <div><nav aria-label="Хлібні крихти"><a href="/">Головна</a> / Про нас</nav>
-    <h1>Про нас</h1>
-    <p>Help Generator — інженерна компанія. Надаємо комплексні рішення для великих комерційних і промислових об’єктів.</p>
-    <div className="about-metrics"><span><strong>20+</strong> років на ринку</span><span><strong>500+</strong> реалізованих об’єктів</span></div>
-    <a className="about-action" href="#zayavka">Підібрати генератор →</a>
-   </div>
-   <Image src="/images/about/generator-team.webp" width={900} height={675} alt="Фахівець поруч із промисловим генератором на об’єкті" priority/>
-  </section>
+  <AboutHelpGenerator page/>
   <section className="about-work">
    <div><h2>Комплексні електромонтажні роботи</h2>
     <p>Ведемо повний цикл робіт — від інженерного розрахунку й підбору обладнання до електромонтажу, запуску та сервісу. Узгоджуємо схему захисту й перевіряємо електробезпеку системи перед передачею в експлуатацію.</p>

@@ -17,16 +17,16 @@ export function WhyHelpGenerator(){
   </section>;
 }
 
-export function AboutHelpGenerator({service=false}:{service?:boolean}){
+export function AboutHelpGenerator({page=false}:{page?:boolean}){
   return <section className="company-band company-about" data-section="about" id="about">
     <div className="company-logo">
       <Image src="/images/help-generator-logo.png" alt="Help Generator" width={618} height={329} sizes="(max-width: 768px) 90vw, 38vw"/>
     </div>
     <div>
-      <h2>Про нас</h2>
-      <p>{service?'Вже понад 20 років працюємо у сфері резервного живлення. Власні інженери ведуть об’єкт від підбору й підключення до діагностики та планового ТО.':'Help Generator — інженерна компанія. Надаємо комплексний спектр робіт від підбору генератора до монтажу та техобслуговування.'}</p>
+      {page?<h1>Про нас</h1>:<h2>Про нас</h2>}
+      <p>Вже понад 20 років працюємо у сфері резервного живлення. Власні інженери ведуть об’єкт від підбору й підключення до діагностики та планового ТО.</p>
       <dl className="company-facts"><div><dt>500+</dt><dd>реалізованих об’єктів</dd></div><div><dt>20+</dt><dd>років на ринку</dd></div></dl>
-      <a href="/pro-nas">Більше про нас →</a>
+      {page?<a href="#zayavka">Підібрати генератор →</a>:<a href="/pro-nas">Більше про нас →</a>}
     </div>
   </section>;
 }

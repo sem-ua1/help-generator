@@ -28,7 +28,7 @@ export default function Service(){
    <Image src="/images/service-panel.webp" alt="Апаратура всередині електричної шафи" width={680} height={453} unoptimized/>
    <div><h2>Генератор працює з перебоями?</h2><p>Опишіть симптоми й вкажіть адресу. Інженер зв’яжеться з вами, щоб уточнити деталі та погодити діагностику.</p><a className="lead-button" href="#zayavka">Замовити діагностику</a></div>
   </section>
-  <AboutHelpGenerator service/>
+  <AboutHelpGenerator/>
   <FAQ items={[
    ['Що підготувати до звернення?','Буде корисно мати фото таблички, показання лічильника мотогодин та опис проблеми.'],
    ['Як обрати графік ТО?','Звіряємо умови роботи з вимогами виробника.'],
