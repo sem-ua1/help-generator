@@ -2,6 +2,8 @@ import t from '../content/templates.json';
 import {labels,type Model} from '../content/models';
 import {contacts,phone} from '../content/site';
 import {LeadForm} from './lead-form';
+import {LeadPopup} from './lead-popup';
+import type {LeadFieldSet,LeadPower} from '../content/lead-form';
 import './ref.css';
 
 export function Mark({html}:{html:string}){
@@ -12,12 +14,13 @@ export function Card({model:m}:{model:Model}){
   return <article data-model={m.kw}><Mark html={t.card.replaceAll('MODEL',m.slug).replaceAll('22 кВт',m.kw+' кВт').replace('У кожусі',labels[m.enclosure]).replace('/images/generator.svg',m.images[0]).replace('[Бренд · модель]',m.brandModel)}/></article>;
 }
 
-export function Frame({children,showCta=true,service=false,mounting=false,hideFooterCta=false}:{
+export function Frame({children,showCta=true,service=false,mounting=false,hideFooterCta=false,popup}:{
   children:React.ReactNode;
   showCta?:boolean;
   service?:boolean;
   mounting?:boolean;
   hideFooterCta?:boolean;
+  popup?:{fields:LeadFieldSet;title?:string;defaultPower?:LeadPower};
 }){
   const header=service?t.header.replace('Залишити заявку','Замовити сервіс'):t.header;
   const footer=hideFooterCta?t.footer.replace(/<a[^>]*data-lead-link[^>]*>[^<]*<\/a>/,''):t.footer;
@@ -27,7 +30,7 @@ export function Frame({children,showCta=true,service=false,mounting=false,hideFo
       <details><summary aria-label="Меню">☰</summary><nav>{[['Генератори','generatory'],['Монтаж і АВР','montazh'],['Сервіс','servis'],['Об’єкти','obiekty'],['Про нас','pro-nas'],['Контакти','kontakty']].map(([label,url])=><a key={url} href={'/'+url}>{label}</a>)}</nav></details>
     </div>
     {children}
-    {showCta&&<div data-section="cta"><LeadForm/></div>}
+    {popup?<LeadPopup {...popup}/>:showCta&&<div data-section="cta"><LeadForm/></div>}
     <div data-section="footer"><Mark html={footer.replace('[ТЕЛЕФОН БУХГАЛТЕРІЇ]',contacts.accountsLabel).replace('[БУХГАЛТЕРІЯ_TEL]',contacts.accounts)}/></div>
     <div className={'ref-bar'+(service||mounting?' ref-bar-single':'')}>
       <a className="lead-button" href="#zayavka">{service?'Замовити сервіс':'Отримати розрахунок'}</a>

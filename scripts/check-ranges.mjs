@@ -72,8 +72,8 @@ try{
    if(index===0){
     await dialog.screenshot({path:'.compare/model-dialog-'+width+'.png'});
     await dialog.getByRole('link',{name:'Дізнатися, чи підійде ця модель'}).click();
-    await page.waitForURL('**#zayavka');
     await dialog.waitFor({state:'hidden'});
+    await page.locator('#zayavka[open] form').waitFor();
     await page.goto(url);
     await page.screenshot({path:'.compare/range-updated-'+width+'.png',fullPage:true});
     await page.locator('.catalog-offer').screenshot({path:'.compare/catalog-offer-'+width+'.png',style:'.ref-head,.ref-bar{visibility:hidden}'});
@@ -82,8 +82,7 @@ try{
     await dialog.waitFor({state:'hidden'});
    }
    await page.locator('.catalog-offer [href="#zayavka"]').click();
-   await page.waitForURL('**#zayavka');
-   await page.locator('#zayavka form').waitFor();
+   await page.locator('#zayavka[open] form').waitFor();
   }
   for(const path of ['montazh','servis','obiekty','kontakty']){
    await page.goto(base+'/'+path);

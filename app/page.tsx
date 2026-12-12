@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Script from 'next/script';
 import {AlreadyHaveGenerator} from './existing-generator';
+import {AboutHelpGenerator,WhyHelpGenerator} from './company-blocks';
 import {LeadForm} from './lead-form';
 import {contacts,phone} from '../content/site';
 
@@ -22,7 +23,9 @@ export default function Home(){
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:services}}/>
       <AlreadyHaveGenerator/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:progress}}/>
-      <div data-section="cta"><LeadForm title="Розрахуємо монтаж під ваш об’єкт"/></div>
+      <div data-section="cta"><LeadForm title="Розрахуємо монтаж під ваш об’єкт" fields="project" compact/></div>
+      <WhyHelpGenerator/>
+      <AboutHelpGenerator/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:footer}}/>
       <div className="home-mobile-action">
         <a className="lead-button" href="#zayavka">Отримати розрахунок</a>

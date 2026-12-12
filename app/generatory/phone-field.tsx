@@ -2,7 +2,7 @@ import {useId} from 'react';
 
 export function PhoneField({value,onChange}:{value:string;onChange:(value:string)=>void}){
   const id=useId();
-  return <label htmlFor={id}>Телефон <span aria-hidden="true">*</span>
+  return <label htmlFor={id}>Телефон
     <input id={id} name="phone" type="tel" inputMode="tel" autoComplete="tel" required value={value}
       onChange={event=>{
         const input=event.currentTarget.value;

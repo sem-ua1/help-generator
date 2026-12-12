@@ -1,7 +1,6 @@
 import {Fragment} from 'react';
 import Image from 'next/image';
 import {Frame} from '../ref';
-import {LeadForm} from '../lead-form';
 import {InstallationScope} from '../montazh/installation-scope';
 import {ObjectGallery} from '../obiekty/object-gallery';
 import {bands,bandLabels,bandOf} from '../../content/models';
@@ -12,31 +11,30 @@ import {CatalogOffer} from './catalog-offer';
 import {ModelCard} from './model-card';
 import './range.css';
 
-const coverNames=['P22-6','G45QS','HSF-110 T5','C220 D5e'];
+const coverNames=['C17 D5','G45QS','HSF-110 T5','DE220E0'];
 const sortedSelection=[...selection].sort((a,b)=>a.kw-b.kw);
 const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
 
 function GeneratorPhoto({model,cover=false}:{model:(typeof selection)[number];cover?:boolean}){
-  return <div className={cover&&model.name==='P22-6'?'generator-photo generator-photo--full-frame':model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
+  return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
     <Image src={model.image} alt={model.brand+' '+model.name} fill sizes={cover?'(max-width: 900px) 45vw, 22vw':'(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw'}/>
   </div>;
 }
 
-export default function Catalog({band='',title='Генератори під різні задачі',children}:{band?:string;title?:string;children?:React.ReactNode}){
+export default function Catalog({band='',title='Підберемо ідеальний генератор під ваш об’єкт',children}:{band?:string;title?:string;children?:React.ReactNode}){
   const index=bands.findIndex(value=>value===band);
   const large=band==='150-plus-kvt';
   const examples=sortedSelection.filter(model=>model.use&&bandOf(model.kw)===index);
-  return <Frame hideFooterCta showCta={!large}><div className="range-page">
-    <section className={'range-intro range-photo-intro'+(large?' large-range-intro':'')}>
+  return <Frame hideFooterCta popup={index<0?{fields:'catalog'}:{fields:'project',defaultPower:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт'}}><div className="range-page">
+    <section className="range-intro range-photo-intro">
       <Image className="range-hero-image" src={(covers[index]||covers[1]).image} alt="" fill sizes="100vw" preload/>
       <div className="range-hero-copy">
         <nav aria-label="Хлібні крихти"><a href="/">Головна</a> / <a href="/generatory">Генератори</a>{band&&' / '+bandLabels[index]}</nav>
         <h1>{large?'Монтаж ДГУ 150+ кВт під ключ':title}</h1>
-        {large?<p>Монтуємо ДГУ для підприємств, ТЦ та медзакладів. Підключаємо до ГРЩ, встановлюємо АВР і запускаємо під навантаженням.</p>:index<0?
-          <p>Оберіть потужність, щоб переглянути приклади обладнання. Підберемо генератор і розрахуємо монтаж під ваш об’єкт.</p>:
-          <a className="range-action" href="#zayavka">Отримати розрахунок ↓</a>}
+        {large?<p>Монтуємо ДГУ для підприємств, ТЦ та медзакладів. Підключаємо до ГРЩ, встановлюємо АВР і запускаємо під навантаженням.</p>:index<0&&
+          <p>Оберіть потужність, щоб переглянути приклади обладнання. Підберемо генератор і розрахуємо монтаж під ваш об’єкт.</p>}
+        <a className="lead-button range-hero-action" href="#zayavka" aria-haspopup="dialog">Отримати розрахунок</a>
       </div>
-      {large&&<LeadForm defaultPower="150+ кВт"/>}
     </section>
     {large&&<>
       <div className="work-page"><InstallationScope/></div>
@@ -86,7 +84,6 @@ export default function Catalog({band='',title='Генератори під рі
         </ol>
       </section>
       {children}
-      {large&&<LeadForm id="zayavka-pislya-faq" defaultPower="150+ кВт"/>}
     </>}
   </div></Frame>;
 }

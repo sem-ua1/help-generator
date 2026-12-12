@@ -194,6 +194,14 @@
 .catalog-offer .offer-count-line{flex-wrap:wrap;column-gap:9px;row-gap:0}
 .catalog-offer .offer-count-line span{white-space:normal}
 .catalog-offer > .pick-details .range-options button{font-size:14px;min-height:40px;padding:6px 8px}
+.reference .range-page .catalog-offer{display:flex;flex-direction:column;border:1px solid var(--sem-green)}
+.reference .catalog-offer .pick-count{flex:none;padding:18px;background:var(--sem-green-surface);color:var(--sem-green)}
+.catalog-offer .offer-count-line{display:grid;gap:4px;justify-items:center;text-align:center}
+.catalog-offer .offer-count-line strong{color:var(--sem-green)}
+.catalog-offer .pick-details{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px}
+.catalog-offer .pick-details p{margin:0;line-height:1.45}
+.catalog-offer .lead-button{width:100%;box-sizing:border-box}
+.range-card .generator-photo img{object-fit:cover;object-position:center}
 .offer-extra{margin-top:7px}
 .offer-extra summary{
  display:flex;align-items:center;gap:9px;width:fit-content;padding:6px 8px;list-style:none;cursor:pointer;

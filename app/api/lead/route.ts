@@ -88,16 +88,25 @@ export async function POST(request: Request) {
   let fallbackPage = '/';
   const fields: string[] = [];
   if(data.flow==='lead-form'){
-    if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
-       !leadPowers.includes(data.power)||!leadObjects.includes(data.object)||
-       (data.comment!==undefined&&(typeof data.comment!=='string'||data.comment.length>700))||
-       typeof data.page!=='string'||data.page.length>300)return fail(422);
+    if(typeof data.page!=='string'||data.page.length>300)return fail(422);
     const page=sourcePage(request,'',data.page);
     if(!page)return fail(422);
-    title = 'Заявка на розрахунок';
+    const pathname=new URL(page).pathname.replace(/\/$/,'')||'/';
+    const service=pathname==='/servis';
+    const range=bands.findIndex(band=>pathname==='/generatory/'+band);
+    const project=pathname==='/'||pathname==='/montazh'||pathname.startsWith('/generatory/');
+    const needsPower=!project;
+    if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
+       ((needsPower||data.power!==undefined)&&!leadPowers.includes(data.power))||
+       ((!service||data.object!==undefined)&&!leadObjects.includes(data.object))||
+       (data.comment!==undefined&&(typeof data.comment!=='string'||data.comment.length>700)))return fail(422);
+    title = service?'Сервіс генератора':'Заявка на розрахунок';
     fallbackPage = page;
-    fields.push(leadField('Ім’я',data.name),leadField('Потужність',data.power),leadField('Тип об’єкта',data.object));
-    fields.push(leadField('Коментар',data.comment?.trim()||'—'));
+    fields.push(leadField('Ім’я',data.name));
+    if(data.power)fields.push(leadField('Потужність',data.power));
+    else if(range>=0)fields.push(leadField('Діапазон',bandLabels[range]));
+    if(data.object)fields.push(leadField('Тип об’єкта',data.object));
+    if(data.comment?.trim())fields.push(leadField('Коментар',data.comment));
   }else if(data.flow==='home-request'){
     if(typeof data.request!=='string'||!data.request.trim()||data.request.length>700)return fail(422);
     title = 'Заявка з головної';

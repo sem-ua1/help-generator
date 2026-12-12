@@ -26,7 +26,8 @@ try{
      await page.locator('.installation-places-desktop').getByRole('heading',{name:'Вулиця',exact:true}).waitFor();
     }
     await page.locator('.installation-hero').getByRole('link',{name:'Замовити монтаж',exact:true}).click();
-    await page.waitForURL('**#zayavka');
+    await page.locator('#zayavka[open]').waitFor();
+    await page.keyboard.press('Escape');
     await page.locator('.work-steps').scrollIntoViewIfNeeded();
     await page.locator('.work-steps').screenshot({path:'.compare/review-steps-'+width+'.png'});
    }
