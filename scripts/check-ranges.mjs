@@ -54,11 +54,11 @@ try{
    const models=page.locator('.pick-model:has(.model-trigger)');
    assert.equal(await models.count(),5);
    assert.ok((await models.locator('.pick-details small').allTextContents()).every(value=>/ · (США|Іспанія|Велика Британія)$/.test(value)));
-   assert.equal(await page.locator('.pick-grid > :nth-child(4) a').getAttribute('href'),'#zayavka');
+   assert.equal(await page.locator(index<2?'.pick-grid > :nth-child(4) a':'.range-full-offer a').getAttribute('href'),'#zayavka');
    assert.equal(await page.locator('footer').getByRole('link',{name:'Підібрати генератор'}).count(),0);
    const kw=await page.locator('[data-kw]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.kw)));
    if(index===3){
-    const names=await models.locator('h3').allTextContents();
+    const names=await models.locator('.pick-details h3').allTextContents();
     assert.equal(names.indexOf('C220 D5e'),2);
     const otherPower=kw.filter((_,position)=>names[position]!=='C220 D5e');
     assert.deepEqual(otherPower,[...otherPower].sort((a,b)=>a-b));
@@ -68,20 +68,30 @@ try{
     height:node.getBoundingClientRect().height,
     fit:getComputedStyle(node).objectFit,
    })));
-   assert(photos.every(photo=>photo.fit==='cover'&&Math.abs(photo.height-photos[0].height)<1));
+   assert(photos.every((photo,i)=>photo.fit==='cover'&&(i===4&&index>=2&&width===390||Math.abs(photo.height-photos[0].height)<1)));
    if(index>=2){
     const label=index===2?'50–150 кВт':'150+ кВт';
-    await page.getByRole('heading',{name:'Монтаж ДГУ '+label+' під ключ',exact:true}).waitFor();
-    const sections=['.range-intro',width===390?'.installation-mobile-scope':'.installation-desktop-scope','.large-range-objects','.pick-grid','.range-process','.ref-extra:has(summary)'];
+    await page.getByRole('heading',{name:'Підбір і монтаж дизельних генераторів '+label+' під ключ',exact:true}).waitFor();
+    assert.equal(await page.title(),`Дизельні генератори ${label} для бізнесу — підбір і монтаж | Help Generator`);
+    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),`Підбір і монтаж дизельних генераторів (ДГУ) ${label} під ключ. 2–3 варіанти з цінами за 1 день. 1 рік гарантії та ТО безкоштовно.`);
+    const sections=['.range-intro','.range-selection-scope','.range-installation-scope','.large-range-objects','.pick-grid','.range-full-offer','#zayavka','.ref-extra:has(summary)'];
     const positions=await Promise.all(sections.map(selector=>page.locator(selector).evaluate(node=>node.getBoundingClientRect().top)));
     assert(positions.every((top,position)=>position===0||top>positions[position-1]));
-    assert.equal(await page.locator('.range-hero-copy p').count(),0);
-    assert.equal(await page.getByRole('heading',{name:'Приклади моделей',exact:true}).count(),0);
+    assert.equal(await page.locator('.range-hero-copy p').count(),2);
+    assert.equal(await page.getByRole('heading',{name:'Що входить у монтаж',exact:true}).count(),1);
+    assert.equal(await page.locator('.ref-bar').count(),0);
     const photos=page.locator('.large-range-objects figure');
     assert.equal(await photos.count(),4);
     const rowHeights=await photos.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
     assert.equal(new Set(rowHeights).size,width===390?2:1);
-    await photos.getByText('Генератор у захисному кожусі',{exact:true}).waitFor();
+    assert.deepEqual(await photos.locator('figcaption').allTextContents(),['Монтаж для агропідприємства · CAT','Шафа автоматики АВР для цеху','Резерв для торгового об’єкта · Matari т','Монтаж резерву для складу · HIMOINSA']);
+    await photos.getByAltText('Шафа автоматики АВР генератора на виробництві').waitFor();
+    if(width===390){
+     const tiles=await models.evaluateAll(nodes=>nodes.map(node=>({x:node.offsetLeft,y:node.offsetTop,width:node.offsetWidth})));
+     assert.equal(tiles[0].y,tiles[1].y);
+     assert.equal(tiles[2].y,tiles[3].y);
+     assert(tiles[4].y>tiles[3].y&&tiles[4].width>tiles[0].width);
+    }
    }
    assert.ok(!(await page.locator('main').innerText()).includes('грн'));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -107,7 +117,10 @@ try{
     await dialog.waitFor({state:'hidden'});
    }
    await page.locator('.catalog-offer [href="#zayavka"]').click();
-   await page.locator('#zayavka[open] form').waitFor();
+   if(index>=2){
+    await page.waitForURL('**#zayavka');
+    await page.locator('#zayavka form').waitFor();
+   }else await page.locator('#zayavka[open] form').waitFor();
   }
   for(const path of ['montazh','servis','obiekty','kontakty']){
    await page.goto(base+'/'+path);

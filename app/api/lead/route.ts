@@ -1,7 +1,7 @@
 import {leadObjects,leadPowers} from '../../../content/lead-form';
 import selection from '../../../content/selection.json';
 import {rangeQuestions,previousObjectAnswers} from '../../../content/range-questions';
-import {bandLabels,bandOf,bands} from '../../../content/models';
+import {bandLabels,bandOf,bands,isInstallationBand} from '../../../content/models';
 import { attributionKeys, channels, questions, legacyObjectOptions, legacyTimingOptions, regions, validPhone } from '../../../content/site';
 import {models} from '../../../content/models';
 
@@ -94,9 +94,10 @@ export async function POST(request: Request) {
     const pathname=new URL(page).pathname.replace(/\/$/,'')||'/';
     const service=pathname==='/servis';
     const range=bands.findIndex(band=>pathname==='/generatory/'+band);
+    const requiresObject=!service&&(range<0||!isInstallationBand(bands[range]));
     if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
        (data.power!==undefined&&!leadPowers.includes(data.power))||
-       ((!service||data.object!==undefined)&&!leadObjects.includes(data.object))||
+       ((requiresObject||data.object!==undefined)&&!leadObjects.includes(data.object))||
        (data.need_selection!==undefined&&(service||!['yes','no'].includes(data.need_selection)))||
        (data.comment!==undefined&&(typeof data.comment!=='string'||data.comment.length>700)))return fail(422);
     title = service?'Сервіс генератора':'Заявка на розрахунок';

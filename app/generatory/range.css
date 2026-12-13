@@ -211,3 +211,55 @@
  .range-mobile-models-title{display:block;margin:0 0 12px;font-size:20px;line-height:1.24}
  .range-page .range-card:first-child .range-cover-caption{display:block;font-size:11px}
 }
+
+.range-installation-hero .range-hero-copy{max-width:760px}
+.range-installation-hero .installation-hero-estimate{margin:6px 0 0;color:white}
+.range-selection-scope,.range-installation-scope{padding-block:clamp(22px,3vw,42px)}
+.range-selection-scope{background:white}
+.range-selection-scope > p{margin:0 0 12px}
+.range-selection-scope ul,.range-installation-scope ol{list-style:none;padding:0;margin:0}
+.range-selection-scope ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.range-selection-scope li{border-inline-start:3px solid var(--sem-green);padding:7px 12px}
+.range-installation-scope ol{counter-reset:installation;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.range-installation-scope li{counter-increment:installation;display:flex;align-items:start;gap:12px;padding:12px 0;border-top:1px solid var(--sem-border)}
+.range-installation-scope li::before{content:counter(installation,decimal-leading-zero);color:var(--sem-green);font-weight:800}
+.range-installation-scope li :is(h3,p){margin:0}
+.range-installation-scope li p{margin-top:5px;color:var(--sem-muted);line-height:1.5}
+.large-range-objects .objects-proof{margin:0 0 12px;color:var(--sem-green);font-weight:800}
+.range-installation-catalog{background:white}
+.range-installation-catalog .model-fuel{display:block}
+.range-full-offer{margin-top:16px}
+.range-page .range-full-offer .catalog-offer{gap:9px}
+.range-full-offer .lead-button{max-width:360px}
+.range-page .installation-lead{padding-bottom:0}
+.range-page .installation-lead .lead-form-compact{background:white}
+.range-page .installation-lead .lead-button{width:min(100%,360px);justify-self:center}
+.model-dialog-head h3{margin:0;font-size:clamp(20px,3vw,28px)}
+
+@media(min-width:1001px){
+ .reference .range-page .range-full-offer .catalog-offer{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:24px;
+ }
+ .range-full-offer .catalog-offer > :not(.lead-button){grid-column:1}
+ .range-full-offer .lead-button{grid-column:2;grid-row:1 / 5;width:auto}
+ .range-full-offer .offer-bonus{justify-self:start}
+}
+
+@media(max-width:768px){
+ .range-installation-hero .range-hero-copy h1{font-size:clamp(28px,8.5vw,36px)!important}
+ .range-selection-scope ul,.range-installation-scope ol{grid-template-columns:minmax(0,1fr);gap:8px}
+ .range-installation-scope li{padding-block:8px}
+ .range-installation-catalog .pick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .range-installation-catalog .pick-model:nth-child(5):last-child{grid-column:1 / -1}
+ .range-installation-catalog .pick-model:nth-child(5):last-child .model-trigger{display:grid;grid-template-columns:45% minmax(0,1fr)}
+ .range-installation-catalog .pick-model:nth-child(5):last-child .generator-photo{height:100%}
+ .range-installation-catalog .model-trigger .pick-details{padding:9px;min-width:0}
+ .range-installation-catalog .model-trigger .pick-details :is(h3,p){margin:3px 0;line-height:1.24}
+ .range-installation-catalog .model-trigger .pick-details h3{font-size:16px;overflow-wrap:anywhere}
+ .range-installation-catalog .model-trigger .model-more{margin-top:5px;padding-top:5px;font-size:12px}
+ .range-installation-catalog .model-fuel{display:none}
+ .range-full-offer .lead-button{max-width:none}
+}

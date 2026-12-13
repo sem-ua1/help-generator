@@ -99,7 +99,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         </a>
       </div>
     </div>
-    <form className={'lead-form'+(asksForSelection?' lead-form-project':'')} onSubmit={submit} aria-busy={pending}>
+    <form className={'lead-form'+(fields==='project'?' lead-form-project':'')} onSubmit={submit} aria-busy={pending}>
         <label className="lead-name">Ім’я<input name="name" type="text" autoComplete="given-name" maxLength={100} required/></label>
         <PhoneField value={phone} onChange={setPhone}/>
         {visibleFields.includes('object')&&<>

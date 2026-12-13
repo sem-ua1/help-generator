@@ -1,4 +1,5 @@
 export const bands=['10-30-kvt','30-50-kvt','50-150-kvt','150-plus-kvt'] as const;
+export const isInstallationBand=(slug:string)=>slug==='50-150-kvt'||slug==='150-plus-kvt';
 export const bandLabels=['10–30 кВт','30–50 кВт','50–150 кВт','150+ кВт'];
 export const bandOf=(kw:number)=>kw<30?0:kw<50?1:kw<150?2:3;
 type Enclosure='кожух'|'відкрите'|'контейнер';

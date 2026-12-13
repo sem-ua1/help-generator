@@ -11,9 +11,10 @@ const modelPaths=[12,16,22,33,44,60,80,100,150,200,300,400].map(kw=>'/generatory
 const paths=['/','/generatory','/generatory/10-30-kvt','/generatory/30-50-kvt','/generatory/50-150-kvt','/generatory/150-plus-kvt','/montazh','/servis',...modelPaths];
 const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'];
 const ranges=paths.slice(2,6);
+const installRanges=ranges.slice(-2);
 const project=['name','phone','object','need_selection','page','website'];
 const service=['name','phone','comment','page','website'];
-const expectedFields=path=>path==='/servis'?service:project;
+const expectedFields=path=>path==='/servis'?service:installRanges.includes(path)?['name','phone','page','website']:project;
 const popupTrigger=path=>path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
   '.range-intro [href="#zayavka"]';
@@ -67,6 +68,8 @@ try{
       }
 
       const slug=path.slice(1).replaceAll('/','-')||'home';
+      const inlineRange=installRanges.includes(path);
+      const hasSticky=path!=='/servis'&&!inlineRange;
       const form=page.locator('#zayavka form');
       const dialogId=path==='/'?'zayavka-existing':'zayavka';
       const dialog=page.locator('dialog#'+dialogId);
@@ -77,7 +80,7 @@ try{
         const homeInline=(path==='/'||path==='/montazh')&&await section.getAttribute('id')==='zayavka';
         await section.getByRole('heading',{name:'Залиште заявку',exact:true}).waitFor();
         await section.getByText('або зв’яжіться з нашим спеціалістом напряму',{exact:true}).waitFor();
-        if(path!=='/servis'){
+        if(expectedFields(path).includes('object')){
           const [name,phone,object,selection,submit]=await Promise.all(
             ['.lead-name','.lead-phone','.lead-object','.lead-selection','.lead-button'].map(selector=>activeForm.locator(selector).boundingBox())
           );
@@ -110,13 +113,13 @@ try{
         const names=await page.evaluate(from=>window.dataLayer.slice(from).map(event=>event.event).filter(name=>name.startsWith('click_')),initial);
         assert.deepEqual(names,['click_phone','click_viber','click_telegram'],path);
       };
-      if(path==='/'||path==='/montazh'||!paths.includes(path)){
+      if(path==='/'||path==='/montazh'||inlineRange||!paths.includes(path)){
         await assertForm(form);
         if(formScreens)await form.locator('..').screenshot({path:formScreens+'/'+slug+'-form-'+width+'.png',animations:'disabled',scale:'css'});
       }
       if(!paths.includes(path))continue;
-      if(path==='/servis')assert.equal(await page.locator('.ref-bar').count(),0);
-      if(width===390&&path!=='/servis'){
+      if(!hasSticky)assert.equal(await page.locator('.ref-bar').count(),0);
+      if(width===390&&hasSticky){
         const bar=page.locator(path==='/'?'.home-mobile-action':'.ref-bar');
         const panel=await bar.boundingBox();
         const cta=await bar.locator('[href="#zayavka"]').boundingBox();
@@ -137,7 +140,7 @@ try{
         await page.screenshot({path:screenshotDir+'/'+slug+'-'+width+'.png',fullPage:true,animations:'disabled',scale:'css'});
       }
 
-      const allTriggers=path==='/montazh'?[]:await page.locator('a[href="#'+dialogId+'"]:visible').all();
+      const allTriggers=path==='/montazh'||inlineRange?[]:await page.locator('a[href="#'+dialogId+'"]:visible').all();
       for(const [index,button] of allTriggers.entries()){
         await button.click();
         await popupForm.waitFor();
@@ -191,19 +194,13 @@ try{
           await needed.hover();
           assert.equal(await needed.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(1, 26, 51)');
         }
-        if(path!=='/montazh'){
+        if(path!=='/montazh'&&!inlineRange){
           const trigger=page.locator(popupTrigger(path)).first();
           await trigger.click();
           await form.waitFor();
           await dialog.getByRole('button',{name:'Закрити форму'}).click();
           await dialog.waitFor({state:'hidden'});
           if(ranges.includes(path)){
-            if(ranges.slice(-2).includes(path)){
-              const heading=page.locator('.range-mobile-models-title');
-              assert.equal(await heading.isVisible(),width===390,path);
-              await page.locator('.range-value h2').getByText(/прорахуємо монтаж/).waitFor();
-              if(formScreens&&width===390)await page.locator('.range-body:has(.range-mobile-models-title)').screenshot({path:formScreens+'/'+slug+'-models-390.png',animations:'disabled',scale:'css'});
-            }
             const count=page.locator('.catalog-offer .offer-count-line');
             await count.getByText('110+',{exact:true}).waitFor();
             assert.equal(await count.evaluate(node=>node.scrollWidth<=node.clientWidth),true,path);
@@ -258,7 +255,7 @@ try{
         assert.equal(payload.page,base+path);
         assert.equal(payload.phone,'+380950000000');
         assert.equal(payload.website,trap?'test':'');
-        const selection=path==='/servis'?undefined:checked?'yes':'no';
+        const selection=path==='/servis'?undefined:checked&&!inlineRange?'yes':'no';
         assert.equal(payload.need_selection,selection,path);
         const emitted=await page.waitForFunction(()=>window.dataLayer?.find(item=>item.event==='generate_lead'));
         const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,needSelection:item.need_selection,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
@@ -275,7 +272,7 @@ try{
 
       await submit(true);
       await page.goto(base+path);
-      if(path!=='/'&&path!=='/montazh')await page.locator(popupTrigger(path)).first().click();
+      if(path!=='/'&&path!=='/montazh'&&!inlineRange)await page.locator(popupTrigger(path)).first().click();
       const payload=await submit(false);
       if(path==='/'){
         for(const [trap,checked] of [[true,false],[false,true]]){

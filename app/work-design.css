@@ -459,5 +459,5 @@ body:has(.lead-popup[open]){overflow:hidden}
  }
  .home-root footer{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
  .reference{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- .reference.reference-service{padding-bottom:0}
+ .reference.reference-no-sticky{padding-bottom:0}
 }
