@@ -1,9 +1,9 @@
-import {Fragment} from 'react';
 import Image from 'next/image';
 import {Frame} from '../ref';
 import {InstallationScope} from '../montazh/installation-scope';
+import {InstallationLocations} from '../montazh/installation-locations';
 import {ObjectGallery} from '../obiekty/object-gallery';
-import {bands,bandLabels,bandOf,isInstallationBand} from '../../content/models';
+import {bands,bandLabels,bandOf} from '../../content/models';
 import selection from '../../content/selection.json';
 import {generatorDetails,manufacturerCountries} from '../../content/generator-profiles';
 import {ranges} from '../../content/site';
@@ -18,6 +18,7 @@ const sortedSelection=[...selection].sort((a,b)=>a.kw-b.kw);
 const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
 const firstCatalogCover=selection.find(model=>model.brand==='HIMOINSA'&&model.name==='HSY-20 T5')!;
 const largeRangeCover='/images/ranges/cat-150-plus-original.webp';
+const additionalModels=['C28 D5','HSY-50 T5','C66 D5e','C150 D5','HFW-310 T5'];
 
 function GeneratorPhoto({model,cover=false,compact=false}:{model:(typeof selection)[number];cover?:boolean;compact?:boolean}){
   return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
@@ -28,9 +29,10 @@ function GeneratorPhoto({model,cover=false,compact=false}:{model:(typeof selecti
 export default function Catalog({band='',title='Підберемо ідеальний генератор під ваш об’єкт',children}:{band?:string;title?:string;children?:React.ReactNode}){
   const index=bands.findIndex(value=>value===band);
   const large=band==='150-plus-kvt';
-  const installationRange=isInstallationBand(band);
+  const installationRange=index>=0;
   const defaultPower=index<0?undefined:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт';
-  const examples=sortedSelection.filter(model=>model.use&&bandOf(model.kw)===index);
+  const examples=sortedSelection.filter(model=>model.kw>=10&&bandOf(model.kw)===index&&
+    model.fuel!=='газ'&&(model.use||additionalModels.includes(model.name)));
   const cumminsPosition=examples.findIndex(model=>model.name==='C220 D5e');
   if(cumminsPosition>=0){
     const [cummins]=examples.splice(cumminsPosition,1);
@@ -63,10 +65,11 @@ export default function Catalog({band='',title='Підберемо ідеаль�
         </ul>
       </section>
       <InstallationScope unified/>
+      <InstallationLocations/>
       <section className="ref-extra objects-page large-range-objects">
         <h2>Фото наших об’єктів</h2>
         <p className="objects-proof">500+ реалізованих об’єктів</p>
-        <ObjectGallery compact/>
+        <ObjectGallery variant={large?'large-installations':'installations'}/>
       </section>
     </>}
     {index<0?<section className="range-body"><h2>Оберіть потужність</h2>
@@ -87,33 +90,21 @@ export default function Catalog({band='',title='Підберемо ідеаль�
       </details>
       <p className="selection-summary">У каталозі підбору {catalogModelCount} моделей провідних брендів. Проконсультуємо, підберемо генератор під ваш об’єкт і додатково прорахуємо монтаж.</p>
     </section>:<>
-      <section className={'range-body'+(installationRange?' range-installation-catalog':'')}>
-        <div className="range-value">
-          <h2>Підберемо обладнання під <em>ваші</em> потреби та прорахуємо монтаж</h2>
-          <ul><li>Потужність за роботою вашого обладнання</li><li>Запас для запуску двигунів і компресорів</li><li>Комплектація під ваш щит і місце монтажу</li></ul>
-        </div>
-        {installationRange&&<h3 className="range-mobile-models-title">Декілька моделей з нашого каталогу</h3>}
-        <div className="pick-grid">{examples.map((m,i)=><Fragment key={m.brand+m.name}>
-          {!installationRange&&i===3&&<CatalogOffer/>}
-          <ModelCard compact={installationRange} model={m.brand+' '+m.name} examples={m.examples} manufacturer={m.brand} country={manufacturerCountries[m.brand]} kw={m.kw} gas={m.fuel==='газ'} detail={generatorDetails[m.name]} photo={<GeneratorPhoto model={m}/>}>
-            <GeneratorPhoto model={m} compact={installationRange}/>
+      <section className="range-body range-installation-catalog">
+        <h2>Моделі з нашого каталогу</h2>
+        <p className="range-catalog-intro">Тут — лише кілька популярних моделей. У підборі — {catalogModelCount} моделей провідних брендів: Caterpillar, Cummins, FG Wilson, HIMOINSA, JCB та інших. Підберемо саме під ваш об’єкт.</p>
+        <div className="pick-grid">{examples.map(m=>
+          <ModelCard key={m.brand+m.name} model={m.brand+' '+m.name} examples={m.examples} manufacturer={m.brand} country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]} photo={<GeneratorPhoto model={m}/>}>
+            <GeneratorPhoto model={m} compact/>
             <div className="pick-details">
-              <small>{m.brand} · {manufacturerCountries[m.brand]}</small><h3>{m.name}</h3>
-              <p className="model-spec" data-kw={m.kw}>{installationRange?<><span className="model-rating">{m.kw.toLocaleString('uk-UA')} кВт</span><span className="model-fuel">{m.fuel==='газ'?'Трифазний газовий генератор.':'Трифазний дизельний генератор.'}</span></>:<>Номінальна потужність — {m.kw.toLocaleString('uk-UA')} кВт.<br/>{m.fuel==='газ'?'Трифазний газовий генератор.':'Трифазний дизельний генератор.'}</>}</p>
+              <small>{manufacturerCountries[m.brand]}</small><h3>{m.brand} {m.name}</h3>
+              <p className="model-spec" data-kw={m.kw}><span className="model-rating">{m.kw.toLocaleString('uk-UA')} кВт</span><span className="model-fuel">Трифазний дизельний генератор.</span></p>
               <span className="model-more">Детальніше <span aria-hidden="true">→</span></span>
             </div>
-          </ModelCard>
-        </Fragment>)}</div>
-        {installationRange&&<div className="range-full-offer"><CatalogOffer/></div>}
+          </ModelCard>)}</div>
+        <div className="range-full-offer"><CatalogOffer/></div>
       </section>
-      {installationRange?<div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} compact/></div>:<section className="range-body range-process">
-        <h2>Як проходить підбір генератора</h2>
-        <ol>
-          <li><h3>З’ясовуємо задачі</h3><p>Питаємо, які процеси мають працювати під час відключення та які прилади потрібні для них.</p></li>
-          <li><h3>Рахуємо навантаження</h3><p>Звіряємо споживання, одночасну роботу й пускові струми, щоб не закладати зайві кіловати.</p></li>
-          <li><h3>Пропонуємо комплектацію</h3><p>Підбираємо модель, пояснюємо вартість обладнання й монтажу та погоджуємо, чи потрібен АВР.</p></li>
-        </ol>
-      </section>}
+      <div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} compact/></div>
       {children}
     </>}
   </div></Frame>;

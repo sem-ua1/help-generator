@@ -51,48 +51,50 @@ try{
   assert.equal(links.length,4);
   for(const [index,url] of links.entries()){
    await page.goto(url);
-   const models=page.locator('.pick-model:has(.model-trigger)');
-   assert.equal(await models.count(),5);
-   assert.ok((await models.locator('.pick-details small').allTextContents()).every(value=>/ · (США|Іспанія|Велика Британія)$/.test(value)));
-   assert.equal(await page.locator(index<2?'.pick-grid > :nth-child(4) a':'.range-full-offer a').getAttribute('href'),'#zayavka');
+   const models=page.locator('.pick-grid .pick-model');
+   assert.equal(await models.count(),6);
+   assert.equal(await models.locator('h3').count(),6);
+   assert.ok((await models.locator('.pick-details small').allTextContents()).every(value=>/^(США|Іспанія|Велика Британія)$/.test(value)));
+   assert.equal(await page.locator('.range-full-offer a').getAttribute('href'),'#zayavka');
    assert.equal(await page.locator('footer').getByRole('link',{name:'Підібрати генератор'}).count(),0);
-   const kw=await page.locator('[data-kw]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.kw)));
-   if(index===3){
-    const names=await models.locator('.pick-details h3').allTextContents();
-    assert.equal(names.indexOf('C220 D5e'),2);
-    const otherPower=kw.filter((_,position)=>names[position]!=='C220 D5e');
-    assert.deepEqual(otherPower,[...otherPower].sort((a,b)=>a-b));
-   }else assert.deepEqual(kw,[...kw].sort((a,b)=>a-b));
-   await page.getByRole('heading',{name:'Підберемо обладнання під ваші потреби та прорахуємо монтаж',exact:true}).waitFor();
+   const kw=await models.locator('[data-kw]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.kw)));
+   const bounds=[10,30,50,150,Infinity];
+   assert(kw.every(value=>value>=bounds[index]&&value<bounds[index+1]));
+   if(index===3)assert.equal((await models.locator('h3').allTextContents()).indexOf('Cummins C220 D5e'),2);
+   else assert.deepEqual(kw,[...kw].sort((a,b)=>a-b));
    const photos=await models.locator('.model-trigger img').evaluateAll(nodes=>nodes.map(node=>({
     height:node.getBoundingClientRect().height,
     fit:getComputedStyle(node).objectFit,
    })));
-   assert(photos.every((photo,i)=>photo.fit==='cover'&&(i===4&&index>=2&&width===390||Math.abs(photo.height-photos[0].height)<1)));
-   if(index>=2){
-    const label=index===2?'50–150 кВт':'150+ кВт';
-    await page.getByRole('heading',{name:'Підбір і монтаж дизельних генераторів '+label+' під ключ',exact:true}).waitFor();
-    assert.equal(await page.title(),`Дизельні генератори ${label} для бізнесу — підбір і монтаж | Help Generator`);
-    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),`Підбір і монтаж дизельних генераторів (ДГУ) ${label} під ключ. 2–3 варіанти з цінами за 1 день. 1 рік гарантії та ТО безкоштовно.`);
-    const sections=['.range-intro','.range-selection-scope','.range-installation-scope','.large-range-objects','.pick-grid','.range-full-offer','#zayavka','.ref-extra:has(summary)'];
-    const positions=await Promise.all(sections.map(selector=>page.locator(selector).evaluate(node=>node.getBoundingClientRect().top)));
-    assert(positions.every((top,position)=>position===0||top>positions[position-1]));
-    assert.equal(await page.locator('.range-hero-copy p').count(),2);
-    assert.equal(await page.getByRole('heading',{name:'Що входить у монтаж',exact:true}).count(),1);
-    assert.equal(await page.locator('.ref-bar').count(),0);
-    const photos=page.locator('.large-range-objects figure');
-    assert.equal(await photos.count(),4);
-    const rowHeights=await photos.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
-    assert.equal(new Set(rowHeights).size,width===390?2:1);
-    assert.deepEqual(await photos.locator('figcaption').allTextContents(),['Монтаж для агропідприємства · CAT','Шафа автоматики АВР для цеху','Резерв для торгового об’єкта · Matari т','Монтаж резерву для складу · HIMOINSA']);
-    await photos.getByAltText('Шафа автоматики АВР генератора на виробництві').waitFor();
-    if(width===390){
-     const tiles=await models.evaluateAll(nodes=>nodes.map(node=>({x:node.offsetLeft,y:node.offsetTop,width:node.offsetWidth})));
-     assert.equal(tiles[0].y,tiles[1].y);
-     assert.equal(tiles[2].y,tiles[3].y);
-     assert(tiles[4].y>tiles[3].y&&tiles[4].width>tiles[0].width);
-    }
-   }
+   assert(photos.every(photo=>photo.fit==='cover'&&Math.abs(photo.height-photos[0].height)<1));
+   const label=['10–30 кВт','30–50 кВт','50–150 кВт','150+ кВт'][index];
+   assert.deepEqual(await page.locator('h1').allTextContents(),['Підбір і монтаж дизельних генераторів '+label+' під ключ']);
+   assert.equal(await page.title(),`Дизельні генератори ${label} для бізнесу — підбір і монтаж | Help Generator`);
+   assert.equal(await page.locator('meta[name=description]').getAttribute('content'),`Підбір і монтаж дизельних генераторів (ДГУ) ${label} під ключ. 2–3 варіанти з цінами за 1 день. 1 рік гарантії та ТО безкоштовно.`);
+   const sections=['.range-intro','.range-selection-scope','.range-installation-scope','.installation-locations','.large-range-objects','.range-installation-catalog','.pick-grid','.range-full-offer','#zayavka','.ref-extra:has(summary)'];
+   const positions=await Promise.all(sections.map(selector=>page.locator(selector).evaluate(node=>node.getBoundingClientRect().top)));
+   assert(positions.every((top,position)=>position===0||top>positions[position-1]));
+   await page.getByRole('heading',{name:'Моделі з нашого каталогу',exact:true}).waitFor();
+   assert.equal(await page.getByRole('heading',{name:'Як проходить монтаж',exact:true}).count(),1);
+   assert.equal(await page.locator('.range-installation-scope ol li').count(),3);
+   assert.equal(await page.locator('.range-value,.range-process,.ref-bar').count(),0);
+   const places=page.locator('.installation-locations');
+   if(width===390){
+    assert.equal(await places.locator('details:visible').count(),3);
+    const first=places.locator('details').first();
+    await first.locator('summary').click();
+    assert.equal(await first.evaluate(node=>node.open),true);
+    await first.locator('summary').click();
+   }else assert.equal(await places.locator('article:visible').count(),3);
+   const captions=page.locator('.large-range-objects figcaption');
+   const expectedCaptions=['Резерв для агропідприємства · CAT ~400 кВт','Шафа автоматики АВР для виробництва','Резерв для торгового об’єкта · Matari 30 кВт','Резерв для складу · HIMOINSA 24 кВт'];
+   assert.deepEqual(await captions.allTextContents(),expectedCaptions.slice(0,index===3?2:4));
+   assert(await captions.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight&&node.scrollWidth<=node.clientWidth)));
+   await page.getByAltText('Шафа автоматики АВР генератора на виробництві').waitFor();
+   const tiles=await models.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
+   const columns=width===390?2:3;
+   assert.equal(new Set(tiles).size,6/columns);
+   assert(tiles.every((top,position)=>top===tiles[Math.floor(position/columns)*columns]));
    assert.ok(!(await page.locator('main').innerText()).includes('грн'));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await models.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));
@@ -104,27 +106,21 @@ try{
    assert.ok((await dialog.locator('.model-description p').first().textContent()).includes('кВт.'));
    await dialog.getByText(/Приклади об’єктів/).waitFor();
    await dialog.getByRole('link',{name:'Дізнатися, чи підійде ця модель'}).waitFor();
-   if(index===0){
-    await dialog.screenshot({path:'.compare/model-dialog-'+width+'.png'});
-    await dialog.getByRole('link',{name:'Дізнатися, чи підійде ця модель'}).click();
-    await dialog.waitFor({state:'hidden'});
-    await page.locator('#zayavka[open] form').waitFor();
-    await page.goto(url);
-    await page.screenshot({path:'.compare/range-updated-'+width+'.png',fullPage:true});
-    await page.locator('.catalog-offer').screenshot({path:'.compare/catalog-offer-'+width+'.png',style:'.ref-head,.ref-bar{visibility:hidden}'});
-   }else{
-    await page.keyboard.press('Escape');
-    await dialog.waitFor({state:'hidden'});
-   }
+   await dialog.getByRole('link',{name:'Дізнатися, чи підійде ця модель'}).click();
+   await dialog.waitFor({state:'hidden'});
+   await page.waitForURL('**#zayavka');
+   await page.locator('#zayavka form').waitFor();
+   await page.goto(url);
    await page.locator('.catalog-offer [href="#zayavka"]').click();
-   if(index>=2){
-    await page.waitForURL('**#zayavka');
-    await page.locator('#zayavka form').waitFor();
-   }else await page.locator('#zayavka[open] form').waitFor();
+   await page.waitForURL('**#zayavka');
   }
   for(const path of ['montazh','servis','obiekty','kontakty']){
    await page.goto(base+'/'+path);
    await page.getByRole('heading',{level:1}).waitFor();
+   if(path==='montazh'){
+    assert.equal(await page.locator('h2').filter({hasText:/^Що входить у монтаж$/}).count(),1);
+    await page.getByRole('heading',{name:'Проводимо монтаж',exact:true}).waitFor();
+   }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.screenshot({path:'.compare/'+path+'-'+width+'.png',fullPage:true});
   }

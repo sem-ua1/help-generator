@@ -11,10 +11,9 @@ const modelPaths=[12,16,22,33,44,60,80,100,150,200,300,400].map(kw=>'/generatory
 const paths=['/','/generatory','/generatory/10-30-kvt','/generatory/30-50-kvt','/generatory/50-150-kvt','/generatory/150-plus-kvt','/montazh','/servis',...modelPaths];
 const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'];
 const ranges=paths.slice(2,6);
-const installRanges=ranges.slice(-2);
 const project=['name','phone','object','need_selection','page','website'];
 const service=['name','phone','comment','page','website'];
-const expectedFields=path=>path==='/servis'?service:installRanges.includes(path)?['name','phone','page','website']:project;
+const expectedFields=path=>path==='/servis'?service:ranges.includes(path)?['name','phone','page','website']:project;
 const popupTrigger=path=>path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
   '.range-intro [href="#zayavka"]';
@@ -68,7 +67,7 @@ try{
       }
 
       const slug=path.slice(1).replaceAll('/','-')||'home';
-      const inlineRange=installRanges.includes(path);
+      const inlineRange=ranges.includes(path);
       const hasSticky=path!=='/servis'&&!inlineRange;
       const form=page.locator('#zayavka form');
       const dialogId=path==='/'?'zayavka-existing':'zayavka';
@@ -112,6 +111,12 @@ try{
         for(const link of await links.all())await link.click();
         const names=await page.evaluate(from=>window.dataLayer.slice(from).map(event=>event.event).filter(name=>name.startsWith('click_')),initial);
         assert.deepEqual(names,['click_phone','click_viber','click_telegram'],path);
+        if(inlineRange||path==='/montazh'){
+          const whatsapp=page.locator('footer a[href^="https://wa.me/"]');
+          await whatsapp.evaluate(node=>node.addEventListener('click',event=>event.preventDefault(),{once:true}));
+          await whatsapp.click();
+          assert.equal(await page.evaluate(()=>window.dataLayer.at(-1).event),'click_whatsapp',path);
+        }
       };
       if(path==='/'||path==='/montazh'||inlineRange||!paths.includes(path)){
         await assertForm(form);
@@ -179,7 +184,7 @@ try{
         if(path==='/montazh'){
           assert.equal(await page.locator('.installation-hero h1').innerText(),'Монтаж генераторів\nдля бізнесу\nпід ключ');
           await page.getByText('1 рік гарантії та ТО безкоштовно',{exact:false}).first().waitFor();
-          const order=await page.locator('.work-page > :is(.work-hero,.installation-mobile-scope,.installation-desktop-scope,.installation-locations,.service-choice,.work-steps,.company-why,.installation-lead,.company-about,.ref-extra):visible').evaluateAll(nodes=>nodes.map(node=>[...node.querySelectorAll('h1,h2')].find(heading=>heading.getClientRects().length)?.innerText.replace(/\s+/g,' ')));
+          const order=await page.locator('.work-page > :is(.work-hero,.installation-desktop-scope,.installation-locations,.service-choice,.work-steps,.company-why,.installation-lead,.company-about,.ref-extra):visible').evaluateAll(nodes=>nodes.map(node=>[...node.querySelectorAll('h1,h2')].find(heading=>heading.getClientRects().length)?.innerText.replace(/\s+/g,' ')));
           assert.deepEqual(order,width===390?[
             'Монтаж генераторів для бізнесу під ключ','Що входить у монтаж','Вже є генератор?','Де ставимо','Потрібен генератор?','Як ми працюємо',
             'Чому Help Generator','Залиште заявку','Про нас','Поширені запитання',
@@ -200,21 +205,6 @@ try{
           await form.waitFor();
           await dialog.getByRole('button',{name:'Закрити форму'}).click();
           await dialog.waitFor({state:'hidden'});
-          if(ranges.includes(path)){
-            const count=page.locator('.catalog-offer .offer-count-line');
-            await count.getByText('110+',{exact:true}).waitFor();
-            assert.equal(await count.evaluate(node=>node.scrollWidth<=node.clientWidth),true,path);
-            if(width===1440){
-              const card=await page.locator('.catalog-offer').boundingBox();
-              const neighbour=await page.locator('.catalog-offer + .pick-model').boundingBox();
-              assert(Math.abs(card.height-neighbour.height)<1,path);
-            }
-            await page.locator('.catalog-offer a').click();
-            await form.waitFor();
-            if(formScreens&&path===ranges[0])await dialog.screenshot({path:formScreens+'/catalog-cta-popup-'+width+'.png',animations:'disabled',scale:'css'});
-            await page.keyboard.press('Escape');
-            await dialog.waitFor({state:'hidden'});
-          }
           if(path==='/servis'){
             await page.locator('.service-diagnosis a').click();
             await form.waitFor();
@@ -285,7 +275,7 @@ try{
         const externalPage=await context.request.post(base+'/api/lead',{data:{...payload,page:'https://example.com/'}});
         assert.equal(externalPage.status(),422);
 
-        await page.goto(base);
+        await page.goto(base,{waitUntil:'networkidle'});
         const clickEvents=await page.evaluate(()=>{
           for(const url of ['tel:+380950218607','viber://chat?number=380950218607','https://t.me/Vitala8620','https://wa.me/380950218607']){
             const link=document.querySelector('footer a[href="'+url+'"]')||document.createElement('a');
