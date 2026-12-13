@@ -170,7 +170,10 @@ try{
         }));
         await page.waitForFunction(()=>Math.abs(document.querySelector('.home-root header').getBoundingClientRect().top)<2);
         await page.evaluate(()=>scrollTo(0,600));
-        await page.waitForFunction(()=>document.querySelector('.home-root header').getBoundingClientRect().bottom<=0);
+        await page.waitForFunction(mobile=>{
+          const header=document.querySelector('.home-root header').getBoundingClientRect();
+          return scrollY>=590&&(mobile?header.bottom<=0:Math.abs(header.top)<2);
+        },width===390);
         await page.evaluate(()=>scrollBy(0,-150));
         await page.waitForFunction(()=>Math.abs(document.querySelector('.home-root header').getBoundingClientRect().top)<2);
       }else{
