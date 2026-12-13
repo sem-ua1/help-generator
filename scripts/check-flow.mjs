@@ -271,7 +271,8 @@ try{
       if(inlineRange){
         const card=page.locator('.pick-grid .pick-model').first();
         model=await card.locator('h3').innerText();
-        await card.locator('.model-calculation').click();
+        await card.locator('.model-title-trigger').click();
+        await card.locator('dialog[open] .model-calculation').click();
         activeForm=page.locator('#catalog-calculation[open] form');
       }
       const payload=await submit(false,activeForm,false,model);

@@ -11,33 +11,45 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,detailPhoto
  const dialog=useRef<HTMLDialogElement>(null);
  const titleId=useId();
  const model=manufacturer+' '+code;
+ const power=kw.toLocaleString('uk-UA')+' кВт';
  const openDetails=()=>dialog.current?.showModal();
- return <article className="pick-model">
-  <button type="button" className="model-trigger" aria-haspopup="dialog" aria-label={'Детальніше про '+model} onClick={openDetails}>{photo}</button>
+ return <article className="pick-model model-card">
+  <div className="model-preview-photo">{photo}</div>
   <div className="pick-details">
    <small>{manufacturer} · {country}</small>
    <h3><button type="button" className="model-title-trigger" aria-haspopup="dialog" onClick={openDetails}>{model}</button></h3>
-   <span className="model-code">{code}</span>
-   <p className="model-spec" data-kw={kw}>{kw.toLocaleString('uk-UA')} кВт</p>
-   <p className="model-features">Трифазний · Дизельний</p>
+   <p className="model-spec" data-kw={kw}>{power}</p>
+   <ul className="model-features" role="list"><li>Дизельний</li><li>Трифазний</li></ul>
    <strong className="model-warranty">+ 1 рік ТО безкоштовно</strong>
+   <span className="model-card-more" aria-hidden="true">Детальніше <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
   </div>
-  <a className="lead-button model-calculation" aria-haspopup="dialog" href={'#'+catalogPopupId} data-model={model}>{calculationLabel}</a>
-  <dialog ref={dialog} className="model-dialog model-details-dialog" aria-labelledby={titleId}>
+  <dialog ref={dialog} className="model-dialog model-details-dialog" aria-labelledby={titleId}
+   onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+   <div className="model-dialog-panel">
    <div className="model-dialog-head">
-    <p id={titleId} className="model-dialog-title">{model}</p>
-    <button type="button" aria-label="Закрити картку" onClick={()=>dialog.current?.close()}>×</button>
+    <div>
+     <p className="model-dialog-brand">{manufacturer} · {country}</p>
+     <p id={titleId} className="model-dialog-title">{model}</p>
+    </div>
+    <button type="button" aria-label="Закрити картку" onClick={()=>dialog.current?.close()}>
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
    </div>
-   <div className="model-dialog-photo">{detailPhoto}</div>
-   <div className="model-description">
-    <dl className="model-origin">
-     <div><dt>Виробник</dt><dd>{manufacturer}</dd></div>
-     <div><dt>Країна бренду</dt><dd>{country}</dd></div>
-    </dl>
-    <p>Трифазний дизельний генератор із номінальною потужністю {kw.toLocaleString('uk-UA')} кВт.</p>
-    {detail&&<p className="model-technical-note">{detail}.</p>}
+   <div className="model-dialog-overview">
+    <div className="model-dialog-photo">{detailPhoto}</div>
+    <div className="model-description">
+     <p className="model-spec-title">Характеристики</p>
+     <ul className="model-spec-list">
+      <li>Номінальна потужність <strong>{power}</strong></li>
+      <li>Дизельний двигун</li>
+      <li>Трифазне підключення</li>
+      {detail&&<li className="model-technical-note">{detail}</li>}
+     </ul>
+     <strong className="model-warranty">+ 1 рік ТО безкоштовно</strong>
+    </div>
    </div>
-   <div className="model-lead-link"><a className="lead-button" aria-haspopup="dialog" href={'#'+catalogPopupId} data-model={model} onClick={()=>dialog.current?.close()}>{calculationLabel}</a></div>
+   <div className="model-lead-link"><a className="lead-button model-calculation" aria-haspopup="dialog" href={'#'+catalogPopupId} data-model={model} onClick={()=>dialog.current?.close()}>{calculationLabel}</a></div>
+   </div>
   </dialog>
  </article>;
 }

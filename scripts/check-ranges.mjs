@@ -62,7 +62,7 @@ try{
    assert(kw.every(value=>value>=bounds[index]&&value<bounds[index+1]));
    if(index===3)assert.equal((await models.locator('h3').allTextContents()).indexOf('Cummins C220 D5e'),2);
    else assert.deepEqual(kw,[...kw].sort((a,b)=>a-b));
-   const photos=await models.locator('.model-trigger img').evaluateAll(nodes=>nodes.map(node=>({
+   const photos=await models.locator('.model-preview-photo img').evaluateAll(nodes=>nodes.map(node=>({
     height:node.getBoundingClientRect().height,
     fit:getComputedStyle(node).objectFit,
    })));
@@ -78,7 +78,7 @@ try{
    assert.equal(await page.locator('.range-selection-scope,.range-installation-scope,.installation-locations,.range-value,.range-process,.ref-bar').count(),0);
    const timeline=page.locator('.range-timeline');
    assert.equal(await timeline.locator('details,p,button').count(),0);
-   assert.deepEqual(await timeline.locator('.timeline-label').allTextContents(),['Відправляєте заявку','Прораховуємо навантаження','Надаємо 2–3 варіанти з цінами','Проводимо підключення','Проводимо тести під навантаженням','Безкоштовний сервіс та ТО']);
+   assert.deepEqual(await timeline.locator('.timeline-label').allTextContents(),['Відправляєте заявку','Прораховуємо навантаження','Надаємо 2–3 варіанти з цінами','Монтуємо','Проводимо тести під навантаженням','Безкоштовний сервіс та ТО']);
    const positionsOfNodes=await timeline.locator('.timeline-node').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect()));
    assert(positionsOfNodes.every(node=>width===390?node.left===positionsOfNodes[0].left:node.top===positionsOfNodes[0].top));
    const captions=page.locator('.large-range-objects figcaption');
@@ -90,12 +90,9 @@ try{
    const columns=width===390?2:3;
    assert.equal(new Set(tiles).size,6/columns);
    assert(tiles.every((top,position)=>top===tiles[Math.floor(position/columns)*columns]));
-   const buttons=models.locator('.model-calculation');
-   const dimensions=await buttons.evaluateAll(nodes=>nodes.map(node=>({
-    height:node.getBoundingClientRect().height,
-    fits:node.scrollWidth<=node.clientWidth&&node.scrollHeight<=node.clientHeight,
-   })));
-   assert(dimensions.every((size,position)=>size.fits&&size.height===dimensions[Math.floor(position/columns)*columns].height));
+   assert.equal(await models.locator('.model-calculation:visible').count(),0);
+   const detailRows=await models.locator('.model-card-more').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().bottom));
+   assert(detailRows.every((bottom,position)=>bottom===detailRows[Math.floor(position/columns)*columns]));
    assert(await page.locator('.range-catalog-intro').evaluate((node,maxLines)=>
     node.getBoundingClientRect().height<=parseFloat(getComputedStyle(node).lineHeight)*maxLines+.1,width===390?3:1));
    assert.ok(!(await page.locator('main').innerText()).includes('грн'));
@@ -104,16 +101,14 @@ try{
    const popup=page.locator('#catalog-calculation');
    for(const card of await models.all()){
     const model=await card.locator('h3').innerText();
-    await card.locator('.model-trigger').click();
+    await card.locator('.model-title-trigger').click();
     const dialog=page.getByRole('dialog',{name:model});
+    assert.equal(await dialog.locator('.model-spec-list li').count(),4);
     assert.ok((await dialog.locator('.model-technical-note').innerText()).length>12);
-    await dialog.getByRole('link',{name:/Провести персоналізований підбір/}).click();
+    const calculation=dialog.getByRole('link',{name:/Провести персоналізований підбір/});
+    assert(await calculation.evaluate(node=>node.scrollWidth<=node.clientWidth&&node.scrollHeight<=node.clientHeight&&node.offsetWidth===node.parentElement.clientWidth));
+    await calculation.click();
     await dialog.waitFor({state:'hidden'});
-    await popup.waitFor();
-    assert.equal(await popup.locator('input[name=model]').inputValue(),model);
-    await page.keyboard.press('Escape');
-    await popup.waitFor({state:'hidden'});
-    await card.locator('.model-calculation').click();
     await popup.waitFor();
     assert.equal(await popup.locator('input[name=model]').inputValue(),model);
     assert(await popup.locator('input[name=name]').evaluate(node=>node===document.activeElement));
@@ -132,7 +127,7 @@ try{
    await page.getByRole('heading',{level:1}).waitFor();
    if(path==='montazh'){
     assert.equal(await page.locator('h2').filter({hasText:/^Що входить у монтаж$/}).count(),1);
-    await page.getByRole('heading',{name:'Проводимо підключення',exact:true}).waitFor();
+    await page.getByRole('heading',{name:'Монтуємо',exact:true}).waitFor();
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.screenshot({path:'.compare/'+path+'-'+width+'.png',fullPage:true});
