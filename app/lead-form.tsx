@@ -2,7 +2,7 @@
 
 import {useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
-import {leadFieldSets,leadFormTitle,leadObjects,type LeadFieldSet,type LeadPower} from '../content/lead-form';
+import {leadFieldSets,leadFormTitle,leadObjects,type CatalogLead,type LeadFieldSet,type LeadPower} from '../content/lead-form';
 import {phone as engineerPhone,phoneLabel,telegramUrl,validPhone} from '../content/site';
 import {PhoneField} from './generatory/phone-field';
 import {PrivacyNotice} from './generatory/privacy-notice';
@@ -19,11 +19,13 @@ function trackThenGo(event:string, fields:Record<string,unknown>, url:string) {
   setTimeout(go,1600);
 }
 
-export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,submitLabel='Запросити розрахунок'}:{
+export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,withComment=true,catalogLead,submitLabel='Запросити розрахунок'}:{
   id?:string;
   defaultPower?:LeadPower;
   fields?:LeadFieldSet;
   compact?:boolean;
+  withComment?:boolean;
+  catalogLead?:CatalogLead;
   submitLabel?:string;
 }){
   const titleId=useId();
@@ -70,12 +72,13 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         body:JSON.stringify({...values,flow:'lead-form',attribution}),
       });
       if(!response.ok||!(await response.json()).ok) throw Error();
-      const source=location.pathname==='/servis'?'service':location.pathname==='/montazh'?'mounting':
-        /^\/generatory\/(?:10-30|30-50|50-150|150-plus)-kvt$/.test(location.pathname)?'power-page':undefined;
+      const source=values.source||(location.pathname==='/servis'?'service':location.pathname==='/montazh'?'mounting':
+        /^\/generatory\/(?:10-30|30-50|50-150|150-plus)-kvt$/.test(location.pathname)?'power-page':undefined);
       trackThenGo('generate_lead',{
         power:defaultPower??'Не знаю',
         ...(asksForSelection&&{need_selection:values.need_selection}),
         ...(source&&{source}),
+        ...(values.model&&{model:values.model}),
       },'/dyakuyemo');
     }catch{
       locked.current=false;
@@ -99,7 +102,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         </a>
       </div>
     </div>
-    <form className={'lead-form'+(asksForSelection?' lead-form-project':'')} onSubmit={submit} aria-busy={pending}>
+    <form className={'lead-form'+(fields==='project'?' lead-form-project':'')} onSubmit={submit} aria-busy={pending}>
         <label className="lead-name">Ім’я<input name="name" type="text" autoComplete="given-name" maxLength={100} required/></label>
         <PhoneField value={phone} onChange={setPhone}/>
         {visibleFields.includes('object')&&<>
@@ -110,8 +113,10 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
           </label>
           <label className="lead-selection"><input name="need_selection" type="checkbox" value="yes"/>Потрібен підбір генератора</label>
         </>}
-      {visibleFields.includes('comment')&&<label className="lead-comment">Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
+      {withComment&&<label className="lead-comment">Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
       <input type="hidden" name="page" ref={pageInput} />
+      {catalogLead?.model&&<input type="hidden" name="model" value={catalogLead.model}/>}
+      {catalogLead?.source&&<input type="hidden" name="source" value={catalogLead.source}/>}
       <input className="trap" name="website" type="text" autoComplete="off" aria-hidden="true" tabIndex={-1}/>
       {error&&<p role="alert">{error}</p>}
       <button type="submit" className="lead-button" disabled={pending}>{pending?'Надсилаємо…':submitLabel}</button>

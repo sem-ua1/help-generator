@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
+  images: {qualities:[75,92]},
   env: {
     LEAD_DEPLOY_CONTEXT: process.env.CONTEXT ?? '',
   },
