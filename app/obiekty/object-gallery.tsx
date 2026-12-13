@@ -8,7 +8,7 @@ const objects=[
 ];
 
 const installationObjects=[
- {...objects[0],title:'Резерв для агропідприємства · CAT ~400 кВт'},
+ {...objects[0],title:'Резерв для агропідприємства · CAT'},
  {image:'/images/objects/automation-cabinet.webp',title:'Шафа автоматики АВР для виробництва',alt:'Шафа автоматики АВР генератора на виробництві',generator:false},
  {...objects[2],title:'Резерв для торгового об’єкта · Matari 30 кВт'},
  {...objects[1],title:'Резерв для складу · HIMOINSA 24 кВт'},

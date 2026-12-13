@@ -70,7 +70,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     </section>:<>
       <section className="range-body range-installation-catalog">
         <h2>Моделі з нашого каталогу</h2>
-        <p className="range-catalog-intro">Продемонстровано лише декілька популярних моделей з нашого каталогу. У підборі — <strong>{catalogModelCount} моделей</strong> провідних брендів.</p>
+        <p className="range-catalog-intro">Продемонстровано лише декілька популярних моделей. У підборі — <strong>{catalogModelCount} моделей</strong> провідних брендів.</p>
         <div className="pick-grid">{examples.map((m,position)=><Fragment key={m.brand+m.name}>
           <ModelCard code={m.name} manufacturer={m.brand}
             country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]}
