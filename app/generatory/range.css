@@ -259,8 +259,6 @@ html:has(.catalog-lead-popup[open],.model-details-dialog[open]){overflow:hidden}
 
 @media(min-width:769px){
  .range-installation-catalog .pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .range-page .range-photo-intro .range-hero-image{width:min(70%,1050px)!important;left:auto!important;object-position:center}
- .range-photo-intro::before{background:linear-gradient(90deg,var(--sem-navy) 23%,color-mix(in srgb,var(--sem-navy) 96%,transparent) 32%,color-mix(in srgb,var(--sem-navy) 75%,transparent) 48%,transparent 86%)}
 }
 @media(min-width:1100px){
  .range-installation-catalog > .range-catalog-intro{white-space:nowrap}

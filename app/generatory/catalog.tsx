@@ -36,7 +36,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
   const examples=rangeCatalogModels(index);
   return <Frame hideFooterCta hideSticky={installationRange} showCta={false} popup={installationRange?undefined:{fields:'project',defaultPower}}><div className="range-page">
     <section className={'range-intro range-photo-intro'+(installationRange?' range-installation-hero':'')}>
-      <Image className="range-hero-image" src={large?largeRangeCover:(covers[index]||covers[1]).image} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1500px) 70vw, 1050px" quality={92} preload/>
+      <Image className="range-hero-image" src={large?largeRangeCover:(covers[index]||covers[1]).image} alt="" fill sizes="(min-width: 1800px) 1800px, 100vw" quality={92} preload/>
       <div className="range-hero-copy">
         <nav aria-label="Хлібні крихти"><a href="/">Головна</a> / <a href="/generatory">Генератори</a>{band&&' / '+bandLabels[index]}</nav>
         <h1>{installationRange?'Підбір і монтаж дизельних генераторів '+bandLabels[index]+' під ключ':title}</h1>

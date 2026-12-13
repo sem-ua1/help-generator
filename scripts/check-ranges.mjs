@@ -70,6 +70,11 @@ try{
    assert(photos.every(photo=>photo.fit==='cover'&&Math.abs(photo.height-photos[0].height)<1));
    const label=['10–30 кВт','30–50 кВт','50–150 кВт','150+ кВт'][index];
    assert.deepEqual(await page.locator('h1').allTextContents(),['Підбір і монтаж дизельних генераторів '+label+' під ключ']);
+   assert(await page.locator('.range-hero-image').evaluate(image=>{
+    const photo=image.getBoundingClientRect();
+    const hero=image.closest('section').getBoundingClientRect();
+    return Math.abs(photo.left-hero.left)<1&&Math.abs(photo.right-hero.right)<1&&getComputedStyle(image).objectFit==='cover';
+   }));
    assert.equal(await page.title(),`Дизельні генератори ${label} для бізнесу — підбір і монтаж | Help Generator`);
    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),`Підбір і монтаж дизельних генераторів (ДГУ) ${label} під ключ. 2–3 варіанти з цінами за 1 день. 1 рік гарантії та ТО безкоштовно.`);
    const sections=['.range-intro','.range-timeline','.range-installation-catalog','.pick-grid','#zayavka','.large-range-objects','.ref-extra:has(summary)'];
