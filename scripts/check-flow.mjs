@@ -280,7 +280,7 @@ try{
         const invalid=await context.request.post(base+'/api/lead',{data:{...payload,model:'Unknown model'}});
         assert.equal(invalid.status(),422);
         await page.goto(base+path);
-        await page.locator('.catalog-offer a').click();
+        await page.locator('.catalog-offer:visible a').click();
         await submit(false,page.locator('#catalog-calculation[open] form'),false,undefined,'banner');
       }
       if(path==='/'){

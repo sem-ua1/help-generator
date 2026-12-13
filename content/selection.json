@@ -62,7 +62,7 @@
     "name": "C17 D5",
     "kw": 12,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c17-d5-0b4678",
-    "image": "/images/ranges/C17-D5-scene.webp",
+    "image": "/images/ranges/C17-D5-scene-large.webp",
     "use": "Резерв для невеликого офісу: мережа, робочі місця та світло. Електроопалення рахуємо окремо.",
     "photoSource": "https://images.finncdn.no/dynamic/1280w/2019/7/vertical-5/18/6/109/672/366_314714962.jpg",
     "examples": "офісна зона, пункт видачі або невелика майстерня"
@@ -340,7 +340,8 @@
     "name": "HSY-50 T5",
     "kw": 33,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_50_t5_46_kva_ec1z5/",
-    "image": "/images/ranges/HIMOINSA-33.webp",
+    "image": "/images/ranges/HIMOINSA-33-large.webp",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/df5272a1-65d0-11ed-877c-6805ca015069_20261106190054.jpg",
     "use": ""
   },
   {
@@ -422,7 +423,8 @@
     "name": "HFW-310 T5",
     "kw": 241,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_310_t5_264_241_kvt_4jxhf/",
-    "image": "/images/ranges/HFW-310-T5.webp",
+    "image": "/images/ranges/HFW-310-T5-large.webp",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/80fdfee8-5875-11ef-8793-6805ca015069_20260311163343.jpg",
     "use": ""
   },
   {

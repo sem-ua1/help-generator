@@ -384,7 +384,8 @@ body:has(.lead-popup[open]){overflow:hidden}
   height:89px!important;
   transition:transform .22s ease;
  }
- .hg-scroll-down .home-root [data-section=hero] header:not(:has(:focus-visible)){transform:translateY(-105%)}
+ .reference .ref-head{position:sticky;top:0;z-index:11}
+ .lead-form-section{scroll-margin-top:100px}
  :is(.home-root [data-section=cta],.installation-lead) .lead-form-compact{background:white}
  .home-root [data-section=benefits] .promise:nth-child(even){
   display:grid;
@@ -402,6 +403,7 @@ body:has(.lead-popup[open]){overflow:hidden}
 @media(min-width:769px) and (max-width:1100px){
  .home-root [data-section=hero]{padding-top:112px}
  .home-root [data-section=hero] header{height:112px!important}
+ .home-root .lead-form-section{scroll-margin-top:124px}
 }
 @media(max-width:768px){
  .lead-popup .lead-form-section{padding:18px}

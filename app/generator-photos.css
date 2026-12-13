@@ -18,6 +18,11 @@ img[src*="cat-150-plus-original"] {
   object-view-box: inset(12.5% 0);
 }
 
+.range-page .range-photo-intro .range-hero-image,
+.range-page .generator-photo .catalog-enhanced-photo {
+  filter: brightness(1.05) contrast(1.12) saturate(1.08);
+}
+
 .home-root .generator-machine {
   filter: var(--generator-photo-tone);
 }
