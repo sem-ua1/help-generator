@@ -1,0 +1,40 @@
+:root {
+  --generator-photo-tone: brightness(1.02) contrast(1.07) saturate(1.06);
+}
+
+:is(
+  .home-root .hero-scene,
+  .home-root .power-card .power-photo,
+  .range-page .range-hero-image,
+  .range-page .generator-photo img,
+  .company-photo,
+  .objects-grid .generator-object-photo,
+  .service-page .maintenance-section > img
+):not([src*="cat-150-plus"]) {
+  filter: var(--generator-photo-tone);
+}
+
+.home-root .generator-machine {
+  filter: var(--generator-photo-tone);
+}
+
+.home-root .generator-finish img {
+  filter: hue-rotate(175deg) saturate(.62) var(--generator-photo-tone) drop-shadow(0 7px 12px #0005);
+}
+
+.work-page :is(.installation-hero, .inspection-hero),
+.work-steps section {
+  position: relative;
+  isolation: isolate;
+}
+
+.work-page :is(.installation-hero, .inspection-hero)::before,
+.work-steps section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: inherit;
+  filter: var(--generator-photo-tone);
+}

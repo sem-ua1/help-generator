@@ -274,7 +274,8 @@
     "name": "G275QS",
     "kw": 200,
     "source": "https://vinur.com.ua/ua/products/diesel-generators/g275qs",
-    "image": "/images/ranges/G275QS.webp",
+    "image": "/images/ranges/JCB-G275QS-product.webp",
+    "photoSource": "https://jcbgenerators.com.ua/image/catalog/products/124/dizel-generator-jcb-g275qs_1.jpg",
     "use": "Для елеватора: визначена група норій, транспортерів і вентиляторів з узгодженою черговістю запуску.",
     "studioPhoto": true,
     "examples": "елеватор, логістичний центр або виробництво з групою електродвигунів"
@@ -295,7 +296,8 @@
     "name": "ML22-FA3",
     "kw": 16,
     "source": "https://vinur.com.ua/ua/products/diesel-generators/ml22-fa3",
-    "image": "/images/ranges/ML22-FA3.webp",
+    "image": "/images/ranges/Malcomson-ML22-FA3-product.webp",
+    "photoSource": "https://vinur.com.ua/image/catalog/product/2900/ml22-fa3-jpg-1.jpg",
     "use": "Для аптеки: холодильники для препаратів, каса, зв’язок і робоче освітлення.",
     "studioPhoto": true,
     "examples": "аптека з холодильним обладнанням, невеликий цех або офіс із серверною"
@@ -370,7 +372,8 @@
     "name": "HSF-110 T5",
     "kw": 80,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsf_110_t5_107_97_kvt_gamqc/",
-    "image": "/images/ranges/HIMOINSA-80.webp",
+    "image": "/images/ranges/HSF-110-T5-yard.webp",
+    "photoSource": "https://img.linemedia.com/img/s/industrial-equipment-diesel-generator-Himoinsa-HSF-110-T5---1784038127396759335_big--26071417084736564200.jpg",
     "use": "Для пекарні: тістоміси, вентиляція, холодильні камери та вибрані печі після перевірки їхньої сумарної потужності.",
     "examples": "пекарня, ресторан із холодильною зоною або невеликий виробничий цех"
   },
