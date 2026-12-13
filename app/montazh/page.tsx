@@ -16,7 +16,7 @@ export default function Installation(){
  return <Frame mounting showCta={false}><div className="work-page">
  <section className="work-hero installation-hero"><div>
   <h1>Монтаж генераторів<br/>для бізнесу<br/>під ключ</h1>
-  <p className="installation-hero-promise">Допомагаємо з підбором<br/>1 рік гарантії та ТО безкоштовно</p>
+  <p className="installation-hero-promise">Допомагаємо з підбором<br/><strong>1 рік гарантії та ТО безкоштовно</strong></p>
   <div className="work-actions"><a className="lead-button" href="#zayavka">Замовити монтаж</a><a className="lead-button work-action-secondary" href="#zayavka">Підібрати генератор</a></div>
  </div></section>
  <InstallationScope/>

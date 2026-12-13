@@ -10,8 +10,12 @@
   .company-photo,
   .objects-grid .generator-object-photo,
   .service-page .maintenance-section > img
-):not([src*="cat-150-plus"]) {
+) {
   filter: var(--generator-photo-tone);
+}
+
+img[src*="cat-150-plus-original"] {
+  object-view-box: inset(12.5% 0);
 }
 
 .home-root .generator-machine {
