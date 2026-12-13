@@ -212,24 +212,38 @@
 
 .range-installation-hero .range-hero-copy{max-width:760px}
 .range-installation-hero .installation-hero-estimate{margin:6px 0 0;color:white}
-.range-selection-scope,.range-installation-scope{padding-block:clamp(22px,3vw,42px)}
-.range-selection-scope{background:white}
-.range-selection-scope > p{margin:0 0 12px}
-.range-selection-scope ul,.range-installation-scope ol{list-style:none;padding:0;margin:0}
-.range-selection-scope ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-.range-selection-scope li{border-inline-start:3px solid var(--sem-green);padding:7px 12px}
-.range-installation-scope ol{counter-reset:installation;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.range-installation-scope li{counter-increment:installation;display:flex;align-items:start;gap:12px;padding:12px 0;border-top:1px solid var(--sem-border)}
-.range-installation-scope li::before{content:counter(installation);color:var(--sem-green);font-weight:800}
-.range-installation-scope li :is(h3,p){margin:0}
-.range-installation-scope li p{margin-top:5px;color:var(--sem-muted);line-height:1.5}
+.range-timeline ol{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;gap:16px;list-style:none}
+.range-timeline ol::before{content:"";position:absolute;inset:23px 10% auto;height:2px;background:var(--sem-border);pointer-events:none}
+.range-timeline summary{display:grid;justify-items:center;gap:8px;list-style:none;cursor:pointer;text-align:center;font-weight:800}
+.range-timeline summary::-webkit-details-marker{display:none}
+.timeline-node{position:relative;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--sem-green);border-radius:50%;background:white;color:var(--sem-green)}
+.timeline-node > span{position:absolute;top:-3px;left:-4px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--sem-green);color:white;font-size:11px}
+.timeline-node svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.timeline-label::after{content:"+";display:inline-block;margin-inline-start:6px;color:var(--sem-green)}
+.range-timeline details[open] .timeline-label::after{content:"−"}
+.range-timeline details[open] .timeline-node{background:var(--sem-green);color:white}
+.range-timeline details p{margin:8px 0 0;color:var(--sem-muted);line-height:1.5;font-size:14px;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ html:has(.range-timeline){scroll-behavior:smooth}
+ @supports(animation-timeline:view()){
+  .range-timeline ol{animation:timeline-enter linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+ }
+}
+@keyframes timeline-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .large-range-objects .objects-proof{margin:0 0 12px;color:var(--sem-green);font-weight:800}
 .range-installation-catalog{background:white}
-.range-catalog-intro{margin:0 0 18px;color:var(--sem-muted)}
-.range-installation-catalog .model-fuel{display:block}
+.range-installation-catalog > .range-catalog-intro{max-width:none;font-size:13px;margin:0 0 18px;color:var(--sem-muted)}
+.range-installation-catalog .pick-grid .pick-model{display:flex;align-items:stretch}
+.range-installation-catalog .model-trigger{display:block;height:auto;flex:none}
+.model-title-trigger{border:0;background:none;color:inherit;padding:0;text-align:left;font:inherit;cursor:pointer}
+.model-title-trigger:hover{text-decoration:underline}
+.pick-details .model-code{font-size:12px;color:var(--sem-muted)}
+.pick-details .model-spec{font-size:clamp(22px,3vw,34px);line-height:1.12;font-weight:800;color:var(--sem-navy)}
+.pick-details .model-features{margin:6px 0;font-size:13px}
+.model-warranty{display:inline-block;color:var(--sem-green);background:var(--sem-green-surface);border-radius:6px;padding:4px 7px;font-size:12px}
+.reference .range-installation-catalog .model-calculation{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;margin-top:auto;border-radius:0;padding:13px 10px;line-height:1.3}
 .range-full-offer{margin-top:16px}
 .range-page .range-full-offer .catalog-offer{gap:9px}
-.range-full-offer .lead-button{max-width:360px}
 .range-page .installation-lead{padding-bottom:0}
 .range-page .installation-lead .lead-form-compact{background:white}
 .range-page .installation-lead .lead-button{width:min(100%,360px);justify-self:center}
@@ -239,27 +253,19 @@
  .range-installation-catalog .pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-@media(min-width:1001px){
- .reference .range-page .range-full-offer .catalog-offer{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;
-  column-gap:24px;
- }
- .range-full-offer .catalog-offer > :not(.lead-button){grid-column:1}
- .range-full-offer .lead-button{grid-column:2;grid-row:1 / 5;width:auto}
- .range-full-offer .offer-bonus{justify-self:start}
-}
-
 @media(max-width:768px){
  .range-installation-hero .range-hero-copy h1{font-size:clamp(28px,8.5vw,36px)!important}
- .range-selection-scope ul,.range-installation-scope ol{grid-template-columns:minmax(0,1fr);gap:8px}
- .range-installation-scope li{padding-block:8px}
+ .range-timeline ol{grid-template-columns:minmax(0,1fr);gap:12px}
+ .range-timeline ol::before{inset:20px auto 20px 19px;width:2px;height:auto}
+ .range-timeline summary{grid-template-columns:40px 1fr;align-items:center;justify-items:start;text-align:start;gap:13px}
+ .timeline-node{width:40px;height:40px}
+ .timeline-node svg{width:20px;height:20px}
+ .range-timeline details p{margin-inline-start:53px;text-align:start}
  .range-installation-catalog .pick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .range-installation-catalog .model-trigger .pick-details{padding:9px;min-width:0}
- .range-installation-catalog .model-trigger .pick-details :is(h3,p){margin:3px 0;line-height:1.24}
- .range-installation-catalog .model-trigger .pick-details h3{font-size:16px;overflow-wrap:anywhere}
- .range-installation-catalog .model-trigger .model-more{margin-top:5px;padding-top:5px;font-size:12px}
- .range-installation-catalog .model-fuel{display:none}
- .range-full-offer .lead-button{max-width:none}
+ .range-installation-catalog .pick-details{padding:9px;min-width:0}
+ .range-installation-catalog .pick-details h3{font-size:16px;line-height:1.24;overflow-wrap:anywhere}
+ .range-installation-catalog > .range-catalog-intro{line-height:1.4;margin-bottom:12px}
+ .reference .range-installation-catalog .model-calculation{font-size:12px;padding:9px 7px}
+ .reference .range-page .range-full-offer .catalog-offer{padding:13px;gap:6px}
+ .range-full-offer .offer-summary{font-size:13px}
 }

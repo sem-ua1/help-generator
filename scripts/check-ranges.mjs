@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 const browser=await chromium.launch({channel:'msedge'});
 const base=process.argv[2];
-const page=await browser.newPage();
+const page=await browser.newPage({hasTouch:true});
 try{
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:width===390?844:900});
@@ -54,8 +54,8 @@ try{
    const models=page.locator('.pick-grid .pick-model');
    assert.equal(await models.count(),6);
    assert.equal(await models.locator('h3').count(),6);
-   assert.ok((await models.locator('.pick-details small').allTextContents()).every(value=>/^(США|Іспанія|Велика Британія)$/.test(value)));
-   assert.equal(await page.locator('.range-full-offer a').getAttribute('href'),'#zayavka');
+   assert.ok((await models.locator('.pick-details small').allTextContents()).every(value=>/ · (США|Іспанія|Велика Британія)$/.test(value)));
+   assert.equal(await page.locator('.range-full-offer :is(a,button)').count(),0);
    assert.equal(await page.locator('footer').getByRole('link',{name:'Підібрати генератор'}).count(),0);
    const kw=await models.locator('[data-kw]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.kw)));
    const bounds=[10,30,50,150,Infinity];
@@ -71,30 +71,39 @@ try{
    assert.deepEqual(await page.locator('h1').allTextContents(),['Підбір і монтаж дизельних генераторів '+label+' під ключ']);
    assert.equal(await page.title(),`Дизельні генератори ${label} для бізнесу — підбір і монтаж | Help Generator`);
    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),`Підбір і монтаж дизельних генераторів (ДГУ) ${label} під ключ. 2–3 варіанти з цінами за 1 день. 1 рік гарантії та ТО безкоштовно.`);
-   const sections=['.range-intro','.range-selection-scope','.range-installation-scope','.installation-locations','.large-range-objects','.range-installation-catalog','.pick-grid','.range-full-offer','#zayavka','.ref-extra:has(summary)'];
+   const sections=['.range-intro','.range-timeline','.range-installation-catalog','.pick-grid','.range-full-offer','.large-range-objects','#zayavka','.ref-extra:has(summary)'];
    const positions=await Promise.all(sections.map(selector=>page.locator(selector).evaluate(node=>node.getBoundingClientRect().top)));
    assert(positions.every((top,position)=>position===0||top>positions[position-1]));
    await page.getByRole('heading',{name:'Моделі з нашого каталогу',exact:true}).waitFor();
-   assert.equal(await page.getByRole('heading',{name:'Як проходить монтаж',exact:true}).count(),1);
-   assert.equal(await page.locator('.range-installation-scope ol li').count(),3);
-   assert.equal(await page.locator('.range-value,.range-process,.ref-bar').count(),0);
-   const places=page.locator('.installation-locations');
-   if(width===390){
-    assert.equal(await places.locator('details:visible').count(),3);
-    const first=places.locator('details').first();
-    await first.locator('summary').click();
-    assert.equal(await first.evaluate(node=>node.open),true);
-    await first.locator('summary').click();
-   }else assert.equal(await places.locator('article:visible').count(),3);
+   assert.equal(await page.locator('.range-selection-scope,.range-installation-scope,.installation-locations,.range-value,.range-process,.ref-bar').count(),0);
+   const timeline=page.locator('.range-timeline details');
+   assert.equal(await timeline.count(),5);
+   assert.equal(await timeline.locator('p:visible').count(),0);
+   for(const step of await timeline.all()){
+    const summary=step.locator('summary');
+    const toggle=()=>width===390?summary.tap():summary.click();
+    await toggle();
+    await step.locator('p').waitFor();
+    await toggle();
+    await step.locator('p').waitFor({state:'hidden'});
+   }
    const captions=page.locator('.large-range-objects figcaption');
    const expectedCaptions=['Резерв для агропідприємства · CAT ~400 кВт','Шафа автоматики АВР для виробництва','Резерв для торгового об’єкта · Matari 30 кВт','Резерв для складу · HIMOINSA 24 кВт'];
-   assert.deepEqual(await captions.allTextContents(),expectedCaptions.slice(0,index===3?2:4));
+   assert.deepEqual(await captions.allTextContents(),expectedCaptions);
    assert(await captions.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight&&node.scrollWidth<=node.clientWidth)));
    await page.getByAltText('Шафа автоматики АВР генератора на виробництві').waitFor();
    const tiles=await models.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
    const columns=width===390?2:3;
    assert.equal(new Set(tiles).size,6/columns);
    assert(tiles.every((top,position)=>top===tiles[Math.floor(position/columns)*columns]));
+   const buttons=models.locator('.model-calculation');
+   const dimensions=await buttons.evaluateAll(nodes=>nodes.map(node=>({
+    height:node.getBoundingClientRect().height,
+    fits:node.scrollWidth<=node.clientWidth&&node.scrollHeight<=node.clientHeight,
+   })));
+   assert(dimensions.every((size,position)=>size.fits&&size.height===dimensions[Math.floor(position/columns)*columns].height));
+   assert(await page.locator('.range-catalog-intro').evaluate((node,maxLines)=>
+    node.getBoundingClientRect().height<=parseFloat(getComputedStyle(node).lineHeight)*maxLines+.1,width===390?2:1));
    assert.ok(!(await page.locator('main').innerText()).includes('грн'));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await models.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));
@@ -105,21 +114,21 @@ try{
    await dialog.getByText('Країна бренду',{exact:true}).waitFor();
    assert.ok((await dialog.locator('.model-description p').first().textContent()).includes('кВт.'));
    await dialog.getByText(/Приклади об’єктів/).waitFor();
-   await dialog.getByRole('link',{name:'Дізнатися, чи підійде ця модель'}).waitFor();
-   await dialog.getByRole('link',{name:'Дізнатися, чи підійде ця модель'}).click();
+   await dialog.getByRole('link',{name:/Проведемо персоналізований підбір/}).click();
    await dialog.waitFor({state:'hidden'});
    await page.waitForURL('**#zayavka');
    await page.locator('#zayavka form').waitFor();
    await page.goto(url);
-   await page.locator('.catalog-offer [href="#zayavka"]').click();
+   await buttons.first().click();
    await page.waitForURL('**#zayavka');
+   assert.equal(await page.locator('#zayavka input[name=model]').inputValue(),model);
   }
   for(const path of ['montazh','servis','obiekty','kontakty']){
    await page.goto(base+'/'+path);
    await page.getByRole('heading',{level:1}).waitFor();
    if(path==='montazh'){
     assert.equal(await page.locator('h2').filter({hasText:/^Що входить у монтаж$/}).count(),1);
-    await page.getByRole('heading',{name:'Проводимо монтаж',exact:true}).waitFor();
+    await page.getByRole('heading',{name:'Проводимо підключення',exact:true}).waitFor();
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.screenshot({path:'.compare/'+path+'-'+width+'.png',fullPage:true});

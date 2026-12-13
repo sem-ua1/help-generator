@@ -1,24 +1,22 @@
 import Image from 'next/image';
 import {Frame} from '../ref';
-import {InstallationScope} from '../montazh/installation-scope';
-import {InstallationLocations} from '../montazh/installation-locations';
 import {ObjectGallery} from '../obiekty/object-gallery';
-import {bands,bandLabels,bandOf} from '../../content/models';
+import {bands,bandLabels} from '../../content/models';
+import {rangeCatalogModels,sortedSelection} from '../../content/range-catalog';
 import selection from '../../content/selection.json';
 import {generatorDetails,manufacturerCountries} from '../../content/generator-profiles';
 import {ranges} from '../../content/site';
 import {catalogModelCount} from '../../content/catalog';
 import {CatalogOffer} from './catalog-offer';
 import {ModelCard} from './model-card';
+import {InstallationTimeline} from './installation-timeline';
 import {LeadForm} from '../lead-form';
 import './range.css';
 
 const coverNames=['C17 D5','G45QS','HSF-110 T5','DE220E0'];
-const sortedSelection=[...selection].sort((a,b)=>a.kw-b.kw);
 const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
 const firstCatalogCover=selection.find(model=>model.brand==='HIMOINSA'&&model.name==='HSY-20 T5')!;
 const largeRangeCover='/images/ranges/cat-150-plus-original.webp';
-const additionalModels=['C28 D5','HSY-50 T5','C66 D5e','C150 D5','HFW-310 T5'];
 
 function GeneratorPhoto({model,cover=false,compact=false}:{model:(typeof selection)[number];cover?:boolean;compact?:boolean}){
   return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
@@ -31,13 +29,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
   const large=band==='150-plus-kvt';
   const installationRange=index>=0;
   const defaultPower=index<0?undefined:large?'150+ кВт':index===2?'50–150 кВт':'до 50 кВт';
-  const examples=sortedSelection.filter(model=>model.kw>=10&&bandOf(model.kw)===index&&
-    model.fuel!=='газ'&&(model.use||additionalModels.includes(model.name)));
-  const cumminsPosition=examples.findIndex(model=>model.name==='C220 D5e');
-  if(cumminsPosition>=0){
-    const [cummins]=examples.splice(cumminsPosition,1);
-    examples.splice(2,0,cummins);
-  }
+  const examples=rangeCatalogModels(index);
   return <Frame hideFooterCta hideSticky={installationRange} showCta={false} popup={installationRange?undefined:{fields:'project',defaultPower}}><div className="range-page">
     <section className={'range-intro range-photo-intro'+(installationRange?' range-installation-hero':'')}>
       <Image className="range-hero-image" src={large?largeRangeCover:(covers[index]||covers[1]).image} alt="" fill sizes="100vw" preload/>
@@ -53,25 +45,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
         {index<0&&<p className="catalog-hero-promise">Надаємо 1 рік ТО безкоштовно</p>}
       </div>
     </section>
-    {installationRange&&<>
-      <section className="range-body range-selection-scope">
-        <h2>Що входить у підбір</h2>
-        <p>Підбираємо дизельні генераторні установки (ДГУ) під ваш об’єкт.</p>
-        <ul>
-          <li>Розбираємо, що має працювати під час відключення.</li>
-          <li>Рахуємо навантаження й пускові струми.</li>
-          <li>Пропонуємо 2–3 моделі з цінами.</li>
-          <li>Погоджуємо, чи потрібен АВР.</li>
-        </ul>
-      </section>
-      <InstallationScope unified/>
-      <InstallationLocations/>
-      <section className="ref-extra objects-page large-range-objects">
-        <h2>Фото наших об’єктів</h2>
-        <p className="objects-proof">500+ реалізованих об’єктів</p>
-        <ObjectGallery variant={large?'large-installations':'installations'}/>
-      </section>
-    </>}
+    {installationRange&&<InstallationTimeline/>}
     {index<0?<section className="range-body"><h2>Оберіть потужність</h2>
       <div className="range-grid">{bands.map((slug,i)=>{
         const cover=i===0?firstCatalogCover:covers[i];
@@ -92,19 +66,19 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     </section>:<>
       <section className="range-body range-installation-catalog">
         <h2>Моделі з нашого каталогу</h2>
-        <p className="range-catalog-intro">Тут — лише кілька популярних моделей. У підборі — {catalogModelCount} моделей провідних брендів: Caterpillar, Cummins, FG Wilson, HIMOINSA, JCB та інших. Підберемо саме під ваш об’єкт.</p>
+        <p className="range-catalog-intro">Продемонстровано лише кілька популярних моделей. У підборі — {catalogModelCount} моделей провідних брендів.</p>
         <div className="pick-grid">{examples.map(m=>
-          <ModelCard key={m.brand+m.name} model={m.brand+' '+m.name} examples={m.examples} manufacturer={m.brand} country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]} photo={<GeneratorPhoto model={m}/>}>
-            <GeneratorPhoto model={m} compact/>
-            <div className="pick-details">
-              <small>{manufacturerCountries[m.brand]}</small><h3>{m.brand} {m.name}</h3>
-              <p className="model-spec" data-kw={m.kw}><span className="model-rating">{m.kw.toLocaleString('uk-UA')} кВт</span><span className="model-fuel">Трифазний дизельний генератор.</span></p>
-              <span className="model-more">Детальніше <span aria-hidden="true">→</span></span>
-            </div>
-          </ModelCard>)}</div>
+          <ModelCard key={m.brand+m.name} code={m.name} examples={m.examples} manufacturer={m.brand}
+            country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]}
+            photo={<GeneratorPhoto model={m} compact/>} detailPhoto={<GeneratorPhoto model={m}/>}/>)}</div>
         <div className="range-full-offer"><CatalogOffer/></div>
       </section>
-      <div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} compact/></div>
+      <section className="ref-extra objects-page large-range-objects">
+        <h2>Фото наших об’єктів</h2>
+        <p className="objects-proof">500+ реалізованих об’єктів</p>
+        <ObjectGallery variant="installations"/>
+      </section>
+      <div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} withCatalogModel compact/></div>
       {children}
     </>}
   </div></Frame>;

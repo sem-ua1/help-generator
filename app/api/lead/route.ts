@@ -1,5 +1,6 @@
 import {leadObjects,leadPowers} from '../../../content/lead-form';
 import selection from '../../../content/selection.json';
+import {rangeCatalogModels} from '../../../content/range-catalog';
 import {rangeQuestions,previousObjectAnswers} from '../../../content/range-questions';
 import {bandLabels,bandOf,bands} from '../../../content/models';
 import { attributionKeys, channels, questions, legacyObjectOptions, legacyTimingOptions, regions, validPhone } from '../../../content/site';
@@ -95,6 +96,7 @@ export async function POST(request: Request) {
     const service=pathname==='/servis';
     const range=bands.findIndex(band=>pathname==='/generatory/'+band);
     const requiresObject=!service&&range<0;
+    if(data.model!==undefined&&(range<0||!rangeCatalogModels(range).some(model=>model.brand+' '+model.name===data.model)))return fail(422);
     if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
        (data.power!==undefined&&!leadPowers.includes(data.power))||
        ((requiresObject||data.object!==undefined)&&!leadObjects.includes(data.object))||
@@ -107,6 +109,7 @@ export async function POST(request: Request) {
     else if(range>=0)fields.push(leadField('Діапазон',bandLabels[range]));
     if(!service)fields.push(leadField('Потрібен підбір',data.need_selection==='yes'?'так':'ні'));
     if(data.object)fields.push(leadField('Тип об’єкта',data.object));
+    if(data.model)fields.push(leadField('Модель з каталогу',data.model));
     if(data.comment?.trim())fields.push(leadField('Коментар',data.comment));
   }else if(data.flow==='home-request'){
     if(typeof data.request!=='string'||!data.request.trim()||data.request.length>700)return fail(422);

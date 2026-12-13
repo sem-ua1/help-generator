@@ -14,8 +14,8 @@ const installationObjects=[
  {...objects[1],title:'Резерв для складу · HIMOINSA 24 кВт'},
 ];
 
-export function ObjectGallery({variant='objects'}:{variant?:'objects'|'installations'|'large-installations'}){
- const gallery=variant==='objects'?objects:variant==='large-installations'?installationObjects.slice(0,2):installationObjects;
+export function ObjectGallery({variant='objects'}:{variant?:'objects'|'installations'}){
+ const gallery=variant==='objects'?objects:installationObjects;
  return <div className="objects-grid">{gallery.map(({image,title,alt,generator})=><figure key={image}>
    {variant==='objects'?<Image className={generator?'generator-object-photo':undefined} src={image} alt={alt} fill sizes="(max-width: 700px) 90vw, 45vw"/>:
     <div className="object-photo"><Image className={generator?'generator-object-photo':undefined} src={image} alt={alt} fill sizes="(max-width: 768px) 45vw, 23vw"/></div>}

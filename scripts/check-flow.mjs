@@ -13,7 +13,7 @@ const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'
 const ranges=paths.slice(2,6);
 const project=['name','phone','object','need_selection','page','website'];
 const service=['name','phone','comment','page','website'];
-const expectedFields=path=>path==='/servis'?service:ranges.includes(path)?['name','phone','page','website']:project;
+const expectedFields=path=>path==='/servis'?service:ranges.includes(path)?['name','phone','page','model','website']:project;
 const popupTrigger=path=>path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
   '.range-intro [href="#zayavka"]';
@@ -228,7 +228,7 @@ try{
         }
       }
       if(skipSubmissions||width===1440||(modelPaths.includes(path)&&!path.endsWith('dyzelnyi-33-kvt')))continue;
-      async function submit(trap,activeForm=form,checked=trap){
+      async function submit(trap,activeForm=form,checked=trap,expectedModel){
         await activeForm.waitFor();
         await activeForm.locator('[name=name]').fill('Тестова заявка');
         await activeForm.locator('[name=phone]').fill('0950000000');
@@ -247,13 +247,15 @@ try{
         assert.equal(payload.website,trap?'test':'');
         const selection=path==='/servis'?undefined:checked&&!inlineRange?'yes':'no';
         assert.equal(payload.need_selection,selection,path);
+        assert.equal(payload.model,expectedModel,path);
         const emitted=await page.waitForFunction(()=>window.dataLayer?.find(item=>item.event==='generate_lead'));
-        const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,needSelection:item.need_selection,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
+        const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,model:item.model,needSelection:item.need_selection,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
         const source=path==='/servis'?'service':path==='/montazh'?'mounting':ranges.includes(path)?'power-page':undefined;
         assert.equal(analytics.source,source,path);
         assert.equal(analytics.timeout,1500,path);
         assert.equal(analytics.callback,'function',path);
         assert.equal(analytics.needSelection,selection,path);
+        assert.equal(analytics.model,expectedModel,path);
         if(path===ranges.at(-1))assert.equal(analytics.power,'150+ кВт');
         if(trap)await emitted.evaluate(item=>item.eventCallback()).catch(()=>{});
         await page.waitForURL('**/dyakuyemo');
@@ -263,7 +265,18 @@ try{
       await submit(true);
       await page.goto(base+path);
       if(path!=='/'&&path!=='/montazh'&&!inlineRange)await page.locator(popupTrigger(path)).first().click();
-      const payload=await submit(false);
+      let model;
+      if(inlineRange){
+        const card=page.locator('.pick-grid .pick-model').first();
+        model=await card.locator('h3').innerText();
+        await card.locator('.model-calculation').click();
+        await page.waitForURL('**#zayavka');
+      }
+      const payload=await submit(false,form,false,model);
+      if(inlineRange){
+        const invalid=await context.request.post(base+'/api/lead',{data:{...payload,model:'Unknown model'}});
+        assert.equal(invalid.status(),422);
+      }
       if(path==='/'){
         for(const [trap,checked] of [[true,false],[false,true]]){
           await page.goto(base);

@@ -19,11 +19,12 @@ function trackThenGo(event:string, fields:Record<string,unknown>, url:string) {
   setTimeout(go,1600);
 }
 
-export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,submitLabel='Запросити розрахунок'}:{
+export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,withCatalogModel=false,submitLabel='Запросити розрахунок'}:{
   id?:string;
   defaultPower?:LeadPower;
   fields?:LeadFieldSet;
   compact?:boolean;
+  withCatalogModel?:boolean;
   submitLabel?:string;
 }){
   const titleId=useId();
@@ -56,6 +57,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
     if(pageInput.current) pageInput.current.value=page;
     data.set('page',page);
     data.set('name',name);
+    if(!data.get('model')) data.delete('model');
     if(asksForSelection) data.set('need_selection',data.has('need_selection')?'yes':'no');
     const values=Object.fromEntries(data);
     locked.current=true;
@@ -76,6 +78,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         power:defaultPower??'Не знаю',
         ...(asksForSelection&&{need_selection:values.need_selection}),
         ...(source&&{source}),
+        ...(values.model&&{model:values.model}),
       },'/dyakuyemo');
     }catch{
       locked.current=false;
@@ -112,6 +115,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         </>}
       {visibleFields.includes('comment')&&<label className="lead-comment">Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
       <input type="hidden" name="page" ref={pageInput} />
+      {withCatalogModel&&<input type="hidden" name="model"/>}
       <input className="trap" name="website" type="text" autoComplete="off" aria-hidden="true" tabIndex={-1}/>
       {error&&<p role="alert">{error}</p>}
       <button type="submit" className="lead-button" disabled={pending}>{pending?'Надсилаємо…':submitLabel}</button>
