@@ -1,16 +1,18 @@
 'use client';
 
-import {useEffect,useRef} from 'react';
-import {leadFormTitle,type LeadFieldSet,type LeadPower} from '../content/lead-form';
+import {useEffect,useRef,useState} from 'react';
+import {leadFormTitle,type CatalogLead,type LeadFieldSet,type LeadPower} from '../content/lead-form';
 import {LeadForm} from './lead-form';
 
-export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka'}:{
+export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka',catalog=false}:{
   fields:LeadFieldSet;
   submitLabel?:string;
   defaultPower?:LeadPower;
   id?:string;
+  catalog?:boolean;
 }){
   const dialog=useRef<HTMLDialogElement>(null);
+  const [catalogLead,setCatalogLead]=useState<CatalogLead>();
 
   useEffect(()=>{
     const modal=dialog.current;
@@ -18,23 +20,26 @@ export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka'}:{
     const target='#'+id;
     function open(event:MouseEvent){
       if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-      const link=event.target instanceof Element?event.target.closest('a[href]'):null;
+      const link=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a[href]'):null;
       if(link?.getAttribute('href')!==target||!modal) return;
       event.preventDefault();
-      if(!modal.open) modal.showModal();
+      if(modal.open) return;
+      if(catalog)setCatalogLead({model:link.dataset.model,source:link.dataset.source==='banner'?'banner':undefined});
+      modal.showModal();
+      if(catalog)modal.querySelector<HTMLInputElement>('input[name="name"]')?.focus({preventScroll:true});
     }
     document.addEventListener('click',open);
-    if(location.hash===target&&!modal.open) modal.showModal();
+    if(!catalog&&location.hash===target&&!modal.open) modal.showModal();
     return ()=>document.removeEventListener('click',open);
-  },[id]);
+  },[catalog,id]);
 
-  return <dialog id={id} ref={dialog} className="lead-popup" aria-label={leadFormTitle}
+  return <dialog id={id} ref={dialog} className={'lead-popup'+(catalog?' catalog-lead-popup':'')} aria-label={leadFormTitle}
     onClick={event=>{if(event.target===event.currentTarget) event.currentTarget.close()}}>
     <div className="lead-popup-panel">
       <button type="button" className="lead-popup-close" aria-label="Закрити форму" onClick={()=>dialog.current?.close()}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
-      <LeadForm id="lead-popup-form" fields={fields} defaultPower={defaultPower} submitLabel={submitLabel}/>
+      <LeadForm id="lead-popup-form" fields={fields} defaultPower={defaultPower} submitLabel={submitLabel} catalogLead={catalogLead}/>
     </div>
   </dialog>;
 }

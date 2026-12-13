@@ -13,7 +13,7 @@ const telegramRecipients = [
 
 const leadBackupKeys = [
   'flow', 'phone', 'name', 'channel', 'region', 'object', 'load', 'power',
-  'avr', 'fuel', 'when', 'model', 'request', 'issue', 'address', 'intent', 'comment', 'need_selection',
+  'avr', 'fuel', 'when', 'model', 'source', 'request', 'issue', 'address', 'intent', 'comment', 'need_selection',
 ];
 
 const fieldLabels: Record<string, string> = {
@@ -97,6 +97,7 @@ export async function POST(request: Request) {
     const range=bands.findIndex(band=>pathname==='/generatory/'+band);
     const requiresObject=!service&&range<0;
     if(data.model!==undefined&&(range<0||!rangeCatalogModels(range).some(model=>model.brand+' '+model.name===data.model)))return fail(422);
+    if(data.source!==undefined&&(range<0||data.source!=='banner'||data.model!==undefined))return fail(422);
     if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
        (data.power!==undefined&&!leadPowers.includes(data.power))||
        ((requiresObject||data.object!==undefined)&&!leadObjects.includes(data.object))||
@@ -110,6 +111,7 @@ export async function POST(request: Request) {
     if(!service)fields.push(leadField('Потрібен підбір',data.need_selection==='yes'?'так':'ні'));
     if(data.object)fields.push(leadField('Тип об’єкта',data.object));
     if(data.model)fields.push(leadField('Модель з каталогу',data.model));
+    if(data.source==='banner')fields.push(leadField('Джерело заявки','Банер каталогу'));
     if(data.comment?.trim())fields.push(leadField('Коментар',data.comment));
   }else if(data.flow==='home-request'){
     if(typeof data.request!=='string'||!data.request.trim()||data.request.length>700)return fail(422);

@@ -2,7 +2,7 @@
 
 import {useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
-import {leadFieldSets,leadFormTitle,leadObjects,type LeadFieldSet,type LeadPower} from '../content/lead-form';
+import {leadFieldSets,leadFormTitle,leadObjects,type CatalogLead,type LeadFieldSet,type LeadPower} from '../content/lead-form';
 import {phone as engineerPhone,phoneLabel,telegramUrl,validPhone} from '../content/site';
 import {PhoneField} from './generatory/phone-field';
 import {PrivacyNotice} from './generatory/privacy-notice';
@@ -19,12 +19,12 @@ function trackThenGo(event:string, fields:Record<string,unknown>, url:string) {
   setTimeout(go,1600);
 }
 
-export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,withCatalogModel=false,submitLabel='Запросити розрахунок'}:{
+export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,catalogLead,submitLabel='Запросити розрахунок'}:{
   id?:string;
   defaultPower?:LeadPower;
   fields?:LeadFieldSet;
   compact?:boolean;
-  withCatalogModel?:boolean;
+  catalogLead?:CatalogLead;
   submitLabel?:string;
 }){
   const titleId=useId();
@@ -57,7 +57,6 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
     if(pageInput.current) pageInput.current.value=page;
     data.set('page',page);
     data.set('name',name);
-    if(!data.get('model')) data.delete('model');
     if(asksForSelection) data.set('need_selection',data.has('need_selection')?'yes':'no');
     const values=Object.fromEntries(data);
     locked.current=true;
@@ -72,8 +71,8 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         body:JSON.stringify({...values,flow:'lead-form',attribution}),
       });
       if(!response.ok||!(await response.json()).ok) throw Error();
-      const source=location.pathname==='/servis'?'service':location.pathname==='/montazh'?'mounting':
-        /^\/generatory\/(?:10-30|30-50|50-150|150-plus)-kvt$/.test(location.pathname)?'power-page':undefined;
+      const source=values.source||(location.pathname==='/servis'?'service':location.pathname==='/montazh'?'mounting':
+        /^\/generatory\/(?:10-30|30-50|50-150|150-plus)-kvt$/.test(location.pathname)?'power-page':undefined);
       trackThenGo('generate_lead',{
         power:defaultPower??'Не знаю',
         ...(asksForSelection&&{need_selection:values.need_selection}),
@@ -115,7 +114,8 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         </>}
       {visibleFields.includes('comment')&&<label className="lead-comment">Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
       <input type="hidden" name="page" ref={pageInput} />
-      {withCatalogModel&&<input type="hidden" name="model"/>}
+      {catalogLead?.model&&<input type="hidden" name="model" value={catalogLead.model}/>}
+      {catalogLead?.source&&<input type="hidden" name="source" value={catalogLead.source}/>}
       <input className="trap" name="website" type="text" autoComplete="off" aria-hidden="true" tabIndex={-1}/>
       {error&&<p role="alert">{error}</p>}
       <button type="submit" className="lead-button" disabled={pending}>{pending?'Надсилаємо…':submitLabel}</button>

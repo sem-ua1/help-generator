@@ -7,10 +7,12 @@ import selection from '../../content/selection.json';
 import {generatorDetails,manufacturerCountries} from '../../content/generator-profiles';
 import {ranges} from '../../content/site';
 import {catalogModelCount} from '../../content/catalog';
+import {catalogPopupId} from '../../content/lead-form';
 import {CatalogOffer} from './catalog-offer';
 import {ModelCard} from './model-card';
 import {InstallationTimeline} from './installation-timeline';
 import {LeadForm} from '../lead-form';
+import {LeadPopup} from '../lead-popup';
 import './range.css';
 
 const coverNames=['C17 D5','G45QS','HSF-110 T5','DE220E0'];
@@ -66,9 +68,9 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     </section>:<>
       <section className="range-body range-installation-catalog">
         <h2>Моделі з нашого каталогу</h2>
-        <p className="range-catalog-intro">Продемонстровано лише кілька популярних моделей. У підборі — {catalogModelCount} моделей провідних брендів.</p>
+        <p className="range-catalog-intro">Продемонстровано лише декілька популярних моделей з нашого <strong>каталогу</strong>. У підборі — <strong>{catalogModelCount} моделей</strong> провідних брендів.</p>
         <div className="pick-grid">{examples.map(m=>
-          <ModelCard key={m.brand+m.name} code={m.name} examples={m.examples} manufacturer={m.brand}
+          <ModelCard key={m.brand+m.name} code={m.name} manufacturer={m.brand}
             country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]}
             photo={<GeneratorPhoto model={m} compact/>} detailPhoto={<GeneratorPhoto model={m}/>}/>)}</div>
         <div className="range-full-offer"><CatalogOffer/></div>
@@ -78,8 +80,9 @@ export default function Catalog({band='',title='Підберемо ідеаль�
         <p className="objects-proof">500+ реалізованих об’єктів</p>
         <ObjectGallery variant="installations"/>
       </section>
-      <div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} withCatalogModel compact/></div>
+      <div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} compact/></div>
       {children}
+      <LeadPopup id={catalogPopupId} fields="contact" defaultPower={defaultPower} catalog/>
     </>}
   </div></Frame>;
 }

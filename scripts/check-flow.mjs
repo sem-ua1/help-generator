@@ -13,7 +13,7 @@ const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'
 const ranges=paths.slice(2,6);
 const project=['name','phone','object','need_selection','page','website'];
 const service=['name','phone','comment','page','website'];
-const expectedFields=path=>path==='/servis'?service:ranges.includes(path)?['name','phone','page','model','website']:project;
+const expectedFields=path=>path==='/servis'?service:ranges.includes(path)?['name','phone','page','website']:project;
 const popupTrigger=path=>path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
   '.range-intro [href="#zayavka"]';
@@ -45,7 +45,7 @@ try{
       assert.equal((await page.goto(base+path)).status(),200,path);
       await page.locator('h1').first().waitFor();
       assert.equal(await page.locator('#zayavka form').count(),1,path);
-      assert.equal(await page.locator('form.lead-form').count(),path==='/'?2:1,path);
+      assert.equal(await page.locator('form.lead-form').count(),path==='/'||ranges.includes(path)?2:1,path);
       assert.equal(await page.locator('[data-quiz],a[href*="?quiz="],dialog.quiz-modal').count(),0,path);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,path);
       assert.doesNotMatch(await page.locator('body').innerText(),/\d[\d\s]*\s*грн(?![\p{L}\p{N}])/iu,path);
@@ -228,7 +228,7 @@ try{
         }
       }
       if(skipSubmissions||width===1440||(modelPaths.includes(path)&&!path.endsWith('dyzelnyi-33-kvt')))continue;
-      async function submit(trap,activeForm=form,checked=trap,expectedModel){
+      async function submit(trap,activeForm=form,checked=trap,expectedModel,expectedSource){
         await activeForm.waitFor();
         await activeForm.locator('[name=name]').fill('Тестова заявка');
         await activeForm.locator('[name=phone]').fill('0950000000');
@@ -248,9 +248,10 @@ try{
         const selection=path==='/servis'?undefined:checked&&!inlineRange?'yes':'no';
         assert.equal(payload.need_selection,selection,path);
         assert.equal(payload.model,expectedModel,path);
+        assert.equal(payload.source,expectedSource,path);
         const emitted=await page.waitForFunction(()=>window.dataLayer?.find(item=>item.event==='generate_lead'));
         const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,model:item.model,needSelection:item.need_selection,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
-        const source=path==='/servis'?'service':path==='/montazh'?'mounting':ranges.includes(path)?'power-page':undefined;
+        const source=expectedSource||(path==='/servis'?'service':path==='/montazh'?'mounting':ranges.includes(path)?'power-page':undefined);
         assert.equal(analytics.source,source,path);
         assert.equal(analytics.timeout,1500,path);
         assert.equal(analytics.callback,'function',path);
@@ -266,16 +267,20 @@ try{
       await page.goto(base+path);
       if(path!=='/'&&path!=='/montazh'&&!inlineRange)await page.locator(popupTrigger(path)).first().click();
       let model;
+      let activeForm=form;
       if(inlineRange){
         const card=page.locator('.pick-grid .pick-model').first();
         model=await card.locator('h3').innerText();
         await card.locator('.model-calculation').click();
-        await page.waitForURL('**#zayavka');
+        activeForm=page.locator('#catalog-calculation[open] form');
       }
-      const payload=await submit(false,form,false,model);
+      const payload=await submit(false,activeForm,false,model);
       if(inlineRange){
         const invalid=await context.request.post(base+'/api/lead',{data:{...payload,model:'Unknown model'}});
         assert.equal(invalid.status(),422);
+        await page.goto(base+path);
+        await page.locator('.catalog-offer a').click();
+        await submit(false,page.locator('#catalog-calculation[open] form'),false,undefined,'banner');
       }
       if(path==='/'){
         for(const [trap,checked] of [[true,false],[false,true]]){
