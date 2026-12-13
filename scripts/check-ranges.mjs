@@ -92,12 +92,17 @@ try{
    assert.equal(new Set(tiles.map(tile=>tile.top)).size,6/columns);
    assert(tiles.every((tile,position)=>tile.top===tiles[Math.floor(position/columns)*columns].top));
    const offerBox=await offer.evaluate(node=>({top:node.getBoundingClientRect().top,bottom:node.getBoundingClientRect().bottom}));
-   if(width===390)assert(offerBox.top>tiles[5].bottom);
+   if(width===390)assert(offerBox.top>tiles[3].bottom&&offerBox.bottom<tiles[4].top);
    else assert(offerBox.top>tiles[2].bottom&&offerBox.bottom<tiles[3].top);
    assert.equal(await models.locator('.model-calculation:visible').count(),0);
    const detailRows=await models.locator('.model-card-more').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().bottom));
    assert(detailRows.every((bottom,position)=>bottom===detailRows[Math.floor(position/columns)*columns]));
-   assert(await page.locator('.range-catalog-intro').evaluate(node=>parseFloat(getComputedStyle(node).fontSize)>=16));
+   assert(await page.locator('.range-catalog-intro').evaluate((node,desktop)=>{
+    const text=getComputedStyle(node);
+    const count=getComputedStyle(node.querySelector('strong'));
+    return parseFloat(count.fontSize)>parseFloat(text.fontSize)&&
+      (!desktop||(node.clientHeight<=parseFloat(text.lineHeight)+1&&node.scrollWidth<=node.clientWidth));
+   },width===1440));
    assert.ok(!(await page.locator('main').innerText()).includes('грн'));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await models.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));

@@ -23,9 +23,9 @@ export default function Home(){
     <main className="home-root" style={{width:'100%',background:'var(--sem-surface)',color:'var(--sem-text)'}}>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:services}}/>
       <AlreadyHaveGenerator/>
-      <LeadPopup id="zayavka-existing" fields="project"/>
+      <LeadPopup id="zayavka-existing" fields="project" withComment={false}/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:progress}}/>
-      <div data-section="cta"><LeadForm compact/></div>
+      <div data-section="cta"><LeadForm compact withComment={false}/></div>
       <WhyHelpGenerator/>
       <AboutHelpGenerator/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:footer}}/>

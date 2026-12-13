@@ -7,6 +7,6 @@ export type CatalogLead={model?:string;source?:'banner'};
 export const leadFieldSets={
  project:['object'],
  contact:[],
- service:['comment'],
+ service:[],
 } as const;
 export type LeadFieldSet=keyof typeof leadFieldSets;

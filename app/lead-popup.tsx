@@ -4,12 +4,13 @@ import {useEffect,useRef,useState} from 'react';
 import {leadFormTitle,type CatalogLead,type LeadFieldSet,type LeadPower} from '../content/lead-form';
 import {LeadForm} from './lead-form';
 
-export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka',catalog=false}:{
+export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka',catalog=false,withComment=true}:{
   fields:LeadFieldSet;
   submitLabel?:string;
   defaultPower?:LeadPower;
   id?:string;
   catalog?:boolean;
+  withComment?:boolean;
 }){
   const dialog=useRef<HTMLDialogElement>(null);
   const [catalogLead,setCatalogLead]=useState<CatalogLead>();
@@ -39,7 +40,7 @@ export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka',catalog=
       <button type="button" className="lead-popup-close" aria-label="Закрити форму" onClick={()=>dialog.current?.close()}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
-      <LeadForm id="lead-popup-form" fields={fields} defaultPower={defaultPower} submitLabel={submitLabel} catalogLead={catalogLead}/>
+      <LeadForm id="lead-popup-form" fields={fields} defaultPower={defaultPower} submitLabel={submitLabel} withComment={withComment} catalogLead={catalogLead}/>
     </div>
   </dialog>;
 }

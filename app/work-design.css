@@ -370,6 +370,8 @@ body:has(.lead-popup[open]){overflow:hidden}
  .lead-form-project .lead-button{grid-area:submit;align-self:end}
  .lead-form-compact .lead-contact-card{justify-content:flex-start;column-gap:20px}
  .lead-form-compact .lead-form-project{grid-template-areas:"name object" "phone selection" "submit submit"}
+ .lead-form-project:has(.lead-comment){grid-template-areas:"name object" "phone selection" "comment comment" "submit ."}
+ .lead-form-project .lead-comment{grid-area:comment}
  .lead-form-compact .lead-button{width:min(100%,360px);justify-self:center}
  .lead-form :is(.privacy-notice,[role=alert]),.lead-form:not(.lead-form-project) :is(.lead-comment,.lead-button){grid-column:1 / -1}
  .lead-contact-intro{font-size:18px;font-weight:650;margin-bottom:12px}

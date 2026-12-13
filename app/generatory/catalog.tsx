@@ -24,7 +24,7 @@ const largeRangeCover='/images/ranges/cat-150-plus-original.webp';
 function GeneratorPhoto({model,cover=false,compact=false}:{model:(typeof selection)[number];cover?:boolean;compact?:boolean}){
   const detailedPhoto=model.name==='HSY-50 T5'||model.name==='HFW-310 T5';
   return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
-    <Image className={detailedPhoto?'catalog-enhanced-photo':undefined} src={model.image} alt={model.brand+' '+model.name} fill quality={detailedPhoto?85:undefined} sizes={cover?'(max-width: 900px) 45vw, 22vw':compact?'(max-width: 1000px) 45vw, 30vw':'(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw'}/>
+    <Image className={detailedPhoto?'catalog-enhanced-photo':undefined} src={model.image} alt={model.brand+' '+model.name} fill quality={detailedPhoto?92:undefined} sizes={cover?'(max-width: 900px) 45vw, 22vw':compact?'(max-width: 1000px) 45vw, 30vw':'(max-width: 768px) 90vw, 500px'}/>
   </div>;
 }
 
@@ -36,7 +36,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
   const examples=rangeCatalogModels(index);
   return <Frame hideFooterCta hideSticky={installationRange} showCta={false} popup={installationRange?undefined:{fields:'project',defaultPower}}><div className="range-page">
     <section className={'range-intro range-photo-intro'+(installationRange?' range-installation-hero':'')}>
-      <Image className="range-hero-image" src={large?largeRangeCover:(covers[index]||covers[1]).image} alt="" fill sizes="100vw" quality={85} preload/>
+      <Image className="range-hero-image" src={large?largeRangeCover:(covers[index]||covers[1]).image} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1500px) 70vw, 1050px" quality={92} preload/>
       <div className="range-hero-copy">
         <nav aria-label="Хлібні крихти"><a href="/">Головна</a> / <a href="/generatory">Генератори</a>{band&&' / '+bandLabels[index]}</nav>
         <h1>{installationRange?'Підбір і монтаж дизельних генераторів '+bandLabels[index]+' під ключ':title}</h1>
@@ -70,14 +70,14 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     </section>:<>
       <section className="range-body range-installation-catalog">
         <h2>Моделі з нашого каталогу</h2>
-        <p className="range-catalog-intro">Продемонстровано лише декілька популярних моделей з нашого <strong>каталогу</strong>. У підборі — <strong>{catalogModelCount} моделей</strong> провідних брендів.</p>
+        <p className="range-catalog-intro">Продемонстровано лише декілька популярних моделей з нашого каталогу. У підборі — <strong>{catalogModelCount} моделей</strong> провідних брендів.</p>
         <div className="pick-grid">{examples.map((m,position)=><Fragment key={m.brand+m.name}>
           <ModelCard code={m.name} manufacturer={m.brand}
             country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]}
             photo={<GeneratorPhoto model={m} compact/>} detailPhoto={<GeneratorPhoto model={m}/>}/>
           {position===2&&<CatalogOffer layout="desktop"/>}
+          {position===3&&<CatalogOffer layout="mobile"/>}
         </Fragment>)}
-          <CatalogOffer layout="mobile"/>
         </div>
       </section>
       <div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} compact/></div>

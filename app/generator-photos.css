@@ -20,7 +20,7 @@ img[src*="cat-150-plus-original"] {
 
 .range-page .range-photo-intro .range-hero-image,
 .range-page .generator-photo .catalog-enhanced-photo {
-  filter: brightness(1.05) contrast(1.12) saturate(1.08);
+  filter: brightness(1.08) contrast(1.2) saturate(1.11);
 }
 
 .home-root .generator-machine {

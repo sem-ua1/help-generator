@@ -19,11 +19,12 @@ function trackThenGo(event:string, fields:Record<string,unknown>, url:string) {
   setTimeout(go,1600);
 }
 
-export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,catalogLead,submitLabel='Запросити розрахунок'}:{
+export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,withComment=true,catalogLead,submitLabel='Запросити розрахунок'}:{
   id?:string;
   defaultPower?:LeadPower;
   fields?:LeadFieldSet;
   compact?:boolean;
+  withComment?:boolean;
   catalogLead?:CatalogLead;
   submitLabel?:string;
 }){
@@ -112,7 +113,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
           </label>
           <label className="lead-selection"><input name="need_selection" type="checkbox" value="yes"/>Потрібен підбір генератора</label>
         </>}
-      {visibleFields.includes('comment')&&<label className="lead-comment">Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
+      {withComment&&<label className="lead-comment">Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
       <input type="hidden" name="page" ref={pageInput} />
       {catalogLead?.model&&<input type="hidden" name="model" value={catalogLead.model}/>}
       {catalogLead?.source&&<input type="hidden" name="source" value={catalogLead.source}/>}

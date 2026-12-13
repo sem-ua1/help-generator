@@ -13,7 +13,8 @@ const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'
 const ranges=paths.slice(2,6);
 const project=['name','phone','object','need_selection','page','website'];
 const service=['name','phone','comment','page','website'];
-const expectedFields=path=>path==='/servis'?service:ranges.includes(path)?['name','phone','page','website']:project;
+const expectedFields=path=>path==='/servis'||ranges.includes(path)?service:
+  path==='/'||path==='/montazh'?project:[...project.slice(0,4),'comment',...project.slice(4)];
 const popupTrigger=path=>path==='/servis'?'.service-calculation a':
   modelPaths.includes(path)?'[data-section="product"] [href="#zayavka"]':
   '.range-intro [href="#zayavka"]';
@@ -237,7 +238,11 @@ try{
         await activeForm.locator('[name=phone]').fill('0950000000');
         if(expectedFields(path).includes('object'))await activeForm.locator('[name=object]').selectOption('Виробництво або склад');
         if(expectedFields(path).includes('need_selection')&&checked)await activeForm.getByRole('checkbox').check();
-        if(expectedFields(path).includes('comment'))await activeForm.locator('[name=comment]').fill('Перевірка сервісу');
+        const comment=activeForm.locator('[name=comment]');
+        if(await comment.count()){
+          assert.equal(await comment.getAttribute('required'),null,path);
+          if(!trap)await comment.fill('Тестовий коментар');
+        }
         if(trap)await activeForm.locator('[name=website]').evaluate(input=>{input.value='test'});
         const pending=page.waitForResponse(response=>response.url().endsWith('/api/lead'));
         await activeForm.locator('button[type=submit]').click();
@@ -252,6 +257,7 @@ try{
         assert.equal(payload.need_selection,selection,path);
         assert.equal(payload.model,expectedModel,path);
         assert.equal(payload.source,expectedSource,path);
+        assert.equal(payload.comment,await comment.count()?(trap?'':'Тестовий коментар'):undefined,path);
         const emitted=await page.waitForFunction(()=>window.dataLayer?.find(item=>item.event==='generate_lead'));
         const analytics=await emitted.evaluate(item=>({power:item.power,source:item.source,model:item.model,needSelection:item.need_selection,timeout:item.eventTimeout,callback:typeof item.eventCallback}));
         const source=expectedSource||(path==='/servis'?'service':path==='/montazh'?'mounting':ranges.includes(path)?'power-page':undefined);
