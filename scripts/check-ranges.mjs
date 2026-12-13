@@ -88,7 +88,7 @@ try{
    const positionsOfNodes=await timeline.locator('.timeline-node').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect()));
    assert(positionsOfNodes.every(node=>width===390?node.left===positionsOfNodes[0].left:node.top===positionsOfNodes[0].top));
    const captions=page.locator('.large-range-objects figcaption');
-   const expectedCaptions=['Резерв для агропідприємства · CAT ~400 кВт','Шафа автоматики АВР для виробництва','Резерв для торгового об’єкта · Matari 30 кВт','Резерв для складу · HIMOINSA 24 кВт'];
+   const expectedCaptions=['Резерв для агропідприємства · CAT','Шафа автоматики АВР для виробництва','Резерв для торгового об’єкта · Matari 30 кВт','Резерв для складу · HIMOINSA 24 кВт'];
    assert.deepEqual(await captions.allTextContents(),expectedCaptions);
    assert(await captions.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight&&node.scrollWidth<=node.clientWidth)));
    await page.getByAltText('Шафа автоматики АВР генератора на виробництві').waitFor();
