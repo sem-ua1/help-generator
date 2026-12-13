@@ -16,7 +16,7 @@ const coverNames=['C17 D5','G45QS','HSF-110 T5','DE220E0'];
 const sortedSelection=[...selection].sort((a,b)=>a.kw-b.kw);
 const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
 const firstCatalogCover=selection.find(model=>model.brand==='HIMOINSA'&&model.name==='HSY-20 T5')!;
-const largeRangeCover='/images/ranges/cat-150-plus.webp';
+const largeRangeCover='/images/ranges/cat-150-plus-original.webp';
 
 function GeneratorPhoto({model,cover=false}:{model:(typeof selection)[number];cover?:boolean}){
   return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>

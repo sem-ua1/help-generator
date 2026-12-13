@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 const reasons=[
-  ['1 рік сервісу та гарантії','M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3zM8.5 12l2.5 2.5 4.5-5'],
+  [<>1 рік сервісу та гарантії <strong className="company-free-service">безкоштовно</strong></>,'M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3zM8.5 12l2.5 2.5 4.5-5'],
   ['20+ років досвіду','M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'],
   ['Комплексний підхід: від підбору до запуску й ТО','M7 3h10v4H7zM12 7v5M5 12h14M5 12v4m14-4v4M2 16h6v5H2zm14 0h6v5h-6z'],
 ] as const;
@@ -10,7 +10,7 @@ export function WhyHelpGenerator(){
   return <section className="company-band company-why" data-section="why">
     <h2>Чому Help Generator</h2>
     <Image className="company-photo" src="/images/about/generator-team.webp" alt="Інженер поруч із жовтим генератором CAT/Perkins" width={900} height={675} sizes="(max-width: 768px) 90vw, 42vw"/>
-    <ul>{reasons.map(([label,icon])=><li key={label}>
+    <ul>{reasons.map(([label,icon])=><li key={icon}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon}/></svg>
       <span>{label}</span>
     </li>)}</ul>

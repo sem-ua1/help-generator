@@ -288,6 +288,7 @@ body:has(.lead-popup[open]){overflow:hidden}
 .company-why ul{grid-column:1;align-self:start;margin:0;padding:0;list-style:none}
 .company-why li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--sem-border);font-weight:750;line-height:1.36}
 .company-why li svg{box-sizing:border-box;width:40px;height:40px;flex:none;padding:8px;border-radius:10px;background:var(--sem-green-surface);color:var(--sem-green)}
+.company-free-service{color:var(--sem-green);font-weight:850}
 .company-about{background:white}
 .company-logo{display:grid;place-items:center}
 .company-logo img{display:block;width:100%;height:auto;max-width:470px;border-radius:12px}
@@ -341,6 +342,7 @@ body:has(.lead-popup[open]){overflow:hidden}
 .work-page .installation-existing{grid-template-columns:minmax(0,1fr)}
 .installation-lead{padding:clamp(24px,4vw,48px) max(5.5vw,calc((100vw - 1300px)/2)) 0}
 .installation-hero .installation-hero-promise{font-weight:750;line-height:1.55}
+.installation-hero-promise strong{color:var(--sem-green-bright);font-weight:800}
 .service-calculation{grid-template-columns:minmax(0,1fr) auto}
 .service-page .service-calculation h2{font-size:clamp(19px,2.4vw,29px);line-height:1.22}
 .work-page .avr{background:var(--sem-surface)}
