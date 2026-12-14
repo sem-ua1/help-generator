@@ -2,7 +2,7 @@
 import {useId,useRef} from 'react';
 import {catalogPopupId} from '../../content/lead-form';
 
-const calculationLabel='Провести персоналізований підбір та прорахувати монтаж';
+const calculationLabel='Провести підбір та прорахувати монтаж';
 
 export function ModelCard({code,manufacturer,country,kw,detail,photo,detailPhoto}:{
  code:string;manufacturer:string;country:string;kw:number;detail?:string;

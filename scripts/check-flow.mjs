@@ -99,6 +99,8 @@ try{
         assert.equal(await privacy.locator('a').getAttribute('href'),'/polityka-konfidentsiinosti',path);
         assert.doesNotMatch(await activeForm.textContent(),/Інженер зв’яжеться та дасть|\*/,path);
         const card=section.locator('.lead-contact-card');
+        await card.getByText('Головний інженер',{exact:true}).waitFor();
+        await card.getByText('20+ років у сфері',{exact:true}).waitFor();
         if(homeInline&&width===1440){
           const [identity,actions]=await Promise.all([card.locator('p').boundingBox(),card.locator('.lead-contact-actions').boundingBox()]);
           assert(Math.abs(actions.x-identity.x-identity.width-20)<1,path);

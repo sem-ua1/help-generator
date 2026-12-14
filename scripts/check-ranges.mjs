@@ -57,6 +57,7 @@ try{
    assert.ok((await models.locator('.pick-details small').allTextContents()).every(value=>/ · (США|Іспанія|Велика Британія)$/.test(value)));
    const offer=page.locator('.catalog-offer:visible');
    assert.equal(await offer.locator('a').getAttribute('href'),'#catalog-calculation');
+   assert.equal(await offer.locator('h3').innerText(),'Проведемо монтаж та допоможемо з підбором');
    assert.equal(await page.locator('footer').getByRole('link',{name:'Підібрати генератор'}).count(),0);
    const kw=await models.locator('[data-kw]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.kw)));
    const bounds=[10,30,50,150,Infinity];
@@ -118,7 +119,7 @@ try{
     const dialog=page.getByRole('dialog',{name:model});
     assert.equal(await dialog.locator('.model-spec-list li').count(),4);
     assert.ok((await dialog.locator('.model-technical-note').innerText()).length>12);
-    const calculation=dialog.getByRole('link',{name:/Провести персоналізований підбір/});
+    const calculation=dialog.getByRole('link',{name:'Провести підбір та прорахувати монтаж',exact:true});
     assert(await calculation.evaluate(node=>node.scrollWidth<=node.clientWidth&&node.scrollHeight<=node.clientHeight&&node.offsetWidth===node.parentElement.clientWidth));
     await calculation.click();
     await dialog.waitFor({state:'hidden'});

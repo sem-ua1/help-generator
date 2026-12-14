@@ -91,7 +91,11 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
     <h2 id={titleId}>{leadFormTitle}</h2>
     <p className="lead-contact-intro">або зв’яжіться з нашим спеціалістом напряму</p>
     <div className="lead-contact-card">
-      <p><strong>Віталій</strong> — головний інженер, 20+ років у сфері</p>
+      <p className="lead-contact-identity">
+        <strong className="lead-contact-name">Віталій</strong>
+        <span className="lead-contact-role">Головний інженер</span>
+        <span className="lead-contact-experience"><strong>20+ років</strong> у сфері</span>
+      </p>
       <div className="lead-contact-actions">
         <a className="lead-contact-phone" href={'tel:'+engineerPhone}>{phoneLabel}</a>
         <a className="lead-messenger" href={'viber://chat?number='+encodeURIComponent(engineerPhone)} aria-label="Viber">
