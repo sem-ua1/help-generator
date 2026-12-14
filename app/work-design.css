@@ -145,27 +145,30 @@
 .lead-button:focus-visible,.lead-form :is(input,select,textarea):focus-visible{outline:2px solid var(--sem-green);outline-offset:3px}
 .lead-form-section{box-sizing:border-box;scroll-margin-top:78px;background:white;color:var(--sem-navy);max-width:740px;margin:32px auto;padding:clamp(18px,3vw,32px);border:1px solid var(--sem-border);border-radius:16px}
 .lead-form-section h2{margin:0 0 6px;font-size:clamp(24px,3vw,34px);line-height:1.16}
-.lead-contact-intro{margin:0 0 9px;color:var(--sem-muted);font-size:14px;line-height:1.35}
+.lead-contact-intro{margin:0 0 12px;color:var(--sem-muted);font-size:14px;line-height:1.35}
 .lead-contact-card{
  display:flex;
  align-items:center;
  justify-content:space-between;
  flex-wrap:wrap;
- gap:4px 14px;
- margin:0 0 14px;
- padding:8px 11px;
- border:1px solid var(--sem-border);
- border-radius:9px;
- background:var(--sem-surface);
- color:var(--sem-navy);
+ gap:12px 20px;
+ margin:0 0 18px;
+ padding:14px 16px;
+ border-inline-start:4px solid var(--sem-green-bright);
+ border-radius:12px;
+ background:var(--sem-navy);
+ color:white;
 }
-.lead-contact-card p{margin:0;font-size:13px;line-height:1.35}
+.lead-contact-card .lead-contact-identity{display:grid;justify-items:start;gap:3px;margin:0;font-size:14px;line-height:1.35}
+.lead-contact-name{font-size:22px;line-height:1.12;font-weight:800}
+.lead-contact-role{font-size:15px;font-weight:750}
+.lead-contact-experience{display:inline-flex;align-items:baseline;gap:4px;margin-top:3px;padding:3px 8px;border-radius:6px;background:var(--sem-green-surface);color:var(--sem-green)}
+.lead-contact-experience strong{font-size:16px;font-weight:800}
 .lead-contact-actions{display:flex;align-items:center;gap:7px}
-.lead-contact-phone{color:var(--sem-green);font-size:15px;font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
-.lead-messenger{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--sem-navy);color:white}
-.lead-messenger:hover{background:var(--sem-blue)}
-.lead-messenger-telegram{background:var(--sem-blue)}
-.lead-messenger-telegram:hover{background:var(--sem-navy)}
+.lead-contact-phone{color:white;font-size:15px;font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.lead-messenger{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--sem-blue);border-radius:8px;background:var(--sem-blue);color:white}
+.lead-messenger:hover{border-color:var(--sem-green-bright)}
+.lead-contact-card a:focus-visible{outline-color:var(--sem-green-bright)}
 .lead-form{display:grid;gap:12px}
 .lead-form .lead-selection{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--sem-border);border-radius:8px;background:var(--sem-green-surface);color:var(--sem-navy);cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;line-height:1.35}
 .lead-form .lead-selection input{flex:none;width:20px;min-width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--sem-green);cursor:pointer}
@@ -375,8 +378,8 @@ body:has(.lead-popup[open]){overflow:hidden}
  .lead-form-compact .lead-button{width:min(100%,360px);justify-self:center}
  .lead-form :is(.privacy-notice,[role=alert]),.lead-form:not(.lead-form-project) :is(.lead-comment,.lead-button){grid-column:1 / -1}
  .lead-contact-intro{font-size:18px;font-weight:650;margin-bottom:12px}
- .lead-contact-card{padding:10px 14px}
- .lead-contact-card p,.lead-contact-phone{font-size:16px}
+ .lead-contact-card{padding:16px 18px}
+ .lead-contact-phone{font-size:16px}
  .home-root [data-section=hero]{padding-top:89px;z-index:8}
  .home-root [data-section=hero] header{
   position:fixed;
