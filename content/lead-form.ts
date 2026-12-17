@@ -3,7 +3,7 @@ export type LeadPower=(typeof leadPowers)[number];
 export const leadObjects=['Виробництво або склад','ТЦ або торгівля','Медзаклад','Готель або ресторан','ОСББ або житловий комплекс','Інше'] as const;
 export const leadFormTitle='Залиште заявку';
 export const catalogPopupId='catalog-calculation';
-export type CatalogLead={model?:string;source?:'banner'};
+export type CatalogLead={model?:string;source?:'banner';needsSelection?:boolean};
 export const leadFieldSets={
  project:['object'],
  contact:[],

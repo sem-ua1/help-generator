@@ -9,12 +9,14 @@ import {generatorDetails,manufacturerCountries} from '../../content/generator-pr
 import {ranges} from '../../content/site';
 import {catalogModelCount} from '../../content/catalog';
 import {catalogPopupId} from '../../content/lead-form';
+import {cardPreview,type CardPreview} from '../../content/card-preview';
 import {CatalogOffer} from './catalog-offer';
 import {ModelCard} from './model-card';
 import {InstallationTimeline} from './installation-timeline';
 import {LeadForm} from '../lead-form';
 import {LeadPopup} from '../lead-popup';
 import './range.css';
+import './card-preview.css';
 
 const coverNames=['C17 D5','G45QS','HSF-110 T5','DE220E0'];
 const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
@@ -71,13 +73,16 @@ export default function Catalog({band='',title='Підберемо ідеаль�
       <section className="range-body range-installation-catalog">
         <h2>Моделі з нашого каталогу</h2>
         <p className="range-catalog-intro">Продемонстровано лише декілька популярних моделей. У підборі — <strong>{catalogModelCount} моделей</strong> провідних брендів.</p>
-        <div className="pick-grid">{examples.map((m,position)=><Fragment key={m.brand+m.name}>
+        <div className="pick-grid">{examples.map((m,position)=>{
+          const preview=band==='50-150-kvt'?(cardPreview as Readonly<Record<string,CardPreview>>)[m.name]:undefined;
+          return <Fragment key={m.brand+m.name}>
           <ModelCard code={m.name} manufacturer={m.brand}
             country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]}
+            preview={preview} use={m.use||preview?.use}
             photo={<GeneratorPhoto model={m} compact/>} detailPhoto={<GeneratorPhoto model={m}/>}/>
           {position===2&&<CatalogOffer layout="desktop"/>}
           {position===3&&<CatalogOffer layout="mobile"/>}
-        </Fragment>)}
+        </Fragment>})}
         </div>
       </section>
       <div className="range-body installation-lead"><LeadForm fields="contact" defaultPower={defaultPower} compact/></div>

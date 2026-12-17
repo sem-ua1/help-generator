@@ -25,7 +25,11 @@ export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka',catalog=
       if(link?.getAttribute('href')!==target||!modal) return;
       event.preventDefault();
       if(modal.open) return;
-      if(catalog)setCatalogLead({model:link.dataset.model,source:link.dataset.source==='banner'?'banner':undefined});
+      if(catalog)setCatalogLead({
+        model:link.dataset.model,
+        source:link.dataset.source==='banner'?'banner':undefined,
+        needsSelection:link.dataset.selection==='yes',
+      });
       modal.showModal();
       if(catalog)modal.querySelector<HTMLInputElement>('input[name="name"]')?.focus({preventScroll:true});
     }

@@ -58,7 +58,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
     if(pageInput.current) pageInput.current.value=page;
     data.set('page',page);
     data.set('name',name);
-    if(asksForSelection) data.set('need_selection',data.has('need_selection')?'yes':'no');
+    if(asksForSelection) data.set('need_selection',data.has('need_selection')||catalogLead?.needsSelection?'yes':'no');
     const values=Object.fromEntries(data);
     locked.current=true;
     setPending(true);

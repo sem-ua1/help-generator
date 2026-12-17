@@ -109,7 +109,7 @@ try{
     return parseFloat(count.fontSize)>parseFloat(text.fontSize)&&
       (!desktop||(node.clientHeight<=parseFloat(text.lineHeight)+1&&node.scrollWidth<=node.clientWidth));
    },width===1440));
-   assert.ok(!(await page.locator('main').innerText()).includes('грн'));
+   assert.equal(await models.locator('.model-preview-price').count(),index===2?6:0);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await models.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));
    const popup=page.locator('#catalog-calculation');
@@ -119,8 +119,9 @@ try{
     const dialog=page.getByRole('dialog',{name:model});
     assert.equal(await dialog.locator('.model-spec-list li').count(),4);
     assert.ok((await dialog.locator('.model-technical-note').innerText()).length>12);
-    const calculation=dialog.getByRole('link',{name:'Провести підбір та прорахувати монтаж',exact:true});
+    const calculation=dialog.getByRole('link',{name:index===2?'Прорахувати цю модель з монтажем':'Провести підбір та прорахувати монтаж',exact:true});
     assert(await calculation.evaluate(node=>node.scrollWidth<=node.clientWidth&&node.scrollHeight<=node.clientHeight&&node.offsetWidth===node.parentElement.clientWidth));
+    if(index===2)assert.equal(await dialog.getByRole('link',{name:'Допоможіть підібрати генератор'}).count(),1);
     await calculation.click();
     await dialog.waitFor({state:'hidden'});
     await popup.waitFor();

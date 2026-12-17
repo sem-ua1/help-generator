@@ -1,0 +1,47 @@
+.pick-details .model-preview-price{margin:0;color:var(--sem-green);font-size:clamp(14px,1.6vw,21px);font-weight:800}
+.model-details-dialog[data-layout]{width:min(1060px,calc(100% - 24px))}
+.model-details-dialog[data-layout] .model-dialog-overview{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.model-details-dialog[data-layout] .model-dialog-photo{position:relative;grid-row:span 2;min-height:300px;background:var(--sem-surface)}
+.model-details-dialog[data-layout] .model-dialog-photo .generator-photo{min-height:0}
+.model-details-dialog[data-layout] .model-dialog-photo img{object-fit:cover}
+.model-details-dialog[data-layout] .preview-photo-power{position:absolute;bottom:14px;left:14px;padding:7px 12px;border-radius:8px;background:var(--sem-navy);color:white;font-weight:800}
+.preview-model-fit{padding:16px 18px;border:1px solid var(--sem-border);border-radius:12px}
+.preview-model-fit p:last-child{margin-bottom:0}
+.preview-installation{color:var(--sem-muted)}
+.preview-quote{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;align-items:center;margin-top:18px;padding:17px 18px;border:1px solid var(--sem-border);border-radius:12px;background:var(--sem-surface)}
+.preview-quote-price p{margin:0 0 4px;font-size:13px}
+.preview-quote-price .preview-price-value{color:var(--sem-navy);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.15}
+.preview-price-source{color:var(--sem-green);font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.preview-quote-actions{display:grid;gap:8px}
+.preview-quote-actions .preview-quote-secondary{color:var(--sem-green);background:white;border:1px solid var(--sem-green);text-wrap:balance}
+.preview-quote-actions .preview-quote-secondary:hover{background:var(--sem-green-surface)}
+
+.model-details-dialog[data-layout="panorama"] .model-dialog-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+.model-details-dialog[data-layout="panorama"] .model-dialog-photo{grid-column:1 / -1;grid-row:auto;min-height:0;aspect-ratio:2.55/1}
+.model-details-dialog[data-layout="panorama"] .model-dialog-photo img{object-position:center 55%}
+.model-details-dialog[data-layout="panorama"] .model-description{background:white;border:1px solid var(--sem-border)}
+
+.model-details-dialog[data-layout="specification"] .model-dialog-overview{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.model-details-dialog[data-layout="specification"] .model-dialog-photo{grid-column:2;grid-row:1 / 3}
+.model-details-dialog[data-layout="specification"] .model-description{grid-column:1;grid-row:1;background:white;border:1px solid var(--sem-border)}
+.model-details-dialog[data-layout="specification"] .preview-model-fit{grid-column:1;grid-row:2;background:var(--sem-green-surface)}
+.model-details-dialog[data-layout="specification"] .model-dialog-photo img{object-fit:contain}
+
+.model-details-dialog[data-layout="editorial"]{background:var(--sem-navy);color:white}
+.model-details-dialog[data-layout="editorial"] :is(.model-dialog-title,.model-spec-title,.preview-price-value){color:white}
+.model-details-dialog[data-layout="editorial"] :is(.model-dialog-brand,.preview-installation){color:var(--sem-border)}
+.model-details-dialog[data-layout="editorial"] :is(.model-description,.preview-model-fit,.preview-quote){background:var(--sem-blue);border:0}
+.model-details-dialog[data-layout="editorial"] .model-spec-list li::marker{color:var(--sem-green-bright)}
+.model-details-dialog[data-layout="editorial"] .preview-price-source{color:white}
+.reference .model-details-dialog[data-layout="editorial"] .model-calculation{background:var(--sem-green-bright);color:var(--sem-navy)}
+
+@media(max-width:768px){
+ .model-details-dialog[data-layout] .model-dialog-overview{grid-template-columns:minmax(0,1fr);gap:10px}
+ .model-details-dialog[data-layout] .model-dialog-photo{grid-column:1;grid-row:1;min-height:0;aspect-ratio:16/10}
+ .model-details-dialog[data-layout] .model-dialog-photo .generator-photo{height:100%;aspect-ratio:auto}
+ .model-details-dialog[data-layout] .model-description{grid-row:2}
+ .model-details-dialog[data-layout] .preview-model-fit{grid-row:3;padding:12px}
+ .model-details-dialog[data-layout="panorama"] .model-dialog-photo{aspect-ratio:2/1}
+ .model-details-dialog[data-layout="specification"] .model-dialog-photo{aspect-ratio:4/3}
+ .preview-quote{grid-template-columns:1fr;gap:12px;padding:12px}
+}
