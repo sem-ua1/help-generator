@@ -44,7 +44,7 @@ export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka',catalog=
       <button type="button" className="lead-popup-close" aria-label="Закрити форму" onClick={()=>dialog.current?.close()}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
-      <LeadForm id="lead-popup-form" fields={fields} defaultPower={defaultPower} submitLabel={submitLabel} withComment={withComment} catalogLead={catalogLead}/>
+      <LeadForm id={catalog?id+"-form":"lead-popup-form"} fields={fields} defaultPower={defaultPower} submitLabel={submitLabel} withComment={withComment} catalogLead={catalogLead}/>
     </div>
   </dialog>;
 }

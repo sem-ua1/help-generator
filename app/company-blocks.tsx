@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import {aboutCompanyText} from '../content/site';
 
 const reasons=[
   [<>1 рік сервісу та гарантії <strong className="company-free-service">безкоштовно</strong></>,'M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3zM8.5 12l2.5 2.5 4.5-5'],
@@ -24,7 +25,7 @@ export function AboutHelpGenerator({page=false}:{page?:boolean}){
     </div>
     <div>
       {page?<h1>Про нас</h1>:<h2>Про нас</h2>}
-      <p>Вже понад 20 років працюємо у сфері резервного живлення. Власні інженери ведуть об’єкт від підбору й підключення до діагностики та планового ТО.</p>
+      <p>{aboutCompanyText}</p>
       <dl className="company-facts"><div><dt>500+</dt><dd>реалізованих об’єктів</dd></div><div><dt>20+</dt><dd>років на ринку</dd></div></dl>
       {page?<a href="#zayavka">Підібрати генератор →</a>:<a href="/pro-nas">Більше про нас →</a>}
     </div>

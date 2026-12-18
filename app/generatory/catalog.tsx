@@ -9,7 +9,7 @@ import {generatorDetails,manufacturerCountries} from '../../content/generator-pr
 import {ranges} from '../../content/site';
 import {catalogModelCount} from '../../content/catalog';
 import {catalogPopupId} from '../../content/lead-form';
-import {cardPreview,type CardPreview} from '../../content/card-preview';
+import {getGeneratorCard} from '../../content/card-preview';
 import {CatalogOffer} from './catalog-offer';
 import {ModelCard} from './model-card';
 import {InstallationTimeline} from './installation-timeline';
@@ -23,11 +23,18 @@ const covers=coverNames.map(name=>selection.find(model=>model.name===name)!);
 const firstCatalogCover=selection.find(model=>model.brand==='HIMOINSA'&&model.name==='HSY-20 T5')!;
 const largeRangeCover='/images/ranges/cat-150-plus-original.webp';
 
-function GeneratorPhoto({model,cover=false,compact=false}:{model:(typeof selection)[number];cover?:boolean;compact?:boolean}){
+function GeneratorPhoto({model,cover=false,compact=false,image}:{model:(typeof selection)[number];cover?:boolean;compact?:boolean;image?:string}){
   const detailedPhoto=model.name==='HSY-50 T5'||model.name==='HFW-310 T5';
   return <div className={!cover&&model.studioPhoto?'generator-photo generator-photo--studio':'generator-photo'}>
-    <Image className={detailedPhoto?'catalog-enhanced-photo':undefined} src={model.image} alt={model.brand+' '+model.name} fill quality={detailedPhoto?92:undefined} sizes={cover?'(max-width: 900px) 45vw, 22vw':compact?'(max-width: 1000px) 45vw, 30vw':'(max-width: 768px) 90vw, 500px'}/>
+    <Image className={detailedPhoto?'catalog-enhanced-photo':undefined} src={image||model.image} alt={model.brand+' '+model.name} fill quality={detailedPhoto||image?92:undefined} sizes={cover?'(max-width: 900px) 45vw, 22vw':compact?'(max-width: 1000px) 45vw, 30vw':'(max-width: 768px) 90vw, 500px'}/>
   </div>;
+}
+
+function GeneratorCard({model}:{model:(typeof selection)[number]}){
+  const card=getGeneratorCard(model);
+  return <ModelCard code={model.name} manufacturer={model.brand}
+    country={manufacturerCountries[model.brand]} kw={model.kw} detail={generatorDetails[model.name]} card={card}
+    photo={<GeneratorPhoto model={model} image={card.photo} compact/>}/>;
 }
 
 export default function Catalog({band='',title='Підберемо ідеальний генератор під ваш об’єкт',children}:{band?:string;title?:string;children?:React.ReactNode}){
@@ -66,20 +73,17 @@ export default function Catalog({band='',title='Підберемо ідеаль�
         </a>;
       })}</div>
       <details className="selection-index"><summary>Каталог підбору · {catalogModelCount} моделей</summary>
-        <ul>{sortedSelection.map(m=><li key={m.brand+m.name}>{m.brand} {m.name} · {manufacturerCountries[m.brand]} · {m.kw.toLocaleString('uk-UA')} кВт</li>)}</ul>
+        <div className="pick-grid selection-model-grid">{sortedSelection.map(model=><GeneratorCard key={model.brand+model.name} model={model}/>)}</div>
       </details>
       <p className="selection-summary">У каталозі підбору {catalogModelCount} моделей провідних брендів. Проконсультуємо, підберемо генератор під ваш об’єкт і додатково прорахуємо монтаж.</p>
+      <LeadPopup id={catalogPopupId} fields="contact" catalog/>
     </section>:<>
       <section className="range-body range-installation-catalog">
         <h2>Моделі з нашого каталогу</h2>
-        <p className="range-catalog-intro">Продемонстровано лише декілька популярних моделей. У підборі — <strong>{catalogModelCount} моделей</strong> провідних брендів.</p>
+        <p className="range-catalog-intro">Тут представлено лише кілька популярних моделей. Підберемо генератор під навантаження вашого об’єкта з <strong>{catalogModelCount} моделей</strong> у нашому каталозі.</p>
         <div className="pick-grid">{examples.map((m,position)=>{
-          const preview=band==='50-150-kvt'?(cardPreview as Readonly<Record<string,CardPreview>>)[m.name]:undefined;
           return <Fragment key={m.brand+m.name}>
-          <ModelCard code={m.name} manufacturer={m.brand}
-            country={manufacturerCountries[m.brand]} kw={m.kw} detail={generatorDetails[m.name]}
-            preview={preview} use={m.use||preview?.use}
-            photo={<GeneratorPhoto model={m} compact/>} detailPhoto={<GeneratorPhoto model={m}/>}/>
+          <GeneratorCard model={m}/>
           {position===2&&<CatalogOffer layout="desktop"/>}
           {position===3&&<CatalogOffer layout="mobile"/>}
         </Fragment>})}

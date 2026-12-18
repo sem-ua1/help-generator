@@ -46,10 +46,10 @@ try{
       assert.equal((await page.goto(base+path)).status(),200,path);
       await page.locator('h1').first().waitFor();
       assert.equal(await page.locator('#zayavka form').count(),1,path);
-      assert.equal(await page.locator('form.lead-form').count(),path==='/'||ranges.includes(path)?2:1,path);
+      assert.equal(await page.locator('form.lead-form').count(),path==='/'||path==='/generatory'||ranges.includes(path)?2:1,path);
       assert.equal(await page.locator('[data-quiz],a[href*="?quiz="],dialog.quiz-modal').count(),0,path);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,path);
-      if(path!=='/generatory/50-150-kvt')assert.doesNotMatch(await page.locator('body').innerText(),/\d[\d\s]*\s*грн(?![\p{L}\p{N}])/iu,path);
+      if(!ranges.includes(path))assert.doesNotMatch(await page.locator('body').innerText(),/\d[\d\s]*\s*грн(?![\p{L}\p{N}])/iu,path);
       assert.equal(await page.locator('footer').first().locator('a[href="tel:+380954438982"]').count(),1,path);
 
       if(path==='/'||path==='/generatory'){

@@ -72,8 +72,9 @@
     "name": "C22 D5",
     "kw": 16,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c22-d5-673719",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/C22-D5.webp",
+    "use": "",
+    "photoSource": "https://energopoint.com.ua/img/products/vatra/p/4125-0.jpg"
   },
   {
     "brand": "Cummins",
@@ -88,15 +89,16 @@
     "name": "C33 D5",
     "kw": 24,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c33-d5-7e9664",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/C33-D5.webp",
+    "use": "",
+    "photoSource": "https://energopoint.com.ua/img/products/vatra/p/4151-0.jpg"
   },
   {
     "brand": "Cummins",
     "name": "C38 D5",
     "kw": 28,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c38-d5-0dcb6d",
-    "image": "",
+    "image": "/images/ranges/showcase/C38-D5.webp",
     "use": ""
   },
   {
@@ -140,7 +142,7 @@
     "name": "C110 D5",
     "kw": 80,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c110-d5-199ce3",
-    "image": "",
+    "image": "/images/ranges/showcase/C110-D5.webp",
     "use": ""
   },
   {
@@ -156,7 +158,7 @@
     "name": "C170D5",
     "kw": 126,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c170d5-e800b4",
-    "image": "",
+    "image": "/images/ranges/showcase/C170D5.webp",
     "use": ""
   },
   {
@@ -164,7 +166,7 @@
     "name": "C200 D5e",
     "kw": 146,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c200-d5e-ae147f",
-    "image": "",
+    "image": "/images/ranges/showcase/C200-D5e.webp",
     "use": ""
   },
   {
@@ -190,7 +192,7 @@
     "name": "C330 D5",
     "kw": 240,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c330-d5-b5d255",
-    "image": "",
+    "image": "/images/ranges/showcase/C330-D5.webp",
     "use": ""
   },
   {
@@ -198,7 +200,7 @@
     "name": "C400 D5",
     "kw": 288,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c400-d5-c10e50",
-    "image": "",
+    "image": "/images/ranges/showcase/C400-D5.webp",
     "use": ""
   },
   {
@@ -206,7 +208,7 @@
     "name": "C450 D5",
     "kw": 320,
     "source": "https://energopoint.com.ua/product/dizelna-elektrostanciia-cummins-c450-d5-cb4add",
-    "image": "",
+    "image": "/images/ranges/showcase/C450-D5.webp",
     "use": ""
   },
   {
@@ -324,8 +326,9 @@
     "name": "HSY-30 T5",
     "kw": 24,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_30_t5_20_kva_8-bwo/",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/HSY-30-T5.webp",
+    "use": "",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/5668cde7-65cd-11ed-877c-6805ca015069_20261210145029.jpg"
   },
   {
     "brand": "HIMOINSA",
@@ -357,16 +360,18 @@
     "name": "HSF-60 T5",
     "kw": 48,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hsy_25_t5_63_60_kvt_yg8j-/",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/HSF-60-T5.webp",
+    "use": "",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/273e9e6e-0cb7-11f1-87b9-6805ca015069_20260814133612.jpg"
   },
   {
     "brand": "HIMOINSA",
     "name": "HFW-60 T5",
     "kw": 48,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_60_t5_50_48_kvt_rqmhl/",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/HFW-60-T5.webp",
+    "use": "",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/32f2b3a6-5624-11ef-8793-6805ca015069_20240916171526.jpg"
   },
   {
     "brand": "HIMOINSA",
@@ -383,8 +388,9 @@
     "name": "HFW-100 T5",
     "kw": 80,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_85_t5_73_68_kvt_l-ptr/",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/HFW-100-T5.webp",
+    "use": "",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/28766ac2-563b-11ef-8793-6805ca015069_20261210144048.jpg"
   },
   {
     "brand": "HIMOINSA",
@@ -415,8 +421,9 @@
     "name": "HFW-245 T5",
     "kw": 200,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_245_t5_220_200_kvt_l1pop/",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/HFW-245-T5.webp",
+    "use": "",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/711ceaec-565f-11ef-8793-6805ca015069_20240912110859.jpg"
   },
   {
     "brand": "HIMOINSA",
@@ -441,7 +448,8 @@
     "name": "HFW-600 T5",
     "kw": 478,
     "source": "https://pack-trade.com/uk/nproduct/dizelnyy_generator_himoinsa_hfw_600_t5_525_478_kvt_bwjxx/",
-    "image": "",
-    "use": ""
+    "image": "/images/ranges/showcase/HFW-600-T5.webp",
+    "use": "",
+    "photoSource": "https://pack-trade.com/partsimage/parts_products/large/704cb054-5880-11ef-8793-6805ca015069_20261211123915.jpg"
   }
 ]

@@ -39,3 +39,5 @@ export const attributionKeys = ['utm_source','utm_medium','utm_campaign','utm_te
 export function validPhone(value: string) { return /^\+380\d{9}$/.test(value); }
 export const contacts={accounts:'+380954438982',accountsLabel:'+38 095 443 89 82',email:'elektro2019@ukr.net',address:'Ужгород, вул. Вілмоша Ковача, 15',hours:'Пн–Пт 9:00–18:00 · Сб 9:00–15:00'};
 
+
+export const aboutCompanyText = 'Вже понад 20 років працюємо у сфері резервного живлення. Власні інженери ведуть об’єкт від підбору й підключення до діагностики та планового ТО.';

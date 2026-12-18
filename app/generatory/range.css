@@ -261,7 +261,6 @@ html:has(.catalog-lead-popup[open],.model-details-dialog[open]){overflow:hidden}
  .range-installation-catalog .pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:1100px){
- .range-installation-catalog > .range-catalog-intro{white-space:nowrap}
 }
 @media(min-width:769px) and (max-width:1000px){
  .range-timeline ol{grid-template-columns:repeat(3,minmax(0,1fr))}

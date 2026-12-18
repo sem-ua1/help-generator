@@ -95,8 +95,12 @@ export async function POST(request: Request) {
     const pathname=new URL(page).pathname.replace(/\/$/,'')||'/';
     const service=pathname==='/servis';
     const range=bands.findIndex(band=>pathname==='/generatory/'+band);
-    const requiresObject=!service&&range<0;
-    if(data.model!==undefined&&(range<0||!rangeCatalogModels(range).some(model=>model.brand+' '+model.name===data.model)))return fail(422);
+    const catalogIndex=pathname==='/generatory';
+    const requiresObject=!service&&range<0&&!(catalogIndex&&data.model!==undefined);
+    if(data.model!==undefined){
+      const availableModels=catalogIndex?selection:range>=0?rangeCatalogModels(range):[];
+      if(!availableModels.some(model=>model.brand+' '+model.name===data.model))return fail(422);
+    }
     if(data.source!==undefined&&(range<0||data.source!=='banner'||data.model!==undefined))return fail(422);
     if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
        (data.power!==undefined&&!leadPowers.includes(data.power))||
@@ -198,6 +202,3 @@ export async function POST(request: Request) {
     delivery:deliveries.map(({name, ok, httpStatus, telegramCode, reason}) => ({name, ok, httpStatus, telegramCode, reason})),
   });
 }
-
-
-
