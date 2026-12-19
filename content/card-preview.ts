@@ -39,15 +39,13 @@ const showcase: Readonly<Partial<Record<string,readonly [file:string, ratio:stri
   'C150 D5':['C150-D5','2 / 1'],
 };
 
-export function getGeneratorCard(model:{name:string;image:string;fuel?:string}){
+export function getGeneratorCard(model:{name:string;image:string}){
   const featured=showcase[model.name];
   return {
     photo:featured?'/images/ranges/showcase/'+featured[0]+'.webp':model.image,
     mobileRatio:featured?.[1]??'4 / 3',
     preserveFrame:!featured||featured[1]==='2 / 1',
     price:prices[model.name],
-    usedQuote:model.name==='F35-1',
-    fuel:model.fuel==='газ'?'Газ':'Дизель',
     example:generatorExamples[model.name],
   };
 }

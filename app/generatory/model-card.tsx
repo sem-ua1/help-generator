@@ -3,7 +3,8 @@
 import {useId,useRef} from 'react';
 import Image from 'next/image';
 import {aboutCompanyText,phone,phoneLabel,telegramUrl} from '../../content/site';
-import {catalogPopupId} from '../../content/lead-form';
+import {formatPrice} from '../../content/power-quiz';
+import {QuizTrigger,useOpenQuiz} from './power-quiz';
 import type {GeneratorCard} from '../../content/card-preview';
 import {ProductPhoto} from './product-photos';
 
@@ -16,36 +17,33 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card}:{
   const dialog=useRef<HTMLDialogElement>(null);
   const titleId=useId();
   const model=manufacturer+' '+code;
-  const equipment=card.fuel==='Газ'?'Газовий':'Дизельний';
-  const power=formatKw(kw)+' кВт';
-  const price=card.price?'від '+card.price.toLocaleString('uk-UA')+' грн':'Ціна за запитом';
-  const priceLabel=card.usedQuote?'Орієнтир за вживане обладнання':'Орієнтовна ціна обладнання';
+  const power=formatKw(kw)+'\u00a0кВт';
+  const price=formatPrice(card.price);
   const total=card.example.loads.reduce((sum,[,load])=>sum+load,0);
-  const leadLink={
-    href:'#'+catalogPopupId,
-    'data-model':model,
-    'aria-haspopup':'dialog' as const,
-    onClick:()=>dialog.current?.close(),
+  const selected={name:model,kw,photo:card.photo,price:card.price};
+  const openQuiz=useOpenQuiz();
+  const requestQuote=()=>{
+    dialog.current?.close();
+    openQuiz({source:'card',model:selected});
   };
 
   return <article className="pick-model model-card model-card-preview">
     <div className="model-preview-photo">{photo}</div>
     <div className="pick-details">
-      <small>{manufacturer} · {country}</small>
-      <h3><button type="button" className="model-title-trigger" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>{model}</button></h3>
+      <h3><button type="button" className="model-title-trigger" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>{model}</button> <span className="model-country">{country}</span></h3>
       <p className="model-spec" data-kw={kw}>{power}</p>
-      <ul className="model-features" role="list"><li>{equipment}</li><li>Трифазний</li></ul>
-      <p className="model-preview-price">{card.price&&<span>{priceLabel}</span>}<strong>{price}</strong></p>
-      <strong className="model-warranty">+ 1 рік ТО безкоштовно при монтажі</strong>
+      <p className="model-preview-price">{card.price&&<span>Орієнтовна ціна</span>}<strong>{price}</strong></p>
+      <strong className="model-warranty">+1 рік ТО безкоштовно при монтажі</strong>
+      <QuizTrigger source="card" model={selected} className="lead-button model-quote-trigger">Ціна під ключ</QuizTrigger>
       <span className="model-card-more" aria-hidden="true">Детальніше <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
     </div>
     <dialog ref={dialog} className="model-dialog model-details-dialog" data-layout="product" aria-labelledby={titleId}
       onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
       <div className="model-dialog-panel">
         <div className="model-dialog-head">
-          <div>
-            <p className="model-dialog-brand">{equipment} генератор · {country}</p>
+          <div className="model-dialog-identity">
             <p id={titleId} className="model-dialog-title">{model}</p>
+            <span className="model-country">{country}</span>
           </div>
           <button type="button" aria-label="Закрити картку" onClick={()=>dialog.current?.close()}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -58,36 +56,26 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card}:{
               <div className="model-spec-heading">
                 <p className="model-spec-title">Характеристики</p>
                 <div className="preview-quote-price">
-                  {card.price&&<p>{priceLabel}</p>}
-                  <a className="preview-price-value" {...leadLink}>{price}</a>
+                  <button type="button" className="preview-price-value" aria-haspopup="dialog" onClick={requestQuote}>{price}</button>
                 </div>
               </div>
               <ul className="model-spec-list">
                 <li><span>Номінальна потужність</span><strong>{power}</strong></li>
-                <li><span>Паливо</span><strong>{card.fuel}</strong></li>
-                <li><span>Підключення</span><strong>3 фази</strong></li>
-                {detail&&<li className="model-technical-note">{detail}</li>}
+                {detail&&<li className="model-technical-note">{detail.replace(/(\d)\s+(кВт|кВА|Гц|л\/год|л)(?=$|[\s,.])/g,(_,value,unit)=>value+'\u00a0'+unit)}</li>}
               </ul>
             </div>
+            <p className="preview-service">Проведемо монтаж та надамо 1&nbsp;рік гарантії та ТО&nbsp;<strong>безкоштовно</strong></p>
+            <button type="button" className="lead-button model-calculation" aria-haspopup="dialog" onClick={requestQuote}>Ціна під ключ <span aria-hidden="true">→</span></button>
             <section className="preview-model-fit" aria-label="Кому підійде">
               <p className="model-spec-title">Кому підійде</p>
               <p>{card.example.site}.</p>
               <div className="preview-load">
-                <p className="preview-load-heading"><strong>Одночасне робоче навантаження</strong><span>Приклад · {formatKw(total)} кВт</span></p>
-                <ul className="preview-loads">{card.example.loads.map(([equipment,load])=><li key={equipment}>{equipment} — {formatKw(load)} кВт</li>)}</ul>
+                <p className="preview-load-heading"><strong>Одночасне робоче навантаження</strong><span>Приклад · {formatKw(total)+'\u00a0кВт'}</span></p>
+                <ul className="preview-loads">{card.example.loads.map(([equipment,load])=><li key={equipment}>{equipment} — {formatKw(load)+'\u00a0кВт'}</li>)}</ul>
                 <p className="preview-load-note">Для підбору перевіримо пускові кВА, розподіл навантаження по фазах і фактичне споживання.</p>
               </div>
             </section>
-            <div className="preview-conversion">
-              <p className="preview-service">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg>
-                <span>При монтажі надаємо <strong>1 рік гарантії та ТО безкоштовно</strong></span>
-              </p>
-              <div className="preview-quote-actions">
-                <a className="lead-button model-calculation" {...leadLink}>Прорахувати цю модель з монтажем <span aria-hidden="true">→</span></a>
-                <a className="lead-button preview-quote-secondary" {...leadLink} data-selection="yes">Допоможіть підібрати генератор</a>
-              </div>
-            </div>
+            <button type="button" className="lead-button preview-quote-secondary" aria-haspopup="dialog" onClick={requestQuote}>Допоможіть підібрати генератор</button>
           </div>
           <aside className="model-company" aria-label="Контакти Help Generator">
             <div className="model-company-intro">

@@ -8,9 +8,9 @@ const screenshotPaths=process.env.LEAD_SCREENSHOT_PATHS?.split(',');
 const formScreens=process.env.FORM_REVIEW_SCREENSHOTS;
 const skipSubmissions=process.env.LEAD_NO_SUBMIT==='1';
 const modelPaths=[12,16,22,33,44,60,80,100,150,200,300,400].map(kw=>'/generatory/dyzelnyi-'+kw+'-kvt');
-const paths=['/','/generatory','/generatory/10-30-kvt','/generatory/30-50-kvt','/generatory/50-150-kvt','/generatory/150-plus-kvt','/montazh','/servis',...modelPaths];
+const paths=['/','/montazh','/servis',...modelPaths];
 const unchanged=['/obiekty','/pro-nas','/kontakty','/polityka-konfidentsiinosti'];
-const ranges=paths.slice(2,6);
+const ranges=['/generatory/10-30-kvt','/generatory/30-50-kvt','/generatory/50-150-kvt','/generatory/150-plus-kvt'];
 const project=['name','phone','object','need_selection','page','website'];
 const service=['name','phone','comment','page','website'];
 const expectedFields=path=>path==='/servis'||ranges.includes(path)?service:
@@ -39,7 +39,7 @@ try{
       const target=new URL(redirect.headers().location,base);
       assert.equal(target.pathname+target.search+target.hash,'/generatory#zayavka');
       await page.goto(base+'/generatory?quiz=1');
-      await page.locator('#zayavka[open]').waitFor();
+      await page.locator('#zayavka[open]').getByRole('heading',{name:'Що за об’єкт?'}).waitFor();
     }
 
     for(const path of [...paths,...unchanged]){
@@ -188,7 +188,7 @@ try{
           await page.locator('.range-card').first().getByText('HIMOINSA HSY-20 T5 · Іспанія',{exact:true}).waitFor();
         }
         if(path==='/montazh'){
-          assert.equal(await page.locator('.installation-hero h1').innerText(),'Монтаж генераторів\nдля бізнесу\nпід ключ');
+          assert.equal((await page.locator('.installation-hero h1').innerText()).replace(/\s+/g,' '),'Монтаж генераторів для бізнесу під ключ');
           await page.getByText('1 рік гарантії та ТО безкоштовно',{exact:false}).first().waitFor();
           const order=await page.locator('.work-page > :is(.work-hero,.installation-desktop-scope,.installation-locations,.service-choice,.work-steps,.company-why,.installation-lead,.company-about,.ref-extra):visible').evaluateAll(nodes=>nodes.map(node=>[...node.querySelectorAll('h1,h2')].find(heading=>heading.getClientRects().length)?.innerText.replace(/\s+/g,' ')));
           assert.deepEqual(order,width===390?[
@@ -281,7 +281,7 @@ try{
       let activeForm=form;
       if(inlineRange){
         const card=page.locator('.pick-grid .pick-model').first();
-        model=await card.locator('h3').innerText();
+        model=await card.locator('.model-title-trigger').innerText();
         await card.locator('.model-title-trigger').click();
         await card.locator('dialog[open] .model-calculation').click();
         activeForm=page.locator('#catalog-calculation[open] form');

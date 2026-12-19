@@ -1,3 +1,4 @@
+import {acceptsQuizPower,quizChannels,quizLoads,quizNeeds,quizObjects,quizSources} from '../../../content/power-quiz';
 import {leadObjects,leadPowers} from '../../../content/lead-form';
 import selection from '../../../content/selection.json';
 import {rangeCatalogModels} from '../../../content/range-catalog';
@@ -13,7 +14,7 @@ const telegramRecipients = [
 
 const leadBackupKeys = [
   'flow', 'phone', 'name', 'channel', 'region', 'object', 'load', 'power',
-  'avr', 'fuel', 'when', 'model', 'source', 'request', 'issue', 'address', 'intent', 'comment', 'need_selection',
+  'avr', 'fuel', 'when', 'model', 'source', 'request', 'issue', 'address', 'intent', 'comment', 'need_selection', 'need', 'quiz_source',
 ];
 
 const fieldLabels: Record<string, string> = {
@@ -88,7 +89,35 @@ export async function POST(request: Request) {
   let title = 'Підбір генератора';
   let fallbackPage = '/';
   const fields: string[] = [];
-  if(data.flow==='lead-form'){
+  if(data.flow==='catalog-quiz'){
+    if(typeof data.page!=='string'||data.page.length>300)return fail(422);
+    const page=sourcePage(request,'',data.page);
+    if(!page)return fail(422);
+    const path=new URL(page).pathname.replace(/\/$/,'');
+    const range=bands.findIndex(band=>path==='/generatory/'+band);
+    if(path!=='/generatory'&&range<0)return fail(422);
+    const need=quizNeeds.find(option=>option.id===data.need);
+    if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
+      !quizObjects.some(option=>option.label===data.object)||!quizChannels.includes(data.channel)||
+      !quizSources.includes(data.quiz_source)||!need||!Array.isArray(data.loads)||!data.loads.length||
+      data.loads.length>quizLoads.length||!data.loads.every((value:unknown)=>quizLoads.some(load=>load===value))||
+      new Set(data.loads).size!==data.loads.length||(data.loads.includes(quizLoads[0])&&data.loads.length!==1))return fail(422);
+    const available=range>=0?rangeCatalogModels(range):selection;
+    const picked=available.find(model=>model.brand+' '+model.name===data.model);
+    if((data.model!==undefined&&!picked)||(data.quiz_source==='card'&&!picked)||
+      (picked&&data.power!==null)||(!picked&&data.power!==null&&!acceptsQuizPower(bands[range]??'',data.power)))return fail(422);
+    title='Квіз';
+    fallbackPage=page;
+    const power=picked?.kw??data.power;
+    data.load=data.loads.join(', ');
+    fields.push(
+      leadField('Ім’я',data.name),leadField('Канал зв’язку',data.channel),
+      leadField('Об’єкт',data.object),leadField('Що має працювати',data.load),
+      leadField('Потужність',power===null?'не знає':power+' кВт'),
+      ...(picked?[leadField('Обрана модель',picked.brand+' '+picked.name)]:[]),
+      leadField('Що потрібно',need.label),
+    );
+  }else if(data.flow==='lead-form'){
     if(typeof data.page!=='string'||data.page.length>300)return fail(422);
     const page=sourcePage(request,'',data.page);
     if(!page)return fail(422);
@@ -158,7 +187,7 @@ export async function POST(request: Request) {
   }
   if (context !== 'production') return Response.json({ok:true, mode:'demo'});
 
-  const page = data.flow==='lead-form' ? fallbackPage : sourcePage(request, fallbackPage);
+  const page = data.flow==='lead-form'||data.flow==='catalog-quiz' ? fallbackPage : sourcePage(request, fallbackPage);
   const attribution = Object.fromEntries(attributionKeys.flatMap(key => {
     const value = data.attribution?.[key];
     return typeof value === 'string' && value.trim() ? [[key, value]] : [];
