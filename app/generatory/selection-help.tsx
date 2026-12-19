@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from 'react';
 import {LeadForm} from '../lead-form';
-import {helpObjects,helpLoads,unsure,validHelpPower} from '../../content/selection-help';
+import {helpObjects,helpLoads,helpPowers} from '../../content/selection-help';
 
 const icons=[
   'M3 21V10l6 3V8l7 4V3h4v18z',
@@ -14,7 +14,7 @@ const icons=[
   'M3 21V8h7v13m0-18h10v18H2m12-14h2m-2 4h2m-2 4h2',
   'M4 5h16v12H9l-5 4zM8 11h1m3 0h1m3 0h1',
 ];
-const titles=['Для якого об’єкта потрібен генератор?','Що має працювати під час відключення?','Яка орієнтовна потужність вам потрібна?'];
+const titles=['Дайте відповідь на 4 питання — ми передамо ваші дані інженеру, і він з вами зв’яжеться','Що має працювати під час відключення?','Яка орієнтовна потужність вам потрібна?'];
 
 export function SelectionHelp(){
   const dialog=useRef<HTMLDialogElement>(null);
@@ -23,9 +23,8 @@ export function SelectionHelp(){
   const [object,setObject]=useState('');
   const [load,setLoad]=useState('');
   const [power,setPower]=useState('');
-  const [known,setKnown]=useState('');
   function open(){
-    setObject('');setLoad('');setPower('');setKnown('');setStep(0);
+    setObject('');setLoad('');setPower('');setStep(0);
     dialog.current?.showModal();
     requestAnimationFrame(()=>title.current?.focus());
   }
@@ -36,17 +35,15 @@ export function SelectionHelp(){
   },[step]);
   function finishPower(value:string){setPower(value);setStep(3)}
   return <>
-    <button type="button" className="selection-float lead-button" aria-haspopup="dialog" onClick={open}>Допоможіть з підбором генератора</button>
+    <div className="selection-float" role="region" aria-label="Допомога з підбором генератора"><p><strong>Виникають складнощі з вибором генератора?</strong> <span>Проконсультуємо, визначимо потреби та допоможемо з підбором.</span></p><button type="button" className="lead-button" aria-haspopup="dialog" onClick={open}>Допоможіть з підбором генератора</button></div>
     <dialog ref={dialog} className="selection-help" aria-label="Допомога з підбором генератора" onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}>
       <div className="selection-inner">
         <header><span>Підбір генератора · {step+1} / 4</span><button aria-label="Закрити підбір" onClick={()=>dialog.current?.close()}>×</button></header>
-        {step<3&&<h2 ref={title} tabIndex={-1}>{titles[step]}</h2>}
+        {step<3&&<h2 ref={title} tabIndex={-1} className={step===0?'selection-intro':undefined}>{titles[step]}</h2>}
+        {step===0&&<p className="selection-question">Для якого об’єкта потрібен генератор?</p>}
         {step===0&&<div className="selection-sites">{helpObjects.map((name,i)=><button key={name} onClick={()=>{setObject(name);setStep(1)}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[i]}/></svg>{name}</button>)}</div>}
         {step===1&&<div className="selection-options">{helpLoads.map(answer=><button key={answer} onClick={()=>{setLoad(answer);setStep(2)}}>{answer}</button>)}</div>}
-        {step===2&&<><form onSubmit={e=>{e.preventDefault();if(validHelpPower(known+' кВт'))finishPower(known+' кВт')}}>
-          <label>Потужність, кВт<input inputMode="decimal" type="number" min="0.01" step="0.01" max="999999.99" required value={known} onChange={e=>setKnown(e.target.value)}/></label>
-          <button className="lead-button">Далі</button>
-        </form><div className="selection-options"><button onClick={()=>finishPower(unsure)}>{unsure}</button></div></>}
+        {step===2&&<div className="selection-options selection-powers">{helpPowers.map(answer=><button key={answer} onClick={()=>finishPower(answer)}>{answer}</button>)}</div>}
         {step===3&&<LeadForm id="selection-contacts" fields="contact" withComment={false} submitLabel="Надіслати заявку" catalogLead={{source:'selection_help',needsSelection:true}} selectionAnswers={{object,load,power}}/>}
         {step>0&&<button className="selection-back" onClick={()=>setStep(step-1)}>← Назад</button>}
       </div>
