@@ -19,13 +19,14 @@ function trackThenGo(event:string, fields:Record<string,unknown>, url:string) {
   setTimeout(go,1600);
 }
 
-export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,withComment=true,catalogLead,submitLabel='Запросити розрахунок'}:{
+export function LeadForm({id='zayavka',defaultPower,fields='project',compact=false,withComment=true,catalogLead,selectionAnswers,submitLabel='Запросити розрахунок'}:{
   id?:string;
   defaultPower?:LeadPower;
   fields?:LeadFieldSet;
   compact?:boolean;
   withComment?:boolean;
   catalogLead?:CatalogLead;
+  selectionAnswers?:{object:string;load:string;power:string};
   submitLabel?:string;
 }){
   const titleId=useId();
@@ -78,6 +79,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         power:defaultPower??'Не знаю',
         ...(asksForSelection&&{need_selection:values.need_selection}),
         ...(source&&{source}),
+        ...((source==='model_card'||source==='selection_help')&&{lead_source:source}),
         ...(values.model&&{model:values.model}),
       },'/dyakuyemo');
     }catch{
@@ -88,7 +90,8 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
   }
 
   return <section id={id} className={'lead-form-section'+(compact?' lead-form-compact':'')} aria-labelledby={titleId}>
-    <h2 id={titleId}>{leadFormTitle}</h2>
+    <h2 id={titleId}>{selectionAnswers?'Передаємо ваші дані нашому інженеру':leadFormTitle}</h2>
+    {selectionAnswers?<p>Залиште ім’я та номер телефону для зворотного зв’язку.</p>:<>
     <p className="lead-contact-intro">або зв’яжіться з нашим спеціалістом напряму</p>
     <div className="lead-contact-card">
       <p className="lead-contact-identity">
@@ -106,6 +109,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         </a>
       </div>
     </div>
+    </>}
     <form className={'lead-form'+(fields==='project'?' lead-form-project':'')} onSubmit={submit} aria-busy={pending}>
         <label className="lead-name">Ім’я<input name="name" type="text" autoComplete="given-name" maxLength={100} required/></label>
         <PhoneField value={phone} onChange={setPhone}/>
@@ -119,6 +123,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         </>}
       {withComment&&<label className="lead-comment">Коментар <small>(необов’язково)</small><textarea name="comment" rows={3} maxLength={700}/></label>}
       <input type="hidden" name="page" ref={pageInput} />
+      {selectionAnswers&&Object.entries(selectionAnswers).map(([key,value])=><input key={key} type="hidden" name={key} value={value}/>)}
       {catalogLead?.model&&<input type="hidden" name="model" value={catalogLead.model}/>}
       {catalogLead?.source&&<input type="hidden" name="source" value={catalogLead.source}/>}
       <input className="trap" name="website" type="text" autoComplete="off" aria-hidden="true" tabIndex={-1}/>

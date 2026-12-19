@@ -27,7 +27,7 @@ export function LeadPopup({fields,submitLabel,defaultPower,id='zayavka',catalog=
       if(modal.open) return;
       if(catalog)setCatalogLead({
         model:link.dataset.model,
-        source:link.dataset.source==='banner'?'banner':undefined,
+        source:link.dataset.source==='banner'||link.dataset.source==='model_card'?link.dataset.source:undefined,
         needsSelection:link.dataset.selection==='yes',
       });
       modal.showModal();

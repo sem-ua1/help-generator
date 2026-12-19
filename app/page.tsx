@@ -1,3 +1,4 @@
+import {InstallationTimeline} from './generatory/installation-timeline';
 import fs from 'node:fs';
 import path from 'node:path';
 import Script from 'next/script';
@@ -15,13 +16,16 @@ export default function Home(){
     .replace('[БУХГАЛТЕРІЯ_TEL]',contacts.accounts)
     .replace(/<script[\s\S]*?<\/script>/g,'').trim().replace(/^<div[^>]*>/,'').replace(/<\/div>\s*$/,'');
   const [services,afterServices]=body.split('<!-- existing-generator -->');
+  const [hero,serviceList]=services.split('<!-- turnkey -->');
   const [progress,footer]=afterServices.split('<!-- lead-form -->');
   return <>
     <style>{style}</style>
     <link rel="stylesheet" href="/industrial.css"/>
     <link rel="stylesheet" href="/generator-start.css"/>
     <main className="home-root" style={{width:'100%',background:'var(--sem-surface)',color:'var(--sem-text)'}}>
-      <div className="home-fragment" dangerouslySetInnerHTML={{__html:services}}/>
+      <div className="home-fragment" dangerouslySetInnerHTML={{__html:hero}}/>
+      <InstallationTimeline/>
+      <div className="home-fragment" dangerouslySetInnerHTML={{__html:serviceList}}/>
       <AlreadyHaveGenerator/>
       <LeadPopup id="zayavka-existing" fields="project" withComment={false}/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:progress}}/>
