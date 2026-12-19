@@ -78,6 +78,7 @@ export function LeadForm({id='zayavka',defaultPower,fields='project',compact=fal
         power:defaultPower??'Не знаю',
         ...(asksForSelection&&{need_selection:values.need_selection}),
         ...(source&&{source}),
+        ...(source==='model_card'&&{lead_source:source}),
         ...(values.model&&{model:values.model}),
       },'/dyakuyemo');
     }catch{

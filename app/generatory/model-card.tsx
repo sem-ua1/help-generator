@@ -9,9 +9,9 @@ import {ProductPhoto} from './product-photos';
 
 const formatKw=(value:number)=>value.toLocaleString('uk-UA',{maximumFractionDigits:1});
 
-export function ModelCard({code,manufacturer,country,kw,detail,photo,card}:{
+export function ModelCard({code,manufacturer,country,kw,detail,photo,card,listing=false}:{
   code:string;manufacturer:string;country:string;kw:number;detail?:string;
-  photo:React.ReactNode;card:GeneratorCard;
+  listing?:boolean;photo:React.ReactNode;card:GeneratorCard;
 }){
   const dialog=useRef<HTMLDialogElement>(null);
   const titleId=useId();
@@ -28,7 +28,28 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card}:{
     onClick:()=>dialog.current?.close(),
   };
 
-  return <article className="pick-model model-card model-card-preview">
+  return <article className={listing?'turnkey-model':'pick-model model-card model-card-preview'}>
+    {listing?<>
+      <div className="turnkey-photo">{photo}</div>
+      <div className="turnkey-info">
+        <small>{manufacturer} · {country}</small>
+        <h3>{model}</h3>
+        <b className="turnkey-kw">{power}</b>
+        <ul><li>{equipment}</li><li>Трифазний</li></ul>
+        <button type="button" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Детальніше →</button>
+      </div>
+      <div className="turnkey-quote">
+        <small>{priceLabel}</small><b className="turnkey-price">{price}</b>
+        <span className="turnkey-badge">1 рік гарантії та ТО <strong>безкоштовно</strong></span>
+        <a className="turnkey-button" href={'#'+catalogPopupId} aria-haspopup="dialog" data-source="model_card" data-model={model}>Розрахувати під ключ</a>
+        <small>Зорієнтуємо по ціні та прорахуємо монтаж</small>
+        <div className="turnkey-contacts">
+          <a href={'viber://chat?number='+encodeURIComponent(phone)} aria-label="Viber"><Image src="/images/viber.svg" alt="" width={18} height={18} unoptimized/></a>
+          <a href={'https://t.me/'+phone} aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 3 18.5 21l-6-4.5-3 3 .6-5.1L19 6.5 7.6 13l-6-2z"/></svg></a>
+          <a href={'tel:'+phone}>{phoneLabel}</a>
+        </div>
+      </div>
+    </>:<>
     <div className="model-preview-photo">{photo}</div>
     <div className="pick-details">
       <small>{manufacturer} · {country}</small>
@@ -39,6 +60,7 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card}:{
       <strong className="model-warranty">+ 1 рік ТО безкоштовно при монтажі</strong>
       <span className="model-card-more" aria-hidden="true">Детальніше <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
     </div>
+    </>}
     <dialog ref={dialog} className="model-dialog model-details-dialog" data-layout="product" aria-labelledby={titleId}
       onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
       <div className="model-dialog-panel">

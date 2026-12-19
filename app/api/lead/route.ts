@@ -101,7 +101,10 @@ export async function POST(request: Request) {
       const availableModels=catalogIndex?selection:range>=0?rangeCatalogModels(range):[];
       if(!availableModels.some(model=>model.brand+' '+model.name===data.model))return fail(422);
     }
-    if(data.source!==undefined&&(range<0||data.source!=='banner'||data.model!==undefined))return fail(422);
+    if(data.source!==undefined){
+      const validSource=data.source==='banner'?!data.model:data.source==='model_card'&&Boolean(data.model);
+      if(range<0||!validSource)return fail(422);
+    }
     if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
        (data.power!==undefined&&!leadPowers.includes(data.power))||
        ((requiresObject||data.object!==undefined)&&!leadObjects.includes(data.object))||
@@ -114,7 +117,7 @@ export async function POST(request: Request) {
     else if(range>=0)fields.push(leadField('Діапазон',bandLabels[range]));
     if(!service)fields.push(leadField('Потрібен підбір',data.need_selection==='yes'?'так':'ні'));
     if(data.object)fields.push(leadField('Тип об’єкта',data.object));
-    if(data.model)fields.push(leadField('Модель з каталогу',data.model));
+    if(data.model)fields.push(leadField('Модель',data.model));
     if(data.source==='banner')fields.push(leadField('Джерело заявки','Банер каталогу'));
     if(data.comment?.trim())fields.push(leadField('Коментар',data.comment));
   }else if(data.flow==='home-request'){

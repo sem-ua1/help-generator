@@ -12,7 +12,7 @@ export function InstallationTimeline(){
     <h2 id="range-timeline-title">Від заявки до світла</h2>
     <ol role="list">{steps.map(([title,icon],index)=><li key={title}>
       <span className="timeline-node" aria-hidden="true"><span>{index+1}</span><svg viewBox="0 0 24 24"><path d={icon}/></svg></span>
-      <span className="timeline-label">{title}</span>
+      <span className="timeline-label">{index===5?<><strong style={{color:'var(--sem-green)'}}>Безкоштовний</strong> сервіс та ТО</>:title}</span>
     </li>)}</ol>
   </section>;
 }

@@ -1,0 +1,45 @@
+
+.turnkey-section {background:#f4f7f8;color:#061f35;padding:clamp(36px,5vw,76px) max(4vw,calc((100vw - 1440px)/2))}
+.turnkey-wrap {max-width:1440px;margin:auto}
+.turnkey-wrap h2 {max-width:22em;margin:0;font-size:clamp(28px,3.2vw,48px);line-height:1.13;letter-spacing:-.035em}
+.turnkey-wrap > p {max-width:70ch;margin:16px 0 30px;font-size:clamp(16px,1.3vw,20px);color:#425667}
+.turnkey-wrap ul {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.turnkey-wrap li {display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:white;border:1px solid #d5dfe3;border-radius:12px;padding:18px;font-weight:700;line-height:1.35}
+.turnkey-wrap li svg {color:#116e37}
+.turnkey-warranty {display:flex;align-items:center;gap:14px;padding:20px;margin-top:12px;background:#051f35;color:white;border-radius:12px;font-size:clamp(17px,1.5vw,22px);font-weight:700}
+.turnkey-warranty svg {color:#75df79;flex:none}
+.turnkey-warranty strong {color:#75df79;font-weight:800}
+.turnkey-list {display:grid;gap:20px}
+.turnkey-model {display:grid;grid-template-columns:30fr 40fr 30fr;background:#fff;border:1px solid #cedae1;border-radius:16px;overflow:hidden;color:#071f32}
+.turnkey-photo {position:relative;min-width:0;min-height:230px}
+.turnkey-photo .generator-photo {position:absolute;inset:0;width:100%;height:100%;background:#eef2f3}
+.turnkey-photo .generator-photo img {object-fit:cover}
+.turnkey-info,.turnkey-quote {min-width:0;padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;align-items:flex-start}
+.turnkey-model small {color:#506372;font-size:13px;line-height:1.45}
+.turnkey-info h3 {margin:8px 0 12px;font-size:clamp(22px,2vw,32px);line-height:1.15}
+.turnkey-kw,.turnkey-price {font-size:clamp(22px,1.8vw,30px);line-height:1.25}
+.turnkey-info ul {display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:14px 0 20px}
+.turnkey-info li,.turnkey-badge {font-size:13px;background:#edf3f2;border-radius:6px;padding:5px 8px}
+.turnkey-info button {margin-top:auto;color:#09642e;background:none;border:0;padding:6px 0;font:inherit;font-weight:750;cursor:pointer}
+.turnkey-quote {background:#f4f7f6;justify-content:center;gap:6px}
+.turnkey-badge {padding-inline:0;background:none;font-weight:600}
+.turnkey-badge strong {color:#087335}
+.turnkey-quote .turnkey-button {box-sizing:border-box;width:100%;background:#096d32;color:#fff;text-align:center;border-radius:8px;padding:13px 10px;text-decoration:none;font-weight:750}
+.turnkey-button:hover {filter:brightness(.91)}
+.turnkey-contacts {display:flex;align-items:center;gap:8px;margin-top:6px}
+.turnkey-contacts a {display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:750;white-space:nowrap;color:#085e30}
+.turnkey-contacts a[aria-label] {border-radius:50%;width:32px;height:32px;background:#7153a5;color:white}
+.turnkey-contacts a[aria-label=Telegram] {background:#147bae}
+@media(max-width:1023px){
+.turnkey-wrap ul {grid-template-columns:repeat(3,minmax(0,1fr))}
+.turnkey-model {grid-template-columns:40fr 60fr}
+.turnkey-photo {grid-row:span 2}
+}
+@media(max-width:767px){
+.turnkey-wrap ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+.turnkey-wrap li {padding:14px}
+.turnkey-model {grid-template-columns:1fr}
+.turnkey-photo {grid-row:auto;min-height:0;aspect-ratio:16/10}
+.turnkey-info h3 {margin:6px 0}
+.turnkey-info ul {margin:10px 0 4px}
+}

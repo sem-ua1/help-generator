@@ -1,3 +1,4 @@
+import {Turnkey} from '../turnkey';
 import {Fragment} from 'react';
 import Image from 'next/image';
 import {Frame} from '../ref';
@@ -30,9 +31,9 @@ function GeneratorPhoto({model,cover=false,compact=false,image}:{model:(typeof s
   </div>;
 }
 
-function GeneratorCard({model}:{model:(typeof selection)[number]}){
+function GeneratorCard({model,listing=false}:{listing?:boolean;model:(typeof selection)[number]}){
   const card=getGeneratorCard(model);
-  return <ModelCard code={model.name} manufacturer={model.brand}
+  return <ModelCard listing={listing} code={model.name} manufacturer={model.brand}
     country={manufacturerCountries[model.brand]} kw={model.kw} detail={generatorDetails[model.name]} card={card}
     photo={<GeneratorPhoto model={model} image={card.photo} compact/>}/>;
 }
@@ -58,7 +59,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
         {index<0&&<p className="catalog-hero-promise">Надаємо 1 рік ТО безкоштовно</p>}
       </div>
     </section>
-    {installationRange&&<InstallationTimeline/>}
+    {installationRange&&<><Turnkey/><InstallationTimeline/></>}
     {index<0?<section className="range-body"><h2>Оберіть потужність</h2>
       <div className="range-grid">{bands.map((slug,i)=>{
         const cover=i===0?firstCatalogCover:covers[i];
@@ -80,12 +81,12 @@ export default function Catalog({band='',title='Підберемо ідеаль�
     </section>:<>
       <section className="range-body range-installation-catalog">
         <h2>Моделі з нашого каталогу</h2>
-        <p className="range-catalog-intro">Тут представлено лише кілька популярних моделей. Підберемо генератор під навантаження вашого об’єкта з <strong>{catalogModelCount} моделей</strong> у нашому каталозі.</p>
-        <div className="pick-grid">{examples.map((m,position)=>{
+        <p className="range-catalog-intro">Тут показано кілька ходових варіантів. Наш основний каталог містить <strong>{catalogModelCount} моделей</strong> — з них ми підберемо генератор, який ідеально закриє потреби вашого об’єкта.</p>
+        <div className="turnkey-list">{examples.map((m,position)=>{
           return <Fragment key={m.brand+m.name}>
-          <GeneratorCard model={m}/>
+          <GeneratorCard model={m} listing/>
           {position===2&&<CatalogOffer layout="desktop"/>}
-          {position===3&&<CatalogOffer layout="mobile"/>}
+          {position===2&&<CatalogOffer layout="mobile"/>}
         </Fragment>})}
         </div>
       </section>
