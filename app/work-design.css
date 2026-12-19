@@ -476,3 +476,8 @@ body:has(.lead-popup[open]){overflow:hidden}
  .reference{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
  .reference.reference-no-sticky{padding-bottom:0}
 }
+
+/* Шапка ховається при скролі вниз і повертається при скролі вгору — на всіх екранах */
+.reference .ref-head,.home-root [data-section=hero] header{transition:transform .22s ease}
+.hg-scroll-down .ref-head:not(:has(details[open])):not(:has(:focus-visible)),.hg-scroll-down .home-root header:not(:has(details[open])):not(:has(:focus-visible)){transform:translateY(-105%)}
+@media(prefers-reduced-motion:reduce){.reference .ref-head,.home-root [data-section=hero] header{transition:none}}
