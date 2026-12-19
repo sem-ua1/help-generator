@@ -1,3 +1,4 @@
+import {helpObjects,helpLoads,validHelpPower} from '../../../content/selection-help';
 import {leadObjects,leadPowers} from '../../../content/lead-form';
 import selection from '../../../content/selection.json';
 import {rangeCatalogModels} from '../../../content/range-catalog';
@@ -101,13 +102,16 @@ export async function POST(request: Request) {
       const availableModels=catalogIndex?selection:range>=0?rangeCatalogModels(range):[];
       if(!availableModels.some(model=>model.brand+' '+model.name===data.model))return fail(422);
     }
-    if(data.source!==undefined){
+    const help=data.source==='selection_help';
+    if(help){
+      if((!catalogIndex&&range<0)||!helpObjects.includes(data.object)||!helpLoads.includes(data.load)||!validHelpPower(data.power))return fail(422);
+    }else if(data.source!==undefined){
       const validSource=data.source==='banner'?!data.model:data.source==='model_card'&&Boolean(data.model);
       if(range<0||!validSource)return fail(422);
     }
     if(typeof data.name!=='string'||!data.name.trim()||data.name.length>100||
-       (data.power!==undefined&&!leadPowers.includes(data.power))||
-       ((requiresObject||data.object!==undefined)&&!leadObjects.includes(data.object))||
+       (!help&&data.power!==undefined&&!leadPowers.includes(data.power))||
+       (!help&&(requiresObject||data.object!==undefined)&&!leadObjects.includes(data.object))||
        (data.need_selection!==undefined&&(service||!['yes','no'].includes(data.need_selection)))||
        (data.comment!==undefined&&(typeof data.comment!=='string'||data.comment.length>700)))return fail(422);
     title = service?'Сервіс генератора':'Заявка на розрахунок';
@@ -118,6 +122,7 @@ export async function POST(request: Request) {
     if(!service)fields.push(leadField('Потрібен підбір',data.need_selection==='yes'?'так':'ні'));
     if(data.object)fields.push(leadField('Тип об’єкта',data.object));
     if(data.model)fields.push(leadField('Модель',data.model));
+    if(help)fields.push(leadField('Під час відключення',data.load),leadField('Джерело заявки','Допомога з підбором'));
     if(data.source==='banner')fields.push(leadField('Джерело заявки','Банер каталогу'));
     if(data.comment?.trim())fields.push(leadField('Коментар',data.comment));
   }else if(data.flow==='home-request'){

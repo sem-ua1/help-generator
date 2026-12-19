@@ -1,4 +1,4 @@
-import {Turnkey} from './turnkey';
+import {InstallationTimeline} from './generatory/installation-timeline';
 import fs from 'node:fs';
 import path from 'node:path';
 import Script from 'next/script';
@@ -24,7 +24,7 @@ export default function Home(){
     <link rel="stylesheet" href="/generator-start.css"/>
     <main className="home-root" style={{width:'100%',background:'var(--sem-surface)',color:'var(--sem-text)'}}>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:hero}}/>
-      <Turnkey/>
+      <InstallationTimeline/>
       <div className="home-fragment" dangerouslySetInnerHTML={{__html:serviceList}}/>
       <AlreadyHaveGenerator/>
       <LeadPopup id="zayavka-existing" fields="project" withComment={false}/>

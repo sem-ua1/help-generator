@@ -107,7 +107,7 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card,listin
               </p>
               <div className="preview-quote-actions">
                 <a className="lead-button model-calculation" {...leadLink}>Прорахувати цю модель з монтажем <span aria-hidden="true">→</span></a>
-                <a className="lead-button preview-quote-secondary" {...leadLink} data-selection="yes">Допоможіть підібрати генератор</a>
+
               </div>
             </div>
           </div>
@@ -127,6 +127,7 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card,listin
             </div>
           </aside>
         </div>
+        <div className="selection-dock"><button type="button" className="lead-button" data-help-model={model}>Допоможіть з підбором генератора</button></div>
       </div>
     </dialog>
   </article>;

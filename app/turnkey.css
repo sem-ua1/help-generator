@@ -1,14 +1,3 @@
-
-.turnkey-section {background:#f4f7f8;color:#061f35;padding:clamp(36px,5vw,76px) max(4vw,calc((100vw - 1440px)/2))}
-.turnkey-wrap {max-width:1440px;margin:auto}
-.turnkey-wrap h2 {max-width:22em;margin:0;font-size:clamp(28px,3.2vw,48px);line-height:1.13;letter-spacing:-.035em}
-.turnkey-wrap > p {max-width:70ch;margin:16px 0 30px;font-size:clamp(16px,1.3vw,20px);color:#425667}
-.turnkey-wrap ul {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:0;margin:0;list-style:none}
-.turnkey-wrap li {display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:white;border:1px solid #d5dfe3;border-radius:12px;padding:18px;font-weight:700;line-height:1.35}
-.turnkey-wrap li svg {color:#116e37}
-.turnkey-warranty {display:flex;align-items:center;gap:14px;padding:20px;margin-top:12px;background:#051f35;color:white;border-radius:12px;font-size:clamp(17px,1.5vw,22px);font-weight:700}
-.turnkey-warranty svg {color:#75df79;flex:none}
-.turnkey-warranty strong {color:#75df79;font-weight:800}
 .turnkey-list {display:grid;gap:20px}
 .turnkey-model {display:grid;grid-template-columns:30fr 40fr 30fr;background:#fff;border:1px solid #cedae1;border-radius:16px;overflow:hidden;color:#071f32}
 .turnkey-photo {position:relative;min-width:0;min-height:230px}
@@ -23,7 +12,6 @@
 .turnkey-info button {margin-top:auto;color:#09642e;background:none;border:0;padding:6px 0;font:inherit;font-weight:750;cursor:pointer}
 .turnkey-quote {background:#f4f7f6;justify-content:center;gap:6px}
 .turnkey-badge {padding-inline:0;background:none;font-weight:600}
-.turnkey-badge strong {color:#087335}
 .turnkey-quote .turnkey-button {box-sizing:border-box;width:100%;background:#096d32;color:#fff;text-align:center;border-radius:8px;padding:13px 10px;text-decoration:none;font-weight:750}
 .turnkey-button:hover {filter:brightness(.91)}
 .turnkey-contacts {display:flex;align-items:center;gap:8px;margin-top:6px}
@@ -31,15 +19,36 @@
 .turnkey-contacts a[aria-label] {border-radius:50%;width:32px;height:32px;background:#7153a5;color:white}
 .turnkey-contacts a[aria-label=Telegram] {background:#147bae}
 @media(max-width:1023px){
-.turnkey-wrap ul {grid-template-columns:repeat(3,minmax(0,1fr))}
 .turnkey-model {grid-template-columns:40fr 60fr}
 .turnkey-photo {grid-row:span 2}
 }
 @media(max-width:767px){
-.turnkey-wrap ul {grid-template-columns:repeat(2,minmax(0,1fr))}
-.turnkey-wrap li {padding:14px}
 .turnkey-model {grid-template-columns:1fr}
 .turnkey-photo {grid-row:auto;min-height:0;aspect-ratio:16/10}
 .turnkey-info h3 {margin:6px 0}
 .turnkey-info ul {margin:10px 0 4px}
 }
+
+.model-details-dialog[data-layout="product"] .model-dialog-panel {grid-template-rows:auto minmax(0,1fr) auto}
+.selection-dock {background:white;border-top:1px solid #d5dfe3;padding:10px 20px;text-align:center}
+.selection-dock button,.selection-float {cursor:pointer;font:inherit;font-weight:750}
+.selection-float {position:fixed;z-index:20;right:clamp(12px,3vw,48px);bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 4px 18px #011b3526}
+.range-page:has(.selection-float){padding-bottom:72px}
+.selection-help {box-sizing:border-box;width:min(510px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:0;color:#061e35}
+.selection-help::backdrop {background:#061e35ae}
+html:has(.selection-help[open]) {overflow:hidden}
+.selection-inner {padding:clamp(20px,4vw,36px)}
+.selection-help .selection-inner header {position:static;display:flex;align-items:center;justify-content:space-between;background:white;color:#476070;font-size:14px;font-weight:700}
+.selection-inner header button {font-size:24px;padding:4px 12px;border:0;border-radius:8px;cursor:pointer}
+.selection-inner h2 {margin:20px 0;font-size:clamp(23px,3vw,30px);line-height:1.16}
+.selection-sites,.selection-options {display:grid;gap:8px}
+.selection-sites {grid-template-columns:repeat(2,minmax(0,1fr))}
+.selection-sites button,.selection-options button {display:flex;align-items:center;gap:10px;text-align:left;background:#f6faf8;color:#07253a;padding:14px 12px;border:1px solid #cbd9d1;border-radius:10px;font:inherit;font-weight:650;cursor:pointer}
+.selection-sites svg {width:23px;height:23px;flex:none;stroke:#0b7037;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.selection-options button:hover,.selection-sites button:hover {border-color:#087139;background:#eef7ef}
+.selection-inner > form {display:flex;align-items:end;gap:12px;margin:12px 0}
+.selection-inner > form label {display:grid;gap:6px;min-width:0}
+.selection-inner > form input {padding:10px;border:1px solid #aebdc3;border-radius:8px;font:inherit;min-width:0}
+.selection-back {margin:18px 0 0;padding:5px 0;border:0;background:none;color:#376049;cursor:pointer;font:inherit}
+.selection-inner .lead-form-section {padding:0!important;margin:0;background:white;box-shadow:none;border:0}
+@media(max-width:767px){.selection-float {left:12px;right:12px}.selection-dock .lead-button {width:100%;box-sizing:border-box}}

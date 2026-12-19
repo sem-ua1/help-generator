@@ -1,4 +1,5 @@
-import {Turnkey} from '../turnkey';
+import {SelectionHelp} from './selection-help';
+import '../turnkey.css';
 import {Fragment} from 'react';
 import Image from 'next/image';
 import {Frame} from '../ref';
@@ -59,7 +60,7 @@ export default function Catalog({band='',title='Підберемо ідеаль�
         {index<0&&<p className="catalog-hero-promise">Надаємо 1 рік ТО безкоштовно</p>}
       </div>
     </section>
-    {installationRange&&<><Turnkey/><InstallationTimeline/></>}
+    {installationRange&&<InstallationTimeline/>}
     {index<0?<section className="range-body"><h2>Оберіть потужність</h2>
       <div className="range-grid">{bands.map((slug,i)=>{
         const cover=i===0?firstCatalogCover:covers[i];
@@ -99,5 +100,6 @@ export default function Catalog({band='',title='Підберемо ідеаль�
       {children}
       <LeadPopup id={catalogPopupId} fields="contact" defaultPower={defaultPower} catalog/>
     </>}
+    <SelectionHelp floating={installationRange}/>
   </div></Frame>;
 }
