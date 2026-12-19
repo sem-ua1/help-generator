@@ -41,7 +41,7 @@ export function SelectionHelp(){
         <header><span>Підбір генератора · {step+1} / 4</span><button aria-label="Закрити підбір" onClick={()=>dialog.current?.close()}>×</button></header>
         {step<3&&<h2 ref={title} tabIndex={-1} className={step===0?'selection-intro':undefined}>{titles[step]}</h2>}
         {step===0&&<p className="selection-question">Для якого об’єкта потрібен генератор?</p>}
-        {step===0&&<div className="selection-sites">{helpObjects.map((name,i)=><button key={name} onClick={()=>{setObject(name);setStep(1)}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[i]}/></svg>{name}</button>)}</div>}
+        {step===0&&<div className="selection-sites">{helpObjects.map((name,i)=><button key={name} onClick={()=>{setObject(name);setStep(1)}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[i]}/></svg>{name.replace('Агропідприємство','Агро\u00ADпідприємство')}</button>)}</div>}
         {step===1&&<div className="selection-options">{helpLoads.map(answer=><button key={answer} onClick={()=>{setLoad(answer);setStep(2)}}>{answer}</button>)}</div>}
         {step===2&&<div className="selection-options selection-powers">{helpPowers.map(answer=><button key={answer} onClick={()=>finishPower(answer)}>{answer}</button>)}</div>}
         {step===3&&<LeadForm id="selection-contacts" fields="contact" withComment={false} submitLabel="Надіслати заявку" catalogLead={{source:'selection_help',needsSelection:true}} selectionAnswers={{object,load,power}}/>}
