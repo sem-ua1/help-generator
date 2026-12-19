@@ -23,15 +23,20 @@
 .turnkey-photo {grid-row:span 2}
 }
 @media(max-width:767px){
-.turnkey-model {grid-template-columns:1fr}
-.turnkey-photo {grid-row:auto;min-height:0;aspect-ratio:16/10}
+.turnkey-model {grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+.turnkey-photo {grid-row:1;min-height:112px}
+.turnkey-info {padding:12px}
+.turnkey-info h3 {font-size:19px}
+.turnkey-info ul {gap:4px}
+.turnkey-info li {font-size:12px;padding:2px 6px}
+.turnkey-quote {grid-column:1/-1;padding:12px 14px;gap:4px}
+.turnkey-photo .generator-photo img {object-fit:contain;padding:0}
+.turnkey-quote .turnkey-button {padding-block:10px}
 .turnkey-info h3 {margin:6px 0}
 .turnkey-info ul {margin:10px 0 4px}
 }
 
-.model-details-dialog[data-layout="product"] .model-dialog-panel {grid-template-rows:auto minmax(0,1fr) auto}
-.selection-dock {background:white;border-top:1px solid #d5dfe3;padding:10px 20px;text-align:center}
-.selection-dock button,.selection-float {cursor:pointer;font:inherit;font-weight:750}
+.selection-float {cursor:pointer;font:inherit;font-weight:750}
 .selection-float {position:fixed;z-index:20;right:clamp(12px,3vw,48px);bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 4px 18px #011b3526}
 .range-page:has(.selection-float){padding-bottom:72px}
 .selection-help {box-sizing:border-box;width:min(510px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:0;color:#061e35}
@@ -51,4 +56,6 @@ html:has(.selection-help[open]) {overflow:hidden}
 .selection-inner > form input {padding:10px;border:1px solid #aebdc3;border-radius:8px;font:inherit;min-width:0}
 .selection-back {margin:18px 0 0;padding:5px 0;border:0;background:none;color:#376049;cursor:pointer;font:inherit}
 .selection-inner .lead-form-section {padding:0!important;margin:0;background:white;box-shadow:none;border:0}
-@media(max-width:767px){.selection-float {left:12px;right:12px}.selection-dock .lead-button {width:100%;box-sizing:border-box}}
+@media(max-width:767px){.selection-float {left:12px;right:12px}}
+
+.range-page:has(dialog[open]) .selection-float {visibility:hidden}

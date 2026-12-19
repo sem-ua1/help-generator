@@ -100,6 +100,6 @@ export default function Catalog({band='',title='Підберемо ідеаль�
       {children}
       <LeadPopup id={catalogPopupId} fields="contact" defaultPower={defaultPower} catalog/>
     </>}
-    <SelectionHelp floating={installationRange}/>
+    {installationRange&&<SelectionHelp/>}
   </div></Frame>;
 }

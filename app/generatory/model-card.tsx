@@ -127,7 +127,6 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card,listin
             </div>
           </aside>
         </div>
-        <div className="selection-dock"><button type="button" className="lead-button" data-help-model={model}>Допоможіть з підбором генератора</button></div>
       </div>
     </dialog>
   </article>;
