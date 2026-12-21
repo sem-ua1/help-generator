@@ -28,7 +28,7 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card,listin
     onClick:()=>dialog.current?.close(),
   };
 
-  return <article className={listing?'turnkey-model':'pick-model model-card model-card-preview'}>
+  return <article className={listing?'turnkey-model':'pick-model model-card model-card-preview'} onClick={listing?event=>{const t=event.target as HTMLElement;if(t.closest('a,button,dialog')||dialog.current?.open)return;dialog.current?.showModal()}:undefined}>
     {listing?<>
       <div className="turnkey-photo">{photo}</div>
       <div className="turnkey-info">
@@ -41,8 +41,6 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card,listin
       <div className="turnkey-quote">
         <small>{priceLabel}</small><b className="turnkey-price">{price}</b>
         <span className="turnkey-badge">1 рік гарантії та ТО <strong>безкоштовно</strong></span>
-        <a className="turnkey-button" href={'#'+catalogPopupId} aria-haspopup="dialog" data-source="model_card" data-model={model}>Розрахувати під ключ</a>
-        <small>Зорієнтуємо по ціні та прорахуємо монтаж</small>
         <div className="turnkey-contacts">
           <a href={'viber://chat?number='+encodeURIComponent(phone)} aria-label="Viber"><Image src="/images/viber.svg" alt="" width={18} height={18} unoptimized/></a>
           <a href={'https://t.me/'+phone} aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 3 18.5 21l-6-4.5-3 3 .6-5.1L19 6.5 7.6 13l-6-2z"/></svg></a>
