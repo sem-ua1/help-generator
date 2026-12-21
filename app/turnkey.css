@@ -79,3 +79,8 @@ html:has(.selection-help[open]) {overflow:hidden}
 @media(max-width:520px){
 .selection-sites button {flex-direction:column;align-items:flex-start;gap:6px;padding:12px 10px;font-size:15px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
 }
+
+/* Уся картка моделі відкриває деталі */
+.turnkey-model {cursor:pointer}
+.turnkey-model:hover {border-color:#087139}
+.turnkey-model dialog {cursor:auto}
