@@ -36,7 +36,10 @@ export function ModelCard({code,manufacturer,country,kw,detail,photo,card,listin
         <h3>{model}</h3>
         <b className="turnkey-kw">{power}</b>
         <ul><li>{equipment}</li><li>Трифазний</li></ul>
-        <button type="button" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Детальніше →</button>
+        <div className="turnkey-actions">
+          <button type="button" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Детальніше →</button>
+          <a className="turnkey-calc" {...leadLink} data-source="model_card">Прорахувати цю модель разом з монтажем</a>
+        </div>
       </div>
       <div className="turnkey-quote">
         <small>{priceLabel}</small><b className="turnkey-price">{price}</b>
